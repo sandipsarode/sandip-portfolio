@@ -1,36 +1,85 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sandip Sarode · Portfolio
 
-## Getting Started
+Next.js 16 + Tailwind CSS v4 portfolio. Dark theme, three case studies, CV download.
 
-First, run the development server:
+## Run it locally (VS Code)
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Where to edit things
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| What | File |
+|---|---|
+| Name, links, hero text, stats, skills, experience | `content/site.ts` |
+| Case studies (all text, images, decisions) | `content/work.ts` |
+| Colours and fonts | `app/globals.css` (the `@theme` block) |
+| Photo | `public/sandip.webp` |
+| CV | `public/Sandip_Sarode_CV.pdf` |
 
-## Learn More
+## Add the Figma screens
 
-To learn more about Next.js, take a look at the following resources:
+Until an image exists, the site shows a neat "Figma export pending" box naming the frame.
+In Figma, select each frame below, then **Export → PNG → 1x**, and save it with this exact name.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### MEDA file → `public/work/meda/`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Save as | Figma frame | Page |
+|---|---|---|
+| `cover.png` | 00 Cover | Foundations & Components |
+| `flow.png` | 00 Grievance flow | Foundations & Components |
+| `style-guide.png` | 00 Style guide | Foundations & Components |
+| `home-desktop.png` | 01 Home — Desktop | Screens – Desktop |
+| `case-queue.png` | 02 Case queue — Desktop (Division Officer) | Screens – Desktop |
+| `case-detail.png` | 03 Case detail — Desktop (Division Officer) | Screens – Desktop |
+| `lodge.png` | 06 Lodge a grievance — Desktop (Citizen) | Screens – Desktop |
+| `track.png` | 07 Track a grievance — Desktop (Citizen) | Screens – Desktop |
+| `reports.png` | 08 Reports — Desktop (Division Officer) | Screens – Desktop |
+| `mobile-home.png` | 05 Home — Mobile (390) | Screens – Mobile |
+| `mobile-track.png` | 10 Track a grievance — Mobile (390) | Screens – Mobile |
 
-## Deploy on Vercel
+### Siemens file → `public/work/siemens/`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Save as | Figma frame | Page |
+|---|---|---|
+| `factory-dashboard.png` | S03 Factory dashboard | Screens – Dark |
+| `factory-floor.png` | S04 Factory floor | Screens – Dark |
+| `panel-testing.png` | S10 Panel testing | Screens – Dark |
+| `defects.png` | S13 Defects | Screens – Dark |
+| `scan-qr.png` | M2 Scan QR | Screens – Dark |
+| `login.png` | S01 Login | Screens – Dark |
+| `dashboard-light.png` | S03 Factory dashboard · Light | Screens – Light & Flow |
+| `lifecycle-flow.png` | Panel lifecycle flow | Screens – Light & Flow |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Tall screens are shown cropped from the top; clicking one opens the full image.
+
+**Figma embeds:** each case study also embeds its Figma file. For that to work, set both files to
+**Share → Anyone with the link → can view**.
+
+## Deploy to Vercel (free)
+
+1. Create a new GitHub repository and push this folder:
+   ```bash
+   git add -A
+   git commit -m "Portfolio: first version"
+   git branch -M main
+   git remote add origin https://github.com/sandipsarode/portfolio.git
+   git push -u origin main
+   ```
+2. Go to vercel.com → **Add New → Project** → import the repository → **Deploy**. No settings needed.
+3. Your site is live at `https://<project-name>.vercel.app`. Rename the project in Vercel
+   (Settings → General) to get a cleaner URL, e.g. `sandip-sarode.vercel.app`.
+4. Every `git push` redeploys automatically.
+
+If you later add a custom domain, also set `NEXT_PUBLIC_SITE_URL` in Vercel → Settings → Environment Variables.
+
+## Checks
+
+```bash
+npm run build   # must pass before you push
+npm run lint
+```
