@@ -45,7 +45,6 @@
 html {
   background: var(--color-ink);
   color: var(--color-fg);
-  scroll-behavior: smooth;
 }
 
 body {
@@ -186,16 +185,63 @@ body {
   transform: none;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+/* Case-study detail blocks (components/Blocks.tsx) were drawn for the dark
+   theme. On the cream case page they sit inside .case-light, which re-maps
+   the theme colours so every utility (text-muted, bg-card, border-line…)
+   picks up its light counterpart. Teal is darkened so small text keeps AA
+   contrast on cream. */
+.case-light {
+  --color-fg: #10232b;
+  --color-ink: #f5efe3;
+  --color-ink-2: #ece5d7;
+  --color-card: #ffffff;
+  --color-line: rgb(16 35 43 / 0.13);
+  --color-line-soft: rgb(16 35 43 / 0.08);
+  --color-muted: rgb(16 35 43 / 0.7);
+  --color-dim: rgb(16 35 43 / 0.52);
+  --color-accent: #1d7b6f;
+  --color-accent-strong: #176357;
+  color: var(--color-fg);
+}
+
+/* Opening a case study (components/PageTransitions.tsx): the new page rises
+   from the bottom as a sheet with a rounded top while the page you came from
+   sinks back and dims behind it. */
+html.vt-sheet::view-transition-old(root) {
+  animation: sheet-under 0.95s cubic-bezier(0.7, 0, 0.15, 1) both;
+}
+html.vt-sheet::view-transition-new(root) {
+  animation: sheet-up 0.95s cubic-bezier(0.7, 0, 0.15, 1) both;
+}
+@keyframes sheet-up {
+  from {
+    transform: translateY(100vh);
+    clip-path: inset(0 round 2.5rem 2.5rem 0 0);
   }
+  to {
+    transform: none;
+    clip-path: inset(0 round 0);
+  }
+}
+@keyframes sheet-under {
+  to {
+    transform: scale(0.94) translateY(-2%);
+    filter: brightness(0.55);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
   .reveal {
     opacity: 1;
     transform: none;
     transition: none;
   }
   * {
+    animation: none !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
     animation: none !important;
   }
 }

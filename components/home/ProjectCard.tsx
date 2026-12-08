@@ -2,7 +2,8 @@
 
 import { useRef, type RefObject } from "react";
 import Link from "next/link";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { motion, useScroll, useTransform } from "motion/react";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 import DeviceShowcase from "@/components/home/DeviceShowcase";
 import ArrowPillButton from "@/components/ui/ArrowPillButton";
 import type { CaseStudy } from "@/content/work";
@@ -58,7 +59,7 @@ export default function ProjectCard({
         </div>
 
         <h3 className="mt-8 font-heading text-[clamp(2.25rem,3.9vw,4.1rem)] font-semibold leading-[0.95] tracking-[-0.04em] text-ink lg:mt-8 xl:mt-12">
-          <Link href={href} className="transition-colors hover:text-accent">
+          <Link href={href} data-sheet className="transition-colors hover:text-accent">
             {s.name}
           </Link>
         </h3>
@@ -82,7 +83,7 @@ export default function ProjectCard({
               {s.stat.label}
             </span>
           </p>
-          <ArrowPillButton href={href} label="View case study" arrow="right" tone="ink" />
+          <ArrowPillButton href={href} label="View case study" arrow="right" tone="ink" sheet />
         </div>
       </div>
 

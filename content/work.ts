@@ -40,6 +40,31 @@ export type Showcase = {
   };
 };
 
+// The editorial top of a case-study page (app/(case)/work/[slug]): facts row,
+// brief, approach, the product on screens, the result and a screen gallery.
+// The detailed sections below it still come from `sections`.
+export type Shot = { src: string; alt: string };
+
+export type CasePage = {
+  meta: { label: string; value: string; sub?: string; href?: string }[];
+  brief: string;
+  briefShot: Shot;
+  approach: string;
+  approachShot: Shot;
+  live: {
+    title: string;
+    note: string;
+    href?: string;
+    linkLabel?: string;
+    desktop: Shot;
+    second: Shot & { device: "phone" | "tablet" };
+  };
+  result: { value: string; label: string; text: string };
+  more: { title: string; note: string; items: Shot[] };
+  /** Section ids from `sections` already told by the brief, left out below it. */
+  skip?: string[];
+};
+
 export type CaseStudy = {
   slug: string;
   number: string;
@@ -54,6 +79,7 @@ export type CaseStudy = {
   highlights: { value: string; label: string }[];
   sections: Section[];
   showcase?: Showcase;
+  page?: CasePage;
 };
 
 const MEDA_FIGMA =
@@ -90,6 +116,45 @@ export const caseStudies: CaseStudy[] = [
         main: { src: "/work/meda/home-desktop.png", alt: "MEDA portal home page on a laptop" },
         second: { src: "/work/meda/mobile-home.png", alt: "MEDA portal home on a phone", device: "phone" },
       },
+    },
+    page: {
+      meta: [
+        { label: "Project", value: "MEDA Grievance Portal", sub: "Govt. of Maharashtra" },
+        { label: "Role", value: "Analyst – UI/UX Developer", sub: "Requirements, UX, frontend, UAT" },
+        { label: "Platform", value: "Next.js", sub: "PostgreSQL · AWS Lightsail" },
+        { label: "Scale", value: "9 roles", sub: "~39 screens · मराठी + English" },
+        { label: "Live site", value: "grievance.mahaurja.com", href: "https://grievance.mahaurja.com" },
+      ],
+      brief:
+        "Citizens needed one place to lodge a complaint about a MEDA scheme, in Marathi or English, and follow it to closure. MEDA needed every complaint to reach the right office, carry a time limit from day one, and escalate on its own when nobody acts.",
+      briefShot: { src: "/work/meda/home-desktop.png", alt: "MEDA portal home page" },
+      approach:
+        "Rules before screens. Six on-site workshops with MEDA officers settled who owns a case, who can close it and what happens when it is late. Every change went into the BRD as a numbered request, every Jira story links back to its requirement and its Figma screen, and only then did the flows become designs, and the designs a working portal.",
+      approachShot: { src: "/work/meda/case-queue.png", alt: "Case queue for a Division Officer" },
+      live: {
+        title: "The live portal",
+        note: "Desktop and phone, as citizens and officers see it.",
+        href: "https://grievance.mahaurja.com",
+        linkLabel: "Visit grievance.mahaurja.com",
+        desktop: { src: "/work/meda/home-desktop.png", alt: "MEDA portal home page in a browser" },
+        second: { src: "/work/meda/mobile-home.png", alt: "MEDA portal home page on a phone", device: "phone" },
+      },
+      result: {
+        value: "~39",
+        label: "screens, designed and built",
+        text: "A citizen can lodge a complaint with a mobile OTP, get a registration number by SMS and follow it to closure, while every officer works a queue with the time limit in plain sight. 28 stories, 162 UAT test cases and a 50,000-case load test stand behind it, on AWS in Mumbai.",
+      },
+      more: {
+        title: "More of the portal",
+        note: "4 more screens, citizen and officer.",
+        items: [
+          { src: "/work/meda/lodge.png", alt: "Lodge a grievance, citizen" },
+          { src: "/work/meda/track.png", alt: "Track a grievance, citizen" },
+          { src: "/work/meda/case-detail.png", alt: "Case detail, Division Officer" },
+          { src: "/work/meda/reports.png", alt: "Reports, Division Officer" },
+        ],
+      },
+      skip: ["problem"],
     },
     facts: [
       { label: "Client", value: "Maharashtra Energy Development Agency (MEDA)" },
@@ -423,6 +488,43 @@ export const caseStudies: CaseStudy[] = [
         main: { src: "/work/siemens/factory-dashboard.png", alt: "Factory dashboard on a laptop" },
         second: { src: "/work/siemens/scan-qr.png", alt: "Scan QR dialog on a tablet", device: "tablet" },
       },
+    },
+    page: {
+      meta: [
+        { label: "Project", value: "Intelligent FAT", sub: "Siemens Energy" },
+        { label: "Role", value: "Requirements, UX and frontend", sub: "75-item BRD · solo build" },
+        { label: "Platform", value: "Mendix", sub: "SCSS tokens · REST APIs" },
+        { label: "Scale", value: "10 milestones", sub: "5 roles · 20 screens" },
+        { label: "Status", value: "Live", sub: "Internal tool · Siemens Energy" },
+      ],
+      brief:
+        "Before an electrical panel leaves the factory it passes ten milestones, from received to dispatch, across four teams. Each team needed to see what is waiting for it, record results fast on the shop floor, and send defects back without losing track of the panel.",
+      briefShot: { src: "/work/siemens/factory-dashboard.png", alt: "Factory dashboard, dark theme" },
+      approach:
+        "Design for the shop floor. I wrote the 75-requirement BRD and mapped the panel lifecycle by role, then took twenty screens from wireframes to a clickable prototype on Siemens design guidelines. Panels open with a QR scan instead of typing, tests can be entered by voice, the floor is a bay map, and one token set drives both themes.",
+      approachShot: { src: "/work/siemens/factory-floor.png", alt: "Factory floor bay map" },
+      live: {
+        title: "The product",
+        note: "An internal tool, shown with permission. Figures are demonstration data.",
+        desktop: { src: "/work/siemens/factory-dashboard.png", alt: "Factory dashboard in a browser" },
+        second: { src: "/work/siemens/scan-qr.png", alt: "Scan QR dialog on a tablet", device: "tablet" },
+      },
+      result: {
+        value: "20",
+        label: "screens, designed and built",
+        text: "Dashboards, defect tracking, test reports, QR panel identification and voice-guided test entry are live on the factory floor, built solo in Mendix on REST APIs, with light and dark themes from one shared token module.",
+      },
+      more: {
+        title: "More of the product",
+        note: "4 more screens, dark and light.",
+        items: [
+          { src: "/work/siemens/panel-testing.png", alt: "Panel testing" },
+          { src: "/work/siemens/defects.png", alt: "Defects by code, department and stage" },
+          { src: "/work/siemens/login.png", alt: "Sign-in screen" },
+          { src: "/work/siemens/dashboard-light.png", alt: "Factory dashboard, light theme" },
+        ],
+      },
+      skip: ["problem"],
     },
     facts: [
       { label: "Client", value: "Siemens Energy" },
