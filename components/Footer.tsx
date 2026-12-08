@@ -3,7 +3,9 @@
 import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { motion, useScroll, useTransform } from "motion/react";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
+import { useLenis } from "lenis/react";
 import { ArrowUp, EnvelopeSimple, GithubLogo, LinkedinLogo } from "@phosphor-icons/react";
 import RollText from "@/components/ui/RollText";
 import NavyBackdrop from "@/components/ui/NavyBackdrop";
@@ -162,6 +164,7 @@ function GiantName() {
 
 export default function Footer() {
   const reduce = useReducedMotion();
+  const lenis = useLenis();
   const ref = useRef<HTMLElement>(null);
   // While the footer scrolls in, its content moves at 75% of the scroll speed
   // (measured from the reference): it starts a quarter of the footer's height
@@ -248,7 +251,10 @@ export default function Footer() {
         <p>{footer.bottom}</p>
         <button
           type="button"
-          onClick={() => window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" })}
+          onClick={() =>
+            // Glide with Lenis when it's running, so it eases like the rest of the site.
+            lenis ? lenis.scrollTo(0, { duration: 1.6 }) : window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" })
+          }
           className="group/roll inline-flex items-center gap-1.5 self-start text-fg/80 transition-colors hover:text-fg sm:self-auto"
         >
           <RollText>Back to top</RollText>
