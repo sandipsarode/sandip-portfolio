@@ -110,7 +110,7 @@ export default function Home() {
             />
           </Reveal>
           <ol className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-            {process.map((p, i) => (
+            {process.steps.map((p, i) => (
               <Reveal as="li" key={p.step} delay={i * 80} className="rounded-2xl border border-line bg-card p-6">
                 <p className="font-mono text-sm text-accent">{p.step}</p>
                 <h3 className="mt-6 text-xl font-semibold">{p.title}</h3>
