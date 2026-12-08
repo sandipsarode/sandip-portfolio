@@ -19,6 +19,27 @@ export type Block =
 
 export type Section = { id: string; eyebrow: string; title: string; blocks: Block[] };
 
+// Card on the home page's "Work that shipped" stack. A project shows up there
+// once it has one of these. The visual is a branded panel with device mockups
+// built in code from the project's own screens (components/home/DeviceShowcase).
+export type Showcase = {
+  name: string;
+  subtitle: string;
+  label: string;
+  blurb: string;
+  tags: string[];
+  stat: { value: string; label: string };
+  visual: {
+    bg: string; // CSS background for the panel
+    accent: string;
+    eyebrow: string;
+    headline: string;
+    chips: string[];
+    main: { src: string; alt: string }; // laptop screen (tall screenshots scroll on hover)
+    second: { src: string; alt: string; device: "phone" | "tablet" };
+  };
+};
+
 export type CaseStudy = {
   slug: string;
   number: string;
@@ -32,6 +53,7 @@ export type CaseStudy = {
   facts: { label: string; value: string; href?: string }[];
   highlights: { value: string; label: string }[];
   sections: Section[];
+  showcase?: Showcase;
 };
 
 const MEDA_FIGMA =
@@ -51,6 +73,24 @@ export const caseStudies: CaseStudy[] = [
     tags: ["Requirements", "Information architecture", "Workflow design", "Accessibility"],
     scope: "9 roles · ~39 screens",
     cover: { src: "/work/meda/cover.png", alt: "MEDA Integrated Grievance Management Portal cover", frame: "00 Cover" },
+    showcase: {
+      name: "MEDA Grievance Portal",
+      subtitle: "Statewide complaints portal · Govt. of Maharashtra",
+      label: "Case study · Live",
+      blurb:
+        "Citizens lodge a complaint in Marathi or English, and every case gets an owner, a deadline and an escalation path. I took it from six on-site workshops to the BRD, Figma, build, UAT and a statewide go-live.",
+      tags: ["Requirements", "BRD", "Figma", "Next.js"],
+      stat: { value: "~39", label: "screens, designed and built" },
+      visual: {
+        bg: "radial-gradient(120% 90% at 85% 100%, #0b6cc4 0%, transparent 60%), linear-gradient(150deg, #0b2440 0%, #0b4a86 100%)",
+        accent: "#38b6ff",
+        eyebrow: "MEDA · Govt. of Maharashtra",
+        headline: "Every complaint gets an owner and a deadline.",
+        chips: ["मराठी + English", "9 roles", "Live"],
+        main: { src: "/work/meda/home-desktop.png", alt: "MEDA portal home page on a laptop" },
+        second: { src: "/work/meda/mobile-home.png", alt: "MEDA portal home on a phone", device: "phone" },
+      },
+    },
     facts: [
       { label: "Client", value: "Maharashtra Energy Development Agency (MEDA)" },
       { label: "Delivered by", value: "Speed IT Innovations" },
@@ -362,20 +402,38 @@ export const caseStudies: CaseStudy[] = [
     client: "Siemens Energy",
     category: "UX design + design system case study",
     summary:
-      "A factory acceptance testing platform that moves electrical panels through nine stages across four teams. I mapped the lifecycle and roles, took 20 key screens from wireframes to a clickable prototype on the Siemens design guidelines, and built the entire frontend.",
+      "A factory acceptance testing platform that moves electrical panels through ten milestones, from received to dispatch, across four teams. I mapped the lifecycle and roles, took 20 key screens from wireframes to a clickable prototype on the Siemens design guidelines, and built the entire frontend.",
     tags: ["User flows", "Design system", "Dashboards", "Prototype"],
-    scope: "9 stages · 20 screens",
+    scope: "10 milestones · 20 screens",
     cover: { src: "/work/siemens/factory-dashboard.png", alt: "Siemens factory dashboard, dark theme", frame: "S03 Factory dashboard" },
+    showcase: {
+      name: "Intelligent FAT",
+      subtitle: "AI-assisted panel testing · Siemens Energy",
+      label: "Case study · Live",
+      blurb:
+        "Electrical panels move through ten milestones across four teams. I wrote the 75-requirement BRD, mapped the lifecycle, designed 20 screens on Siemens guidelines and built the whole frontend.",
+      tags: ["BRD", "User flows", "Design system", "Mendix"],
+      stat: { value: "20", label: "screens, designed and built" },
+      visual: {
+        bg: "radial-gradient(110% 90% at 90% 100%, rgba(0,204,204,0.28) 0%, transparent 55%), linear-gradient(150deg, #000018 0%, #06143a 100%)",
+        accent: "#00cccc",
+        eyebrow: "Siemens Energy",
+        headline: "Ten milestones. Four teams. One panel at a time.",
+        chips: ["Light + dark", "5 roles", "Live"],
+        main: { src: "/work/siemens/factory-dashboard.png", alt: "Factory dashboard on a laptop" },
+        second: { src: "/work/siemens/scan-qr.png", alt: "Scan QR dialog on a tablet", device: "tablet" },
+      },
+    },
     facts: [
       { label: "Client", value: "Siemens Energy" },
       { label: "Delivered by", value: "Speed IT Innovations" },
-      { label: "My role", value: "UX design and the entire frontend, solo" },
+      { label: "My role", value: "Requirements (75-item BRD), UX design and the entire frontend, solo" },
       { label: "Platform", value: "Mendix · SCSS design tokens · REST APIs · AWS Text-to-Speech" },
       { label: "Themes", value: "Light and dark" },
       { label: "Status", value: "Live" },
     ],
     highlights: [
-      { value: "9", label: "Lifecycle stages" },
+      { value: "10", label: "Lifecycle milestones" },
       { value: "5", label: "Roles" },
       { value: "20", label: "Key screens and dialogs" },
       { value: "2", label: "Themes from one token set" },
@@ -384,11 +442,11 @@ export const caseStudies: CaseStudy[] = [
       {
         id: "problem",
         eyebrow: "The problem",
-        title: "Nine stages, four teams, one panel at a time",
+        title: "Ten milestones, four teams, one panel at a time",
         blocks: [
           {
             type: "p",
-            text: "Before an electrical panel leaves the factory it goes through acceptance testing: received, lined up, compliance checks, three levels of testing, defect correction, verification and sign-off. Each team needs to see what is waiting for it, record results quickly on the shop floor, and send defects back for correction without losing track of the panel.",
+            text: "Before an electrical panel leaves the factory it goes through acceptance testing: received, lined up, compliance checks, three levels of testing, defect correction, verification, sign-off and dispatch. Each team needs to see what is waiting for it, record results quickly on the shop floor, and send defects back for correction without losing track of the panel.",
           },
         ],
       },
@@ -416,7 +474,7 @@ export const caseStudies: CaseStudy[] = [
         blocks: [
           {
             type: "p",
-            text: "I joined the requirement and review calls with Siemens and mapped the lifecycle as swim lanes, one per role, naming the screen where each stage happens. That map became the information architecture.",
+            text: "I joined the requirement and review calls with Siemens and mapped the lifecycle as swim lanes, one per role, naming the screen where each milestone happens. That map became the information architecture.",
           },
           {
             type: "flow",
@@ -427,7 +485,7 @@ export const caseStudies: CaseStudy[] = [
                   { title: "1 · Panel Received", text: "Milestone marking" },
                   { title: "2 · Panel Lined Up", text: "Factory floor" },
                   { title: "3 · Ready For Testing", text: "Milestone marking" },
-                  { title: "End · Dispatch", text: "Project overview" },
+                  { title: "10 · Dispatch", text: "Project overview" },
                 ],
               },
               {
@@ -450,8 +508,8 @@ export const caseStudies: CaseStudy[] = [
               },
             ],
           },
-          { type: "note", text: "If every test in stage 7 passes, the panel goes straight to stage 9. A failed test raises a defect and sends the panel round the correction loop." },
-          { type: "image", src: "/work/siemens/lifecycle-flow.png", alt: "Panel lifecycle swim-lane diagram", frame: "Panel lifecycle flow", caption: "The lifecycle map in Figma: four lanes, nine stages, one defect loop." },
+          { type: "note", text: "If every test at milestone 7 passes, the panel goes straight to milestone 9. A failed test raises a defect and sends the panel round the correction loop." },
+          { type: "image", src: "/work/siemens/lifecycle-flow.png", alt: "Panel lifecycle swim-lane diagram", frame: "Panel lifecycle flow", caption: "The lifecycle map in Figma: four lanes, ten milestones, one defect loop." },
         ],
       },
       {

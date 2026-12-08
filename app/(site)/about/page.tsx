@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import ContactSection from "@/components/ContactSection";
 import SectionHeading from "@/components/SectionHeading";
+import DownloadCvButton from "@/components/ui/DownloadCvButton";
+import RollText from "@/components/ui/RollText";
 import { education, experience, site, skills } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -36,11 +38,9 @@ export default function AboutPage() {
             </p>
           </div>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href={site.cv} className="rounded-full bg-accent px-5 py-3 text-sm font-semibold text-accent-ink hover:bg-accent-strong">
-              Download CV
-            </a>
-            <a href={site.linkedin} target="_blank" rel="noreferrer" className="rounded-full border border-line px-5 py-3 text-sm font-medium hover:border-fg">
-              LinkedIn ↗
+            <DownloadCvButton />
+            <a href={site.linkedin} target="_blank" rel="noreferrer" className="group/roll btn-glow inline-flex rounded-full border border-line px-5 py-3 text-sm font-medium [--glow-alpha:0.3] hover:border-fg">
+              <RollText>LinkedIn ↗</RollText>
             </a>
           </div>
         </div>
@@ -64,18 +64,22 @@ export default function AboutPage() {
             <h2 className="text-xl font-semibold">Education</h2>
             <p className="mt-6 font-medium">{education.degree}</p>
             <p className="text-sm text-muted">{education.school}</p>
-            <p className="font-mono text-xs text-dim">{education.period}</p>
+            <p className="font-mono text-xs text-dim">
+              {education.period} · CGPA {education.cgpa}
+            </p>
             <h3 className="mt-8 font-medium">Certifications</h3>
             <ul className="mt-3 space-y-1.5 text-sm text-muted">
               {education.certifications.map((c) => (
                 <li key={c}>{c}</li>
               ))}
             </ul>
+            <h3 className="mt-8 font-medium">Languages</h3>
+            <p className="mt-3 text-sm text-muted">{education.languages.join(", ")}</p>
           </div>
           <div>
             <h2 className="text-xl font-semibold">Tools</h2>
             <ul className="mt-6 flex flex-wrap gap-2">
-              {["Figma", "Jira", "Excel", ...skills[3].items].map((t) => (
+              {["Figma", "Jira", "Excel", ...(skills.find((g) => g.group === "Technical")?.items ?? [])].map((t) => (
                 <li key={t} className="rounded-full border border-line px-3 py-1 text-sm text-muted">
                   {t}
                 </li>

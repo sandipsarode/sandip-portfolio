@@ -1,85 +1,108 @@
 # Sandip Sarode · Portfolio
 
-Next.js 16 + Tailwind CSS v4 portfolio. Dark theme, two case studies, CV download.
+Personal portfolio of **Sandip Sarode**, analyst and UI/UX developer in Pune. It covers shipped work from requirements workshops to go-live, with case studies, a résumé and contact details.
 
-## Run it locally (VS Code)
+**Live site:** https://sandip-portfolio-ashen.vercel.app
+
+[![CI](https://github.com/sandipsarode/sandip-portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/sandipsarode/sandip-portfolio/actions/workflows/ci.yml)
+
+![Home page hero](docs/screenshot.webp)
+
+## Highlights
+
+- **Portrait hero.** An illustrated portrait with a depth map that shifts with the pointer, beside a glass panel holding the intro and a résumé card.
+- **Work that shipped.** Project cards stack and scale back as you scroll. Each card shows the real screens on laptop, phone and tablet mockups, and a "View case" bubble follows the cursor.
+- **Requirements to release.** A list of five services with a sticky preview of real project artefacts. Each row links to its case study.
+- **Four steps, workshop to go-live.** The delivery process as a bento grid.
+- **Résumé and contact.** A sticky résumé card with a PDF download, and a contact section with an illustrated portrait.
+- **Footer.** The giant name's letter weight follows the cursor (Geist variable font), and the content lags slightly as the footer rises into view.
+- **Case studies.** In-depth pages for the MEDA Grievance Portal and Siemens Intelligent FAT, with Figma screens and embedded Figma files.
+- **Accessible and responsive.** Semantic landmarks, keyboard focus states, layouts tuned for phones, tablets and short laptop screens. Every animation respects `prefers-reduced-motion`.
+
+## Tech stack
+
+| | |
+|---|---|
+| Framework | [Next.js 16](https://nextjs.org) (App Router, Turbopack), React 19 |
+| Language | TypeScript |
+| Styling | Tailwind CSS v4 |
+| Motion | [motion](https://motion.dev) |
+| Type | Geist, Geist Mono |
+| Icons | Phosphor Icons |
+| Hosting | Vercel |
+
+## Getting started
+
+Requires Node.js 24 (see `.nvmrc`).
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
 Open http://localhost:3000.
 
-## Where to edit things
+### Scripts
 
-| What | File |
+| Command | What it does |
 |---|---|
-| Name, links, hero text, stats, skills, experience | `content/site.ts` |
-| Case studies (all text, images, decisions) | `content/work.ts` |
-| Colours and fonts | `app/globals.css` (the `@theme` block) |
-| Photo | `public/sandip.webp` |
+| `npm run dev` | Start the dev server |
+| `npm run build` | Production build |
+| `npm run start` | Serve the production build |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | Generate route types and run the TypeScript compiler |
+
+## Project structure
+
+```
+app/
+  page.tsx            Home page
+  (site)/             About and case-study pages (shared navbar and footer)
+  opengraph-image.tsx Social preview image
+  sitemap.ts, robots.ts
+components/
+  hero/               Portrait hero, depth portrait, résumé panel
+  home/               Home sections: work stack, services, process, résumé, contact
+  ui/                 Shared primitives: pill buttons, roll-text, glass, backdrop
+  Footer.tsx          Site-wide footer
+content/
+  site.ts             All personal copy: hero, services, process, résumé, contact, footer
+  work.ts             Case studies and their home-page showcase data
+public/               Images, portraits, case-study screens and the CV
+scripts/
+  export-figma.mjs    Exports case-study screens from Figma
+```
+
+## Editing content
+
+All text lives in `content/`, so most updates need no component changes.
+
+| What | Where |
+|---|---|
+| Name, links, hero copy, services, process, résumé, contact, footer | `content/site.ts` |
+| Case studies and the home-page project cards | `content/work.ts` |
+| Colours and fonts | `app/globals.css` (`@theme` block) |
 | CV | `public/Sandip_Sarode_CV.pdf` |
 
-## Add the Figma screens
+To add a project to the home page, add a `showcase` block to its entry in `content/work.ts`.
 
-Until an image exists, the site shows a neat "Figma export pending" box naming the frame.
-In Figma, select each frame below, then **Export → PNG → 1x**, and save it with this exact name.
+## Exporting Figma screens
 
-### MEDA file → `public/work/meda/`
-
-| Save as | Figma frame | Page |
-|---|---|---|
-| `cover.png` | 00 Cover | Foundations & Components |
-| `flow.png` | 00 Grievance flow | Foundations & Components |
-| `style-guide.png` | 00 Style guide | Foundations & Components |
-| `home-desktop.png` | 01 Home — Desktop | Screens – Desktop |
-| `case-queue.png` | 02 Case queue — Desktop (Division Officer) | Screens – Desktop |
-| `case-detail.png` | 03 Case detail — Desktop (Division Officer) | Screens – Desktop |
-| `lodge.png` | 06 Lodge a grievance — Desktop (Citizen) | Screens – Desktop |
-| `track.png` | 07 Track a grievance — Desktop (Citizen) | Screens – Desktop |
-| `reports.png` | 08 Reports — Desktop (Division Officer) | Screens – Desktop |
-| `mobile-home.png` | 05 Home — Mobile (390) | Screens – Mobile |
-| `mobile-track.png` | 10 Track a grievance — Mobile (390) | Screens – Mobile |
-
-### Siemens file → `public/work/siemens/`
-
-| Save as | Figma frame | Page |
-|---|---|---|
-| `factory-dashboard.png` | S03 Factory dashboard | Screens – Dark |
-| `factory-floor.png` | S04 Factory floor | Screens – Dark |
-| `panel-testing.png` | S10 Panel testing | Screens – Dark |
-| `defects.png` | S13 Defects | Screens – Dark |
-| `scan-qr.png` | M2 Scan QR | Screens – Dark |
-| `login.png` | S01 Login | Screens – Dark |
-| `dashboard-light.png` | S03 Factory dashboard · Light | Screens – Light & Flow |
-| `lifecycle-flow.png` | Panel lifecycle flow | Screens – Light & Flow |
-
-Tall screens are shown cropped from the top; clicking one opens the full image.
-
-**Figma embeds:** each case study also embeds its Figma file. For that to work, set both files to
-**Share → Anyone with the link → can view**.
-
-## Deploy to Vercel (free)
-
-1. Create a new GitHub repository and push this folder:
-   ```bash
-   git add -A
-   git commit -m "Portfolio: first version"
-   git branch -M main
-   git remote add origin https://github.com/sandipsarode/portfolio.git
-   git push -u origin main
-   ```
-2. Go to vercel.com → **Add New → Project** → import the repository → **Deploy**. No settings needed.
-3. Your site is live at `https://<project-name>.vercel.app`. Rename the project in Vercel
-   (Settings → General) to get a cleaner URL, e.g. `sandip-sarode.vercel.app`.
-4. Every `git push` redeploys automatically.
-
-If you later add a custom domain, also set `NEXT_PUBLIC_SITE_URL` in Vercel → Settings → Environment Variables.
-
-## Checks
+Case-study screens are exported from Figma into `public/work/meda/` and `public/work/siemens/`. Until an image exists, the site shows a placeholder naming the missing frame.
 
 ```bash
-npm run build   # must pass before you push
-npm run lint
+FIGMA_TOKEN=<personal access token> node scripts/export-figma.mjs           # missing images only
+FIGMA_TOKEN=<personal access token> node scripts/export-figma.mjs --force   # re-export everything
 ```
+
+Create the token in Figma → Settings → Security → Personal access tokens, with read-only file content scope. Never commit it.
+
+## Deployment
+
+The site deploys on Vercel. Pull requests get preview deployments, and merging to `main` deploys to production. If you add a custom domain, set `NEXT_PUBLIC_SITE_URL` in the Vercel project's environment variables.
+
+Every push and pull request runs lint, typecheck and a production build in [GitHub Actions](.github/workflows/ci.yml).
+
+## License
+
+The source code is released under the [MIT License](LICENSE). Photographs, illustrations, the CV, case-study text and client project screens are **not** covered by that license. They remain © Sandip Sarode or their respective owners, all rights reserved.

@@ -1,0 +1,104 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { AnimatePresence, MotionConfig, motion } from "motion/react";
+import { EASE } from "@/components/hero/intro";
+import ArrowPillButton from "@/components/ui/ArrowPillButton";
+import LiquidGlass from "@/components/ui/LiquidGlass";
+import RollText from "@/components/ui/RollText";
+import { site } from "@/content/site";
+
+// Home menu bar that slides down once the hero has scrolled away (the hero's
+// own panel menu covers the top of the page). Brand and links sit in iOS-style
+// Liquid Glass capsules (see components/ui/LiquidGlass.tsx); hovering a link
+// slides a brighter glass bubble under it. Teal "Get in touch" on the right.
+
+const links = [
+  { href: "/work", label: "Work" },
+  { href: "/about", label: "About" },
+  { href: `mailto:${site.email}`, label: "Contact" },
+];
+
+export default function StickyNav() {
+  const [show, setShow] = useState(false);
+  const [active, setActive] = useState<string | null>(null);
+
+  useEffect(() => {
+    const hero = document.getElementById("hero");
+    if (!hero) return;
+    const io = new IntersectionObserver(([e]) => setShow(!e.isIntersecting), { rootMargin: "-72px 0px 0px 0px" });
+    io.observe(hero);
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <AnimatePresence>
+      {show && (
+        <motion.header
+          className="pointer-events-none fixed inset-x-0 top-0 z-50 flex items-center justify-between px-4 pt-3 sm:px-6 lg:px-9 lg:pt-4 [&>*]:pointer-events-auto"
+          initial={{ y: -90, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          exit={{ y: -90, opacity: 0 }}
+          transition={{ duration: 0.5, ease: EASE }}
+        >
+          <LiquidGlass className="rounded-full">
+            <Link href="/" className="flex items-center gap-2.5 py-1 pl-1 pr-4" aria-label={`${site.name}, home`}>
+              <span className="relative size-9 overflow-hidden rounded-full ring-2 ring-white/90">
+                <Image src={site.avatar} alt="" fill sizes="36px" quality={95} className="object-cover" />
+              </span>
+              <span className="font-display text-[1.5rem] uppercase leading-none tracking-wide text-ink">
+                {site.name.split(" ")[0]}
+              </span>
+            </Link>
+          </LiquidGlass>
+
+          <div className="flex items-center gap-2.5">
+            <LiquidGlass className="hidden rounded-full sm:block">
+              <MotionConfig reducedMotion="user">
+                <nav aria-label="Main" className="p-1" onMouseLeave={() => setActive(null)} onBlur={() => setActive(null)}>
+                  <ul className="flex items-center">
+                    {links.map((l) => {
+                      const cls = `group/roll relative z-10 block rounded-full px-4 py-2 text-[13px] font-semibold uppercase tracking-[0.08em] outline-none transition-colors ${
+                        active === l.label ? "text-ink" : "text-ink/85"
+                      }`;
+                      const events = { onMouseEnter: () => setActive(l.label), onFocus: () => setActive(l.label) };
+                      return (
+                        <li key={l.label} className="relative">
+                          <AnimatePresence>
+                            {active === l.label && (
+                              <motion.span
+                                layoutId="sticky-nav-bubble"
+                                aria-hidden
+                                className="absolute inset-0 rounded-full bg-white/75 shadow-[inset_0_1px_1px_rgba(255,255,255,1),inset_0_-1px_1px_rgba(16,35,43,0.06),0_4px_12px_-4px_rgba(16,35,43,0.25)]"
+                                initial={{ opacity: 0, scale: 0.85 }}
+                                animate={{ opacity: 1, scale: 1 }}
+                                exit={{ opacity: 0, scale: 0.9 }}
+                                transition={{ type: "spring", stiffness: 520, damping: 34, mass: 0.6 }}
+                              />
+                            )}
+                          </AnimatePresence>
+                          {l.href.startsWith("/") ? (
+                            <Link href={l.href} className={cls} {...events}>
+                              <RollText>{l.label}</RollText>
+                            </Link>
+                          ) : (
+                            <a href={l.href} className={cls} {...events}>
+                              <RollText>{l.label}</RollText>
+                            </a>
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </nav>
+              </MotionConfig>
+            </LiquidGlass>
+            <ArrowPillButton href={`mailto:${site.email}`} label="Get in touch" arrow="right" tone="teal" size="md" />
+          </div>
+        </motion.header>
+      )}
+    </AnimatePresence>
+  );
+}

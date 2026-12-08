@@ -2,20 +2,32 @@
 
 /* Design tokens. Change colours here and the whole site follows. */
 @theme {
-  --color-ink: #0a0a0b;
-  --color-ink-2: #111114;
-  --color-card: #141418;
-  --color-line: #26262c;
-  --color-line-soft: #1c1c21;
-  --color-fg: #ededee;
-  --color-muted: #9a9aa3;
-  --color-dim: #6b6b74;
-  --color-accent: #ffae80;
-  --color-accent-strong: #ff8f57;
-  --color-accent-ink: #2a1507;
+  /* Palette "Sunny Beach Day": #264653 navy, #2A9D8F teal, #E9C46A saffron,
+     #F4A261 sand, #E76F51 coral. Navy carries the backgrounds, teal is the
+     main accent, saffron highlights, sand and coral are for tiny touches only. */
+  --color-navy: #264653;
+  --color-ink: #10232b;
+  --color-ink-2: #142c35;
+  --color-card: #18343e;
+  --color-line: #2a4a55;
+  --color-line-soft: #1d3a44;
+  --color-fg: #f5efe3;
+  --color-muted: #a7bbbf;
+  --color-dim: #7b959b;
+  --color-accent: #33ab9c; /* palette teal #2A9D8F, lifted slightly so small text passes AA on cards */
+  --color-accent-strong: #46c2b2;
+  --color-accent-ink: #0d1f26;
+  --color-highlight: #e9c46a;
+  --color-sand: #f4a261;
+  --color-coral: #e76f51;
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  /* Type system: display = Anton (giant name, wordmark, big titles, all caps);
+     heading = Bricolage Grotesque (sentence-case headlines); sans = Geist
+     (body and UI); mono = Geist Mono (small uppercase labels). */
+  --font-display: var(--font-anton), "Arial Narrow", sans-serif;
+  --font-heading: var(--font-bricolage), var(--font-geist-sans), sans-serif;
 
   --animate-rise: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   @keyframes rise {
@@ -49,6 +61,116 @@ body {
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
   border-radius: 4px;
+}
+
+/* iOS-style "liquid glass". .glass for panels, .glass-strong for cards,
+   buttons and menus sitting on top of them. The ::before rim is a gradient
+   border (brighter at the top-left) drawn with a mask, like light catching
+   the edge of a glass pane. In the components layer so utilities
+   (absolute, rounded-*, padding) still win. */
+@layer components {
+  /* Button hover glow in the button's own colour. Set the colour per button
+     with [--glow:R_G_B] (space-separated RGB); --glow-alpha softens it. */
+  .btn-glow {
+    --glow: 245 239 227;
+    --glow-alpha: 0.55;
+    transition:
+      box-shadow 0.4s cubic-bezier(0.65, 0, 0.25, 1),
+      background-color 0.2s,
+      border-color 0.2s,
+      color 0.2s;
+  }
+  .btn-glow:hover,
+  .btn-glow:focus-visible {
+    box-shadow:
+      0 0 0 1px rgb(var(--glow) / calc(var(--glow-alpha) * 0.45)),
+      0 10px 34px -6px rgb(var(--glow) / var(--glow-alpha));
+  }
+
+  .glass,
+  .glass-strong {
+    position: relative;
+    isolation: isolate;
+    background: linear-gradient(145deg, rgb(255 255 255 / 0.13), rgb(255 255 255 / 0.04) 55%, rgb(255 255 255 / 0.07));
+    -webkit-backdrop-filter: blur(28px) saturate(170%);
+    backdrop-filter: blur(28px) saturate(170%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.28),
+      inset 0 -1px 0 rgb(255 255 255 / 0.05),
+      0 24px 60px rgb(5 15 20 / 0.35);
+  }
+  .glass-strong {
+    background: linear-gradient(145deg, rgb(255 255 255 / 0.18), rgb(255 255 255 / 0.07));
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    backdrop-filter: blur(18px) saturate(180%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.35),
+      0 10px 30px rgb(5 15 20 / 0.25);
+  }
+  .glass::before,
+  .glass-strong::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.08) 40%, rgb(255 255 255 / 0.04) 60%, rgb(255 255 255 / 0.3));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass,
+    .glass-strong {
+      background: rgb(22 44 52 / 0.94);
+    }
+  }
+
+  /* iOS 26 "Liquid Glass", light: a clear pane that bends what is behind it
+     at the edges (lensing comes from components/ui/LiquidGlass.tsx on
+     Chromium), lifts its colour, catches a bright specular rim top-left and
+     bottom-right, and floats on a soft shadow. Elsewhere it falls back to
+     blur + saturate, which is what Safari's own web glass looks like. */
+  .glass-light {
+    position: relative;
+    isolation: isolate;
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.22));
+    -webkit-backdrop-filter: blur(10px) saturate(190%) brightness(1.04);
+    backdrop-filter: blur(10px) saturate(190%) brightness(1.04);
+    box-shadow:
+      inset 0 1px 1px rgb(255 255 255 / 0.95),
+      inset 0 -1px 1px rgb(255 255 255 / 0.4),
+      inset 0 -12px 18px -14px rgb(16 35 43 / 0.12),
+      0 10px 30px -10px rgb(16 35 43 / 0.28),
+      0 1px 3px rgb(16 35 43 / 0.08);
+  }
+  .glass-light::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      135deg,
+      rgb(255 255 255 / 0.95),
+      rgb(255 255 255 / 0.25) 30%,
+      rgb(255 255 255 / 0.05) 55%,
+      rgb(255 255 255 / 0.25) 80%,
+      rgb(255 255 255 / 0.85)
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass-light {
+      background: rgb(255 255 255 / 0.9);
+    }
+  }
 }
 
 /* Elements revealed on scroll (see components/Reveal.tsx) */

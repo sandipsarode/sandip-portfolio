@@ -1,11 +1,15 @@
 import type { Metadata, Viewport } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import { Anton, Bricolage_Grotesque } from "next/font/google";
 import { site } from "@/content/site";
 import { siteUrl } from "@/lib/url";
 import "./globals.css";
+
+// Condensed display face, used only for the giant name in the hero.
+const anton = Anton({ weight: "400", subsets: ["latin"], variable: "--font-anton", display: "swap" });
+// Headline voice (sentence case): intro text, section headings, card titles.
+const bricolage = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -24,18 +28,15 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0a0b",
+  themeColor: "#10232b",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable} h-full antialiased`}>
+    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable} ${anton.variable} ${bricolage.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-ink text-fg">
-        <Navbar />
-        <main id="main" className="flex-1">
-          {children}
-        </main>
-        <Footer />
+        {/* Menu and footer live in app/(site)/layout.tsx; the home page has its own framed hero. */}
+        {children}
       </body>
     </html>
   );

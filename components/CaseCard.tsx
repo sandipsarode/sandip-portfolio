@@ -1,10 +1,11 @@
 import Link from "next/link";
 import ScreenImage from "@/components/ScreenImage";
+import RollText from "@/components/ui/RollText";
 import type { CaseStudy } from "@/content/work";
 
 export default function CaseCard({ study, total }: { study: CaseStudy; total: number }) {
   return (
-    <article className="group grid gap-8 rounded-3xl border border-line bg-card p-5 transition hover:border-dim sm:p-7 lg:grid-cols-[1fr_1.25fr] lg:items-center">
+    <article className="group group/roll grid gap-8 rounded-3xl border border-line bg-card p-5 transition hover:border-dim sm:p-7 lg:grid-cols-[1fr_1.25fr] lg:items-center">
       <div className="order-2 lg:order-1">
         <div className="flex items-center gap-3 font-mono text-xs text-dim">
           <span>
@@ -27,9 +28,10 @@ export default function CaseCard({ study, total }: { study: CaseStudy; total: nu
           <span className="font-mono text-sm text-fg">{study.scope}</span>
           <Link
             href={`/work/${study.slug}`}
-            className="rounded-full bg-fg px-4 py-2 text-sm font-medium text-ink transition group-hover:bg-accent"
+            className="group/roll btn-glow inline-flex rounded-full bg-fg px-4 py-2 text-sm font-medium text-ink [--glow:51_171_156] group-hover:bg-accent"
           >
-            View case study <span className="sr-only">: {study.title}</span>→
+            <RollText>View case study →</RollText>
+            <span className="sr-only">: {study.title}</span>
           </Link>
         </div>
       </div>

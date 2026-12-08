@@ -14,8 +14,8 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#0a0a0b",
-          color: "#ededee",
+          background: "#10232b",
+          color: "#f5efe3",
           padding: 72,
         }}
       >
@@ -25,8 +25,8 @@ export default function OpengraphImage() {
               width: 56,
               height: 56,
               borderRadius: 999,
-              background: "#ffae80",
-              color: "#2a1507",
+              background: "#2a9d8f",
+              color: "#0d1f26",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -39,9 +39,9 @@ export default function OpengraphImage() {
         </div>
         <div style={{ display: "flex", flexDirection: "column", fontSize: 68, fontWeight: 600, lineHeight: 1.08 }}>
           <span>Requirements, user stories</span>
-          <span style={{ color: "#ffae80" }}>and usable screens.</span>
+          <span style={{ color: "#e9c46a" }}>and usable screens.</span>
         </div>
-        <div style={{ fontSize: 26, color: "#9a9aa3" }}>Analyst – UI/UX Developer · Pune, India</div>
+        <div style={{ fontSize: 26, color: "#a7bbbf" }}>Analyst – UI/UX Developer · Pune, India</div>
       </div>
     ),
     size,

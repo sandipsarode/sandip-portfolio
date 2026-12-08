@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import DownloadCvButton from "@/components/ui/DownloadCvButton";
 import { site } from "@/content/site";
 
 const links = [
@@ -50,12 +51,7 @@ export default function Navbar() {
         </ul>
 
         <div className="flex items-center gap-3">
-          <a
-            href={site.cv}
-            className="hidden rounded-full bg-fg px-4 py-2 text-sm font-medium text-ink transition hover:bg-accent sm:inline-block"
-          >
-            Download CV
-          </a>
+          <DownloadCvButton size="sm" className="hidden sm:flex" />
           <button
             type="button"
             className="grid size-10 place-items-center rounded-full border border-line md:hidden"
@@ -84,9 +80,7 @@ export default function Navbar() {
               </li>
             ))}
             <li>
-              <a href={site.cv} className="mt-2 inline-block rounded-full bg-fg px-4 py-2 text-sm font-medium text-ink">
-                Download CV
-              </a>
+              <DownloadCvButton size="sm" className="mt-2 w-fit" />
             </li>
           </ul>
         </div>

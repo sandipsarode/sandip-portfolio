@@ -1,4 +1,5 @@
 import Reveal from "@/components/Reveal";
+import RollText from "@/components/ui/RollText";
 import { site } from "@/content/site";
 
 export default function ContactSection() {
@@ -8,22 +9,22 @@ export default function ContactSection() {
         <Reveal>
           <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent">Contact</p>
           <h2 className="mx-auto mt-4 max-w-2xl text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
-            Have a product that needs <span className="text-accent">clear requirements and better screens?</span>
+            Have a product that needs <span className="text-highlight">clear requirements and better screens?</span>
           </h2>
           <div className="mt-10 flex flex-wrap justify-center gap-3">
             <a
               href={`mailto:${site.email}`}
-              className="rounded-full bg-accent px-6 py-3 text-sm font-semibold text-accent-ink transition hover:bg-accent-strong"
+              className="group/roll btn-glow inline-flex rounded-full bg-accent px-6 py-3 text-sm font-semibold text-accent-ink [--glow:51_171_156] hover:bg-accent-strong"
             >
-              {site.email}
+              <RollText>{site.email}</RollText>
             </a>
             <a
               href={site.linkedin}
               target="_blank"
               rel="noreferrer"
-              className="rounded-full border border-line px-6 py-3 text-sm font-medium transition hover:border-fg"
+              className="group/roll btn-glow inline-flex rounded-full border border-line px-6 py-3 text-sm font-medium [--glow-alpha:0.3] hover:border-fg"
             >
-              LinkedIn ↗
+              <RollText>LinkedIn ↗</RollText>
             </a>
           </div>
         </Reveal>
