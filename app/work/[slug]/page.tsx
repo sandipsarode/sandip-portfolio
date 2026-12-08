@@ -5,7 +5,6 @@ import Blocks from "@/components/Blocks";
 import ContactSection from "@/components/ContactSection";
 import Reveal from "@/components/Reveal";
 import ScreenImage from "@/components/ScreenImage";
-import PharmaMock from "@/components/PharmaMock";
 import { caseStudies, getCaseStudy } from "@/content/work";
 
 // The whole page (and the 404 decision) depends on the slug, so there is no
@@ -30,7 +29,6 @@ export default async function CaseStudyPage(props: PageProps<"/work/[slug]">) {
 
   const index = caseStudies.findIndex((c) => c.slug === study.slug);
   const next = caseStudies[(index + 1) % caseStudies.length];
-  const isConcept = study.slug.startsWith("pharma");
 
   return (
     <>
@@ -72,11 +70,7 @@ export default async function CaseStudyPage(props: PageProps<"/work/[slug]">) {
         </header>
 
         <div className="mx-auto mt-10 max-w-6xl px-5 sm:px-8">
-          {isConcept ? (
-            <PharmaMock />
-          ) : (
-            <ScreenImage src={study.cover.src} alt={study.cover.alt} frame={study.cover.frame} priority />
-          )}
+          <ScreenImage src={study.cover.src} alt={study.cover.alt} frame={study.cover.frame} priority />
         </div>
 
         {/* Highlights */}

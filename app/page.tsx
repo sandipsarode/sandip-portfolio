@@ -86,7 +86,7 @@ export default function Home() {
         <Reveal>
           <SectionHeading
             eyebrow="Selected work"
-            title="Two live platforms and one domain concept"
+            title="Two live platforms, end to end"
             intro="Each case study shows the whole job: research, requirements, flows, design decisions, screens and delivery."
           />
         </Reveal>

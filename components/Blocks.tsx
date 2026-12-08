@@ -1,5 +1,4 @@
 import FigmaEmbed from "@/components/FigmaEmbed";
-import PharmaMock from "@/components/PharmaMock";
 import ScreenImage from "@/components/ScreenImage";
 import type { Block } from "@/content/work";
 
@@ -186,7 +185,5 @@ function BlockView({ block: b }: { block: Block }) {
     case "figma":
       return <FigmaEmbed url={b.url} title={b.title} />;
 
-    case "pharmaMock":
-      return <PharmaMock />;
   }
 }

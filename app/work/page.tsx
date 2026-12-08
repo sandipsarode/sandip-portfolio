@@ -6,7 +6,7 @@ import { caseStudies } from "@/content/work";
 
 export const metadata: Metadata = {
   title: "Work",
-  description: "Case studies in business analysis and UX design: MEDA grievance portal, Siemens Energy panel testing, and a pharma pricing concept.",
+  description: "Case studies in business analysis and UX design: MEDA grievance portal and Siemens Energy panel testing.",
 };
 
 export default function WorkPage() {

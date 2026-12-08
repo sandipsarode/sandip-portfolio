@@ -1,10 +1,8 @@
 import Link from "next/link";
 import ScreenImage from "@/components/ScreenImage";
-import PharmaMock from "@/components/PharmaMock";
 import type { CaseStudy } from "@/content/work";
 
 export default function CaseCard({ study, total }: { study: CaseStudy; total: number }) {
-  const isConcept = study.slug.startsWith("pharma");
   return (
     <article className="group grid gap-8 rounded-3xl border border-line bg-card p-5 transition hover:border-dim sm:p-7 lg:grid-cols-[1fr_1.25fr] lg:items-center">
       <div className="order-2 lg:order-1">
@@ -36,13 +34,7 @@ export default function CaseCard({ study, total }: { study: CaseStudy; total: nu
         </div>
       </div>
       <Link href={`/work/${study.slug}`} className="order-1 block lg:order-2" tabIndex={-1} aria-hidden>
-        {isConcept ? (
-          <div className="pointer-events-none aspect-[16/10] overflow-hidden rounded-2xl border border-line bg-ink-2 p-3 [&_.overflow-x-auto]:overflow-hidden">
-            <PharmaMock compact />
-          </div>
-        ) : (
-          <ScreenImage src={study.cover.src} alt={study.cover.alt} frame={study.cover.frame} link={false} />
-        )}
+        <ScreenImage src={study.cover.src} alt={study.cover.alt} frame={study.cover.frame} link={false} />
       </Link>
     </article>
   );

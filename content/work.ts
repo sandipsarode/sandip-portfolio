@@ -15,8 +15,7 @@ export type Block =
   | { type: "story"; title: string; story: string; criteria: string[]; links: string }
   | { type: "tree"; items: { area: string; who: string; screens: string[] }[] }
   | { type: "note"; text: string }
-  | { type: "figma"; url: string; title: string }
-  | { type: "pharmaMock" };
+  | { type: "figma"; url: string; title: string };
 
 export type Section = { id: string; eyebrow: string; title: string; blocks: Block[] };
 
@@ -560,107 +559,6 @@ export const caseStudies: CaseStudy[] = [
               "Built the entire frontend solo in Mendix, connected to REST APIs.",
               "Dashboards, defect tracking, test reports, QR panel identification and voice-guided test entry are live.",
               "Light and dark themes from one shared token module.",
-            ],
-          },
-        ],
-      },
-    ],
-  },
-  {
-    slug: "pharma-price-access-tracker",
-    number: "03",
-    title: "Price & Access Tracker",
-    client: "Self-initiated concept · Pharma pricing and market access",
-    category: "Concept · data-heavy UX",
-    summary:
-      "A concept dashboard for a pricing analyst who tracks list and net prices, reference-pricing exposure and reimbursement decisions across countries. I made it to learn the domain and practise designing data-heavy screens.",
-    tags: ["Concept", "Dashboards", "Pharma pricing", "Market access"],
-    scope: "Concept · in progress",
-    cover: { src: "/work/pharma/cover.png", alt: "Price and access tracker concept", frame: "Pharma concept cover (to design)" },
-    facts: [
-      { label: "Type", value: "Self-initiated concept, not client work" },
-      { label: "My role", value: "Research, information architecture, UX" },
-      { label: "Data", value: "Dummy data only" },
-      { label: "Status", value: "In progress" },
-    ],
-    highlights: [
-      { value: "3", label: "User types" },
-      { value: "5", label: "Questions it answers" },
-      { value: "1", label: "Coded concept screen" },
-    ],
-    sections: [
-      {
-        id: "why",
-        eyebrow: "Why this concept",
-        title: "Learning a domain by designing for it",
-        blocks: [
-          {
-            type: "p",
-            text: "Pricing and market access teams make decisions from dense, fast-changing data: prices in dozens of countries, confidential discounts, reference-pricing rules that link one country's price to another's, and health technology assessment (HTA) and reimbursement decisions. I wanted to understand those jobs well enough to design for them.",
-          },
-          { type: "note", text: "This is a learning concept with dummy data. It is not based on any company's product, data or screens." },
-        ],
-      },
-      {
-        id: "users",
-        eyebrow: "Users",
-        title: "Who would use it",
-        blocks: [
-          {
-            type: "cards",
-            items: [
-              { title: "Global pricing analyst", text: "Keeps prices consistent across countries and spots where a change in one market affects others." },
-              { title: "Market access manager", text: "Tracks HTA submissions and reimbursement decisions, and what evidence each market needs." },
-              { title: "Country affiliate lead", text: "Needs their own country's price, status and next deadline without digging through global reports." },
-            ],
-          },
-        ],
-      },
-      {
-        id: "questions",
-        eyebrow: "Jobs to be done",
-        title: "Five questions the screen must answer",
-        blocks: [
-          {
-            type: "list",
-            items: [
-              "What is the current list price of this product in each country, and when did it last change?",
-              "How far is the net price from the list price, where that is known?",
-              "If we change the price in one country, which other countries reference it?",
-              "Where is each country in the HTA and reimbursement process, and what is due next?",
-              "What changed this week that needs action?",
-            ],
-          },
-        ],
-      },
-      {
-        id: "concept",
-        eyebrow: "Concept screen",
-        title: "A first pass, built in code",
-        blocks: [
-          { type: "pharmaMock" },
-          {
-            type: "list",
-            items: [
-              "Comparison first: one row per country, so the eye reads across, not around.",
-              "Every number shows its source date, because pricing data is only useful if you know how fresh it is.",
-              "Status uses words and icons as well as colour.",
-              "Alerts are tied to an action and an owner, not just a red dot.",
-            ],
-          },
-        ],
-      },
-      {
-        id: "next",
-        eyebrow: "Next steps",
-        title: "What I'll do next",
-        blocks: [
-          {
-            type: "list",
-            items: [
-              "Talk to someone who works in pricing or market access and test the five questions against their real week.",
-              "Design the country detail and price-change impact screens in Figma, then a clickable prototype.",
-              "Run a short usability test on the prototype and write up what changed.",
             ],
           },
         ],

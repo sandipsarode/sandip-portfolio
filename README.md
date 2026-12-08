@@ -1,6 +1,6 @@
 # Sandip Sarode · Portfolio
 
-Next.js 16 + Tailwind CSS v4 portfolio. Dark theme, three case studies, CV download.
+Next.js 16 + Tailwind CSS v4 portfolio. Dark theme, two case studies, CV download.
 
 ## Run it locally (VS Code)
 
