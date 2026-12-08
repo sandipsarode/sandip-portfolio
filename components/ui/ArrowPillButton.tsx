@@ -17,6 +17,7 @@ const tones = {
   cream: { pill: "bg-fg text-accent-ink hover:bg-white", circle: "bg-accent text-accent-ink", glow: "" },
   teal: { pill: "bg-accent text-accent-ink hover:bg-accent-strong", circle: "bg-fg text-accent-ink", glow: "[--glow:51_171_156]" },
   ink: { pill: "bg-ink text-fg hover:bg-ink-2", circle: "bg-fg text-ink", glow: "[--glow:16_35_43] [--glow-alpha:0.35]" },
+  coral: { pill: "bg-coral text-ink hover:bg-[#ec7f62]", circle: "bg-ink text-coral", glow: "[--glow:231_111_81]" },
 };
 
 const arrows = {
@@ -39,6 +40,7 @@ export default function ArrowPillButton({
   size = "md",
   tone = "cream",
   download = false,
+  sheet = false,
   className = "",
 }: {
   href: string;
@@ -47,6 +49,8 @@ export default function ArrowPillButton({
   size?: keyof typeof sizes;
   tone?: keyof typeof tones;
   download?: boolean;
+  /** Open with the sheet page transition (components/PageTransitions). */
+  sheet?: boolean;
   className?: string;
 }) {
   const s = sizes[size];
@@ -68,7 +72,7 @@ export default function ArrowPillButton({
       {inner}
     </a>
   ) : (
-    <Link href={href} className={cls}>
+    <Link href={href} data-sheet={sheet || undefined} className={cls}>
       {inner}
     </Link>
   );

@@ -21,24 +21,28 @@ const links = [
   { href: `mailto:${site.email}`, label: "Contact" },
 ];
 
-export default function StickyNav() {
-  const [show, setShow] = useState(false);
+// alwaysOn: pages without the framed hero (case studies) show the bar from the
+// start instead of waiting for #hero to scroll away.
+export default function StickyNav({ alwaysOn = false }: { alwaysOn?: boolean }) {
+  const [heroGone, setHeroGone] = useState(false);
+  const show = alwaysOn || heroGone;
   const [active, setActive] = useState<string | null>(null);
 
   useEffect(() => {
+    if (alwaysOn) return;
     const hero = document.getElementById("hero");
     if (!hero) return;
-    const io = new IntersectionObserver(([e]) => setShow(!e.isIntersecting), { rootMargin: "-72px 0px 0px 0px" });
+    const io = new IntersectionObserver(([e]) => setHeroGone(!e.isIntersecting), { rootMargin: "-72px 0px 0px 0px" });
     io.observe(hero);
     return () => io.disconnect();
-  }, []);
+  }, [alwaysOn]);
 
   return (
     <AnimatePresence>
       {show && (
         <motion.header
           className="pointer-events-none fixed inset-x-0 top-0 z-50 flex items-center justify-between px-4 pt-3 sm:px-6 lg:px-9 lg:pt-4 [&>*]:pointer-events-auto"
-          initial={{ y: -90, opacity: 0 }}
+          initial={alwaysOn ? false : { y: -90, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: -90, opacity: 0 }}
           transition={{ duration: 0.5, ease: EASE }}

@@ -3,7 +3,9 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { BrowserBar } from "@/components/ui/BrowserFrame";
+import { AnimatePresence, motion } from "motion/react";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { Phone } from "@/components/home/DeviceShowcase";
 import RevealLine from "@/components/home/RevealLine";
 import { EASE } from "@/components/hero/intro";
@@ -30,11 +32,7 @@ function BrowserPage({ main, active }: { main: Service["main"]; active: boolean 
         tall ? "bottom-[-3%] right-[6%] top-[7%] w-[76%] rounded-t-xl" : "inset-x-[7%] top-1/2 -translate-y-1/2 rounded-xl"
       }`}
     >
-      <div className="flex h-6 shrink-0 items-center gap-1.5 border-b border-ink/8 bg-[#f4f2ee] px-3">
-        <span className="size-2 rounded-full bg-[#e76f51]/70" />
-        <span className="size-2 rounded-full bg-[#e9c46a]/80" />
-        <span className="size-2 rounded-full bg-[#33ab9c]/70" />
-      </div>
+      <BrowserBar compact />
       <div className={`relative overflow-hidden ${tall ? "flex-1" : ""}`}>
         <motion.div
           className={tall ? "absolute inset-x-0 top-0" : "relative"}
@@ -138,6 +136,7 @@ export default function Services() {
               <li key={it.name} className="border-b border-ink/12">
                 <Link
                   href={it.href}
+                  data-sheet={it.href.startsWith("/work/") || undefined}
                   onMouseEnter={() => enter(i)}
                   onFocus={() => enter(i)}
                   onBlur={() => setHovered(null)}
