@@ -2,7 +2,8 @@
 
 import { useRef } from "react";
 import Image from "next/image";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { motion, useScroll, useTransform } from "motion/react";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 import RevealLine from "@/components/home/RevealLine";
 import { EASE } from "@/components/hero/intro";
 import { process, type ProcessStep } from "@/content/site";
