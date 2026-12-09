@@ -79,7 +79,7 @@ All text lives in `content/`, so most updates need no component changes.
 
 | What | Where |
 |---|---|
-| Name, links, hero copy, services, process, résumé, contact, footer | `content/site.ts` |
+| Name, links, hero copy, services, process, résumé, contact, footer, About and Contact pages | `content/site.ts` |
 | Case studies and the home-page project cards | `content/work.ts` |
 | Colours and fonts | `app/globals.css` (`@theme` block) |
 | CV | `public/Sandip_Sarode_CV.pdf` |
@@ -96,6 +96,15 @@ FIGMA_TOKEN=<personal access token> node scripts/export-figma.mjs --force   # re
 ```
 
 Create the token in Figma → Settings → Security → Personal access tokens, with read-only file content scope. Never commit it.
+
+## Contact form
+
+The form on `/contact` emails each message to `site.email` through [Resend](https://resend.com), with the sender as the reply-to address (`app/(editorial)/contact/actions.ts`). It needs one environment variable:
+
+1. Create a free Resend account with the same address as `site.email`. Until you verify a domain, Resend's test sender only delivers to the account's own address.
+2. Create an API key and set `RESEND_API_KEY` in Vercel → Project → Settings → Environment Variables (Production and Preview), and in `.env.local` for local testing. See `.env.example`.
+
+Without the key, the form shows visitors your email address to write to instead. A hidden field and a minimum fill time filter out simple bots.
 
 ## Deployment
 

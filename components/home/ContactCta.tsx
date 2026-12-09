@@ -38,7 +38,8 @@ export default function ContactCta({
           </h2>
           <div className="mt-12 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <ArrowPillButton
-              href={`mailto:${site.email}`}
+              href="/contact"
+              sheet
               label={contact.button}
               arrow="right"
               tone="teal"

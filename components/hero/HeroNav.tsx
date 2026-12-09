@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useState } from "react";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import RollText from "@/components/ui/RollText";
-import { site } from "@/content/site";
 
 // Home menu. Desktop: a row of links at the top of the glass side panel.
 // Mobile: a glass "Menu" button that opens the same links in a dropdown.
@@ -13,7 +12,7 @@ import { site } from "@/content/site";
 const links = [
   { href: "/work", label: "Work" },
   { href: "/about", label: "About" },
-  { href: `mailto:${site.email}`, label: "Contact", external: true },
+  { href: "/contact", label: "Contact", external: false },
 ];
 
 type NavItem = (typeof links)[number];

@@ -47,6 +47,7 @@ export const footer = {
       links: [
         { label: "Work", href: "/work" },
         { label: "About", href: "/about" },
+        { label: "Contact", href: "/contact" },
         { label: "Process", href: "/#process" },
         { label: "Download CV", href: site.cv, download: true },
       ],
@@ -448,5 +449,33 @@ export const about = {
     image: aboutContact,
     imageAlt: "Sandip Sarode, smiling, arms crossed, leaning on his desk",
     imageBg: "#e9e1d4",
+  },
+};
+
+// Contact page (/contact): the intro beside the form, the form's words, and
+// what happens after someone writes. Messages are emailed to site.email (see
+// app/(editorial)/contact/actions.ts).
+export const contactPage = {
+  lines: ["Tell me what's", "on your mind"],
+  intro: "One short form. I read every message myself and reply within one working day.",
+  facts: [
+    { label: "Where", value: "Pune, India · working with people anywhere" },
+    { label: "Reply", value: "By email, within one working day" },
+  ],
+  form: {
+    heading: "Send a message",
+    note: "All fields except topic are required.",
+    topics: ["General question", "Work together", "Hiring", "Feedback", "Just saying hi"],
+    button: "Send message",
+    footnote: "I reply within one working day",
+  },
+  next: {
+    heading: "What happens next",
+    photo: { src: aboutSketch, alt: "Sandip at his desk, sketching in a notebook" },
+    steps: [
+      { when: "Within one working day", title: "A reply from me", text: "Not an autoresponder. I read every message myself and reply by email." },
+      { when: "If it helps", title: "A short call", text: "For anything that's easier to talk through, we find a time that suits you." },
+      { when: "After that", title: "Clear next steps", text: "Whatever we agreed, written down in plain English, so nothing gets lost." },
+    ],
   },
 };

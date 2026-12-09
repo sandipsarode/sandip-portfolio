@@ -1,6 +1,6 @@
 import RevealLine from "@/components/home/RevealLine";
 import ArrowPillButton from "@/components/ui/ArrowPillButton";
-import { about, site } from "@/content/site";
+import { about } from "@/content/site";
 import { split, wrap } from "@/components/case/layout";
 
 // Top of the About page: the two-line headline across the page, then a short
@@ -18,7 +18,8 @@ export default function AboutHero() {
         <div className="lg:col-start-2 lg:max-w-[36rem]">
           <p className="text-[clamp(1.05rem,1.25vw,1.25rem)] leading-relaxed text-ink/75">{hero.intro}</p>
           <ArrowPillButton
-            href={`mailto:${site.email}`}
+            href="/contact"
+            sheet
             label={hero.button}
             arrow="right"
             tone="teal"

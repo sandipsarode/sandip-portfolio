@@ -77,3 +77,35 @@ export default function ArrowPillButton({
     </Link>
   );
 }
+
+// The same pill as a form's submit button (the contact form's "Send").
+export function ArrowPillSubmit({
+  label,
+  size = "md",
+  tone = "ink",
+  disabled = false,
+  className = "",
+}: {
+  label: string;
+  size?: keyof typeof sizes;
+  tone?: keyof typeof tones;
+  disabled?: boolean;
+  className?: string;
+}) {
+  const s = sizes[size];
+  const a = arrows.right;
+  const t = tones[tone];
+  return (
+    <button
+      type="submit"
+      disabled={disabled}
+      className={`group/roll btn-glow flex items-center justify-between rounded-full font-semibold disabled:cursor-wait disabled:opacity-70 ${t.pill} ${t.glow} ${s.pill} ${className}`}
+    >
+      <RollText direction="right">{label}</RollText>
+      <span className={`relative grid shrink-0 place-items-center overflow-hidden rounded-full ${t.circle} ${s.circle}`}>
+        <a.Icon size={s.icon} weight="bold" aria-hidden className={`${rollMotion} ${a.out}`} />
+        <a.Icon size={s.icon} weight="bold" aria-hidden className={`absolute ${rollMotion} ${a.in}`} />
+      </span>
+    </button>
+  );
+}
