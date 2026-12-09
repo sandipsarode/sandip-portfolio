@@ -1,4 +1,4 @@
-import { AmazonLogo, MicrosoftExcelLogo } from "@phosphor-icons/react";
+import { AmazonLogo, MicrosoftExcelLogo } from "@phosphor-icons/react/ssr";
 import { brandPaths } from "@/components/home/brand-icons";
 import type { ToolIcon as ToolIconName } from "@/content/site";
 
