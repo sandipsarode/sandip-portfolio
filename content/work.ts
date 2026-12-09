@@ -40,7 +40,7 @@ export type Showcase = {
   };
 };
 
-// The editorial top of a case-study page (app/(case)/work/[slug]): facts row,
+// The editorial top of a case-study page (app/(editorial)/work/[slug]): facts row,
 // brief, approach, the product on screens, the result and a screen gallery.
 // The detailed sections below it still come from `sections`.
 export type Shot = { src: string; alt: string };
