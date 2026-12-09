@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import RevealLine from "@/components/home/RevealLine";
 import ArrowPillButton from "@/components/ui/ArrowPillButton";
 import { contact, site } from "@/content/site";
@@ -9,7 +9,22 @@ import { contact, site } from "@/content/site";
 // portrait. It scrolls normally; the footer below it rises with its content
 // lagging (see Footer.tsx).
 
-export default function ContactCta() {
+type Props = {
+  headline?: string;
+  accent?: string;
+  image?: string | StaticImageData;
+  imageAlt?: string;
+  imageBg?: string;
+};
+
+// The About page passes its own words and photo; the home page uses the defaults.
+export default function ContactCta({
+  headline = contact.headline,
+  accent = contact.accent,
+  image = contact.image,
+  imageAlt = contact.imageAlt,
+  imageBg = contact.imageBg,
+}: Props) {
   return (
     <section aria-labelledby="contact-heading" className="relative bg-fg px-2 pb-14 pt-6 sm:px-4 lg:px-[2.5%] lg:pb-20">
       <div className="grid gap-3 lg:h-[min(calc(100svh-122px),660px)] lg:grid-cols-[1.15fr_1fr]">
@@ -18,8 +33,8 @@ export default function ContactCta() {
             id="contact-heading"
             className="font-heading text-[clamp(2.6rem,5vw,5.25rem)] font-semibold leading-[0.98] tracking-[-0.045em]"
           >
-            <RevealLine text={contact.headline} />
-            <RevealLine text={contact.accent} className="text-highlight" />
+            <RevealLine text={headline} />
+            <RevealLine text={accent} className="text-highlight" />
           </h2>
           <div className="mt-12 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <ArrowPillButton
@@ -44,11 +59,12 @@ export default function ContactCta() {
 
         <div
           className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] sm:aspect-[4/3] lg:aspect-auto"
-          style={{ background: contact.imageBg }}
+          style={{ background: imageBg }}
         >
           <Image
-            src={contact.image}
-            alt={contact.imageAlt}
+            src={image}
+            alt={imageAlt}
+            placeholder={typeof image === "string" ? "empty" : "blur"}
             fill
             sizes="(min-width: 1024px) 45vw, 100vw"
             className="object-cover object-top"
