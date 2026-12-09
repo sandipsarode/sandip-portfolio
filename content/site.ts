@@ -1,6 +1,14 @@
 // All personal content for the site lives here. Edit text in this file;
 // the components read from it.
 
+// About page photos (static imports, so Next adds sizes and blur placeholders).
+import aboutContact from "@/public/me/about/contact.webp";
+import aboutDesk from "@/public/me/about/desk.webp";
+import aboutHero from "@/public/me/about/hero.webp";
+import aboutScreens from "@/public/me/about/screens.webp";
+import aboutSketch from "@/public/me/about/sketch.webp";
+import aboutWorkshop from "@/public/me/about/workshop.webp";
+
 export const site = {
   name: "Sandip Sarode",
   fullName: "Sandip S. Sarode",
@@ -13,7 +21,7 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/sandipss/",
   github: "https://github.com/sandipsarode",
   cv: "/Sandip_Sarode_CV.pdf",
-  photo: "/sandip.webp",
+  photo: "/me/about/desk.webp",
   // Small round avatar in the home menu: a square crop of the photo, centred on the face.
   avatar: "/me/avatar.webp",
   // Hero illustration (transparent PNG) and its grayscale depth map, same size;
@@ -383,4 +391,62 @@ export const contact = {
   image: "/me/contact-teal.webp",
   imageAlt: "Illustrated portrait of Sandip Sarode, smiling",
   imageBg: "#1a3f4f",
+};
+
+// About page (/about), top to bottom. Principles: the first word is shown
+// solid, the rest lights up as it scrolls in.
+export const about = {
+  hero: {
+    lines: ["I map the process,", "then I design the screens."],
+    intro:
+      "I'm Sandip, an analyst and UI/UX developer in Pune. I take a product from the first workshop to go-live, so the person who writes your requirements is the one who designs your screens, and often builds them.",
+    button: "Write to me",
+    meta: [
+      [site.name, site.role, site.location],
+      ["2 live platforms", "3+ years in software"],
+    ],
+    photo: { src: aboutHero, alt: "Sandip at his desk, working on a dashboard design on a large monitor" },
+  },
+  story: {
+    heading: "Workshop to go-live",
+    photo: { src: aboutDesk, alt: "Portrait of Sandip Sarode at his desk" },
+    lead: "I work with government and enterprise teams whose processes have many roles, rules and approvals.",
+    paragraphs: [
+      "I started as a developer, moved into UI/UX, and now work where business analysis and design meet: understanding how people actually work, writing it down clearly, and turning it into screens they can use.",
+      "On the MEDA grievance portal I ran on-site workshops with government officers, wrote the BRD with 37 tracked change requests, designed the flows and screens, and saw it through 162 UAT cases to a statewide launch. On Siemens Energy's panel testing platform I mapped a nine-stage lifecycle into 20 screens on the Siemens design guidelines, then built the frontend myself.",
+      "Because I can build what I design, my designs are grounded in what is feasible, and my handoffs are ones developers can work from.",
+    ],
+    toolsLabel: "Tools, by projects used on",
+  },
+  principles: {
+    heading: "What I hold to",
+    note: "Four things every project has to get right before it goes live.",
+    items: [
+      { word: "Clarity.", rest: "Every rule written down.", note: "Business rules and edge cases signed off before a screen is drawn." },
+      { word: "Empathy.", rest: "Designed for how people work.", note: "On-site observation first: officers, engineers and citizens, where they work." },
+      { word: "Traceability.", rest: "Every screen ties back.", note: "Requirements, stories and test cases stay linked through every change request." },
+      { word: "Delivery.", rest: "Tested by role, then shipped.", note: "162 UAT cases on MEDA. I stay until it works for real users." },
+    ],
+  },
+  path: {
+    heading: "The path so far",
+    note: "Developer first, then design, then analysis. Each step kept the last one.",
+  },
+  behind: {
+    heading: "Behind the work",
+    note: "Paper first, then the screen, then the people who'll use it.",
+    link: { label: "See the work", href: "/work" },
+    photos: [
+      { src: aboutSketch, alt: "Sandip sketching a user flow in a notebook", caption: "Flows on paper, before anything moves on screen" },
+      { src: aboutScreens, alt: "Sandip reviewing a grid of app screens on his monitor", caption: "Every screen of a module, side by side" },
+      { src: aboutWorkshop, alt: "Sandip walking two stakeholders through a process flow on a whiteboard", caption: "Walking stakeholders through the flow" },
+    ],
+  },
+  contact: {
+    headline: "Tell me about the process",
+    accent: "you need mapped.",
+    image: aboutContact,
+    imageAlt: "Sandip Sarode, smiling, arms crossed, leaning on his desk",
+    imageBg: "#e9e1d4",
+  },
 };
