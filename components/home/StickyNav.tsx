@@ -18,7 +18,7 @@ import { site } from "@/content/site";
 const links = [
   { href: "/work", label: "Work" },
   { href: "/about", label: "About" },
-  { href: `mailto:${site.email}`, label: "Contact" },
+  { href: "/contact", label: "Contact" },
 ];
 
 // alwaysOn: pages without the framed hero (case studies) show the bar from the
@@ -84,7 +84,7 @@ export default function StickyNav({ alwaysOn = false }: { alwaysOn?: boolean }) 
                             )}
                           </AnimatePresence>
                           {l.href.startsWith("/") ? (
-                            <Link href={l.href} className={cls} {...events}>
+                            <Link href={l.href} data-sheet={l.href === "/contact" || undefined} className={cls} {...events}>
                               <RollText>{l.label}</RollText>
                             </Link>
                           ) : (
@@ -99,7 +99,7 @@ export default function StickyNav({ alwaysOn = false }: { alwaysOn?: boolean }) 
                 </nav>
               </MotionConfig>
             </LiquidGlass>
-            <ArrowPillButton href={`mailto:${site.email}`} label="Get in touch" arrow="right" tone="teal" size="md" />
+            <ArrowPillButton href="/contact" label="Get in touch" arrow="right" tone="teal" size="md" sheet />
           </div>
         </motion.header>
       )}
