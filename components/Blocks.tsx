@@ -98,7 +98,7 @@ function BlockView({ block: b }: { block: Block }) {
     case "timers":
       return (
         <div>
-          <p className="font-mono text-xs uppercase tracking-[0.16em] text-dim">4 · If nobody acts</p>
+          <p className="font-mono text-xs uppercase tracking-[0.16em] text-dim">{b.label ?? "4 · If nobody acts"}</p>
           <ol className="mt-3 grid gap-3 md:grid-cols-3">
             {b.items.map((t) => (
               <li key={t.when} className="flex items-center gap-4 rounded-2xl border border-accent/30 bg-accent/5 p-4">
