@@ -38,7 +38,7 @@ export default function WorkStack() {
         </h2>
         <div className="max-w-[36ch] lg:pb-3 lg:text-right">
           <p className="leading-relaxed text-ink/70">
-            Two live platforms, from the first workshop to go-live. Each one written, designed and built by me.
+            Three live platforms, from the first workshop to go-live. Requirements, design and frontend by me.
           </p>
           <Link
             href="/work"
