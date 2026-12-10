@@ -27,6 +27,17 @@ export default function StickyNav({ alwaysOn = false }: { alwaysOn?: boolean }) 
   const [heroGone, setHeroGone] = useState(false);
   const show = alwaysOn || heroGone;
   const [active, setActive] = useState<string | null>(null);
+  // The footer carries its own brand, so the logo pill steps aside as soon as
+  // the footer's top edge comes on screen (and returns when it scrolls away).
+  const [footerIn, setFooterIn] = useState(false);
+
+  useEffect(() => {
+    const footer = document.querySelector("footer");
+    if (!footer) return;
+    const io = new IntersectionObserver(([e]) => setFooterIn(e.isIntersecting));
+    io.observe(footer);
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
     if (alwaysOn) return;
@@ -47,21 +58,34 @@ export default function StickyNav({ alwaysOn = false }: { alwaysOn?: boolean }) 
           exit={{ y: -90, opacity: 0 }}
           transition={{ duration: 0.5, ease: EASE }}
         >
-          <LiquidGlass className="rounded-full">
-            <Link href="/" className="flex items-center gap-2.5 py-1 pl-1 pr-4" aria-label={`${site.name}, home`}>
-              <span className="relative size-9 overflow-hidden rounded-full ring-2 ring-white/90">
-                <Image src={site.avatar} alt="" fill sizes="36px" quality={95} className="object-cover" />
-              </span>
-              <span className="font-display text-[1.5rem] uppercase leading-none tracking-wide text-ink">
-                {site.name.split(" ")[0]}
-              </span>
-            </Link>
-          </LiquidGlass>
+          <motion.div
+            animate={footerIn ? { opacity: 0, y: -24, scale: 0.92 } : { opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.4, ease: EASE }}
+            className={footerIn ? "pointer-events-none" : undefined}
+            aria-hidden={footerIn || undefined}
+            inert={footerIn || undefined}
+          >
+            <LiquidGlass className="rounded-full">
+              <Link href="/" className="flex items-center gap-2.5 py-1 pl-1 pr-4" aria-label={`${site.name}, home`}>
+                <span className="relative size-9 overflow-hidden rounded-full ring-2 ring-white/90">
+                  <Image src={site.avatar} alt="" fill sizes="36px" quality={95} className="object-cover" />
+                </span>
+                <span className="font-display text-[1.5rem] uppercase leading-none tracking-wide text-ink">
+                  {site.name.split(" ")[0]}
+                </span>
+              </Link>
+            </LiquidGlass>
+          </motion.div>
 
           <div className="flex items-center gap-2.5">
             <LiquidGlass className="hidden rounded-full sm:block">
               <MotionConfig reducedMotion="user">
-                <nav aria-label="Main" className="p-1" onMouseLeave={() => setActive(null)} onBlur={() => setActive(null)}>
+                <nav
+                  aria-label="Main"
+                  className="p-1"
+                  onMouseLeave={() => setActive(null)}
+                  onBlur={() => setActive(null)}
+                >
                   <ul className="flex items-center">
                     {links.map((l) => {
                       const cls = `group/roll relative z-10 block rounded-full px-4 py-2 text-[13px] font-semibold uppercase tracking-[0.08em] outline-none transition-colors ${
@@ -84,7 +108,12 @@ export default function StickyNav({ alwaysOn = false }: { alwaysOn?: boolean }) 
                             )}
                           </AnimatePresence>
                           {l.href.startsWith("/") ? (
-                            <Link href={l.href} data-sheet={l.href === "/contact" || undefined} className={cls} {...events}>
+                            <Link
+                              href={l.href}
+                              data-sheet={l.href === "/contact" || undefined}
+                              className={cls}
+                              {...events}
+                            >
                               <RollText>{l.label}</RollText>
                             </Link>
                           ) : (
