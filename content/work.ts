@@ -10,7 +10,7 @@ export type Block =
   | { type: "stats"; items: { value: string; label: string }[] }
   | { type: "cards"; items: { title: string; text: string }[] }
   | { type: "flow"; lanes: { title: string; steps: { title: string; text: string }[] }[] }
-  | { type: "timers"; items: { when: string; what: string }[] }
+  | { type: "timers"; label?: string; items: { when: string; what: string }[] }
   | { type: "decisions"; items: { title: string; problem: string; decision: string; why: string }[] }
   | { type: "story"; title: string; story: string; criteria: string[]; links: string }
   | { type: "tree"; items: { area: string; who: string; screens: string[] }[] }
@@ -86,6 +86,8 @@ const MEDA_FIGMA =
   "https://www.figma.com/design/rYNiDH8mIoptDuwbJtaThj/MEDA-IGMP-%E2%80%93-Key-Screens?node-id=0-1";
 const SIEMENS_FIGMA =
   "https://www.figma.com/design/1noEC2PKYXoLELXEH37xCl/Siemens-Intelligent-FAT-%E2%80%93-Key-Screens?node-id=0-1";
+const ATTENDANCE_FIGMA =
+  "https://www.figma.com/design/zM14hYFHxrzeWAptCa2y93/SpeedIn-Attendance-%E2%80%93-Key-Screens?node-id=0-1";
 
 export const caseStudies: CaseStudy[] = [
   {
@@ -719,6 +721,322 @@ export const caseStudies: CaseStudy[] = [
               "Built the entire frontend solo in Mendix, connected to REST APIs.",
               "Dashboards, defect tracking, test reports, QR panel identification and voice-guided test entry are live.",
               "Light and dark themes from one shared token module.",
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "speedin-attendance",
+    number: "03",
+    title: "SpeedIn Attendance · attendance, leave and WFH",
+    client: "Speed IT Innovations",
+    category: "Product case study: BRD, UX and frontend",
+    summary:
+      "An installable web app built to replace the company's Excel attendance sheet. I wrote the BRD and business rules, designed 13 screens for phone and desktop in light and dark, and built the React frontend; a teammate built the FastAPI backend.",
+    tags: ["BRD", "Business rules", "UX/UI", "PWA"],
+    scope: "3 roles · 13 screens · phone + desktop",
+    cover: { src: "/work/attendance/cover.png", alt: "SpeedIn Attendance key screens cover", frame: "Cover — Light" },
+    showcase: {
+      name: "SpeedIn Attendance",
+      subtitle: "Attendance, leave and WFH · Speed IT Innovations",
+      label: "Case study · Live",
+      blurb:
+        "Check in, ask for leave or WFH, approve, export. I wrote the BRD and its rules, designed 13 screens for phone and desktop, and built the React frontend for employees, managers and HR.",
+      tags: ["BRD", "Business rules", "UX/UI", "React"],
+      stat: { value: "13", label: "screens, phone and desktop" },
+      visual: {
+        bg: "radial-gradient(100% 90% at 88% 100%, rgba(46,196,182,0.26) 0%, transparent 55%), radial-gradient(80% 70% at 10% 0%, rgba(139,92,246,0.35) 0%, transparent 60%), linear-gradient(150deg, #160b33 0%, #36196f 100%)",
+        accent: "#8b5cf6",
+        eyebrow: "Speed IT Innovations",
+        headline: "Check in, ask for leave, approve. One app instead of a spreadsheet.",
+        chips: ["Light + dark", "3 roles", "Live"],
+        main: { src: "/work/attendance/month-dashboard.png", alt: "HR month dashboard on a laptop" },
+        second: { src: "/work/attendance/phone-checked-in-dark.png", alt: "Home screen after check-in on a phone, dark theme", device: "phone" },
+      },
+    },
+    page: {
+      meta: [
+        { label: "Project", value: "SpeedIn Attendance", sub: "Internal product · Speed IT Innovations" },
+        { label: "Role", value: "BRD, UX/UI and frontend", sub: "Backend by a teammate" },
+        { label: "Platform", value: "React 19", sub: "FastAPI · PostgreSQL · Vercel" },
+        { label: "Scale", value: "3 roles", sub: "13 screens · phone + desktop" },
+        { label: "Live app", value: "attendance.speedinnovations.in", href: "https://attendance.speedinnovations.in" },
+      ],
+      brief:
+        "Attendance lived in an Excel sheet: In, Out, WFH and Leave columns for every day. Nobody could see who was in today, free WFH days were counted by hand, and leave was asked for in chat. The team needed one place to check in, ask for leave or WFH and see it approved, with HR able to correct any day and export the month.",
+      briefShot: { src: "/work/attendance/team-today.png", alt: "HR's Team today view" },
+      approach:
+        "Rules before screens. The BRD settled office hours, when someone counts as late, two free WFH days with half days counting half, who approves whose requests, and how weekends and holidays behave. Then flows for each role, then thirteen screens in Figma in a Liquid Glass style on SpeedIn's purple, and then the React frontend on my teammate's API.",
+      approachShot: { src: "/work/attendance/attendance-sheet.png", alt: "HR's attendance sheet with a correction open" },
+      live: {
+        title: "The live app",
+        note: "Internal to Speed IT Innovations, installable on phones. Screens use demo data.",
+        href: "https://attendance.speedinnovations.in",
+        linkLabel: "Visit the app",
+        desktop: { src: "/work/attendance/desktop-home.png", alt: "Employee home on desktop" },
+        second: { src: "/work/attendance/phone-home.png", alt: "Employee home on a phone, before check-in", device: "phone" },
+      },
+      result: {
+        value: "208",
+        label: "automated tests, frontend and backend",
+        text: "Every planned feature is released on the app's own domain, with emails verified and the daily reminder jobs running. Requests route to the right approver on their own, and HR can still download the month as Excel in the old sheet's layout, so month-end doesn't have to change. The team moves over from the spreadsheet next.",
+      },
+      more: {
+        title: "More of the app",
+        note: "4 more screens, light and dark.",
+        items: [
+          { src: "/work/attendance/month-dashboard.png", alt: "Month dashboard for HR" },
+          { src: "/work/attendance/requests.png", alt: "Leave and WFH requests to approve" },
+          { src: "/work/attendance/desktop-attendance-dark.png", alt: "My attendance, dark theme" },
+          { src: "/work/attendance/desktop-login.png", alt: "Sign-in screen" },
+        ],
+      },
+      skip: ["problem"],
+    },
+    facts: [
+      { label: "Client", value: "Speed IT Innovations (internal product)" },
+      { label: "My role", value: "BRD and documentation, UX/UI design and the frontend" },
+      { label: "Backend", value: "FastAPI and PostgreSQL, built by a teammate" },
+      { label: "Frontend", value: "React 19 · Tailwind CSS 4 · React Router · React Query" },
+      { label: "Themes", value: "Light and dark · installable on phones" },
+      { label: "Live app", value: "attendance.speedinnovations.in", href: "https://attendance.speedinnovations.in" },
+    ],
+    highlights: [
+      { value: "3", label: "Roles: employee, manager, HR" },
+      { value: "13", label: "Key screens, phone and desktop" },
+      { value: "208", label: "Automated tests" },
+      { value: "2", label: "Themes, light and dark" },
+    ],
+    sections: [
+      {
+        id: "problem",
+        eyebrow: "The problem",
+        title: "From a spreadsheet to an app",
+        blocks: [
+          {
+            type: "p",
+            text: "Attendance for the Pune team was an Excel sheet with In Time, Out Time, WFH and On Leave columns for every day. HR filled it in, counted WFH days by hand and chased approvals over chat. The goal: an app people open every morning, that applies the rules for them.",
+          },
+        ],
+      },
+      {
+        id: "users",
+        eyebrow: "Users and roles",
+        title: "Three roles, one set of rules",
+        blocks: [
+          {
+            type: "cards",
+            items: [
+              { title: "Employee", text: "Checks in and out, sees their own month, asks for leave or WFH and cancels while it is pending, manages their profile and photo." },
+              { title: "Manager", text: "Everything an employee does, plus their team today, a read-only week sheet, the month for their team, and approvals for their reports." },
+              { title: "HR", text: "The whole company: today, the month dashboard, the sheet with corrections, every approval, holidays, people and the Excel export." },
+            ],
+          },
+          {
+            type: "note",
+            text: "Limits for everyone: nobody decides their own request, HR can't change their own role or deactivate themselves, and the app always keeps at least one active HR.",
+          },
+        ],
+      },
+      {
+        id: "requirements",
+        eyebrow: "Requirements",
+        title: "The BRD: rules first",
+        blocks: [
+          {
+            type: "p",
+            text: "I wrote the BRD and the documentation before any screen: what counts as late, how WFH is allowed, who approves what, and what happens on weekends and holidays. The screens, and my teammate's API, were built to it.",
+          },
+          {
+            type: "list",
+            items: [
+              "Office hours are 10:30 to 19:30. Checking in after 11:00 is late; 11:00 exactly is on time.",
+              "Two free WFH days a month, a half day counting 0.5. After that, every WFH needs approval.",
+              "Leave always needs approval, and people are asked to apply at least a day ahead.",
+              "On a half-leave day you can still check in, and you are never marked late.",
+              "Weekends and holidays are never late, don't use up WFH days and are skipped in date ranges.",
+              "Checking in from the office is matched to the office location, within 150 m.",
+            ],
+          },
+          {
+            type: "stats",
+            items: [
+              { value: "3", label: "Roles" },
+              { value: "11:00", label: "Late after" },
+              { value: "2", label: "Free WFH days a month" },
+              { value: "150 m", label: "Office check-in radius" },
+            ],
+          },
+        ],
+      },
+      {
+        id: "flow",
+        eyebrow: "Process flow",
+        title: "How a request moves",
+        blocks: [
+          {
+            type: "flow",
+            lanes: [
+              {
+                title: "Employee",
+                steps: [
+                  { title: "Apply", text: "Leave or WFH: type, half or full day, category, dates and a reason." },
+                  { title: "Change of plan", text: "Cancel the request while it is still pending." },
+                ],
+              },
+              {
+                title: "Approver",
+                steps: [
+                  { title: "Right person", text: "An employee's request goes to their manager; managers, HR and people without a manager go to HR." },
+                  { title: "Decide", text: "Approve or reject, and the employee is emailed. HR can step in on any request." },
+                ],
+              },
+              {
+                title: "App",
+                steps: [
+                  { title: "Fill the calendar", text: "An approval creates attendance for each working day in the range." },
+                  { title: "Stay consistent", text: "Full-day leave is refused on a day the person already checked in." },
+                ],
+              },
+            ],
+          },
+          {
+            type: "timers",
+            label: "Every day, automatically",
+            items: [
+              { when: "~11:30", what: "Reminder to anyone who hasn't checked in" },
+              { when: "~20:30", what: "Reminder to anyone still checked in" },
+              { when: "~22:30", what: "Auto check-out at 19:30, tagged Auto, with a warning email" },
+            ],
+          },
+          { type: "note", text: "After three auto check-outs in a month, the person's manager and HR are emailed." },
+        ],
+      },
+      {
+        id: "ia",
+        eyebrow: "Information architecture",
+        title: "Screens by role",
+        blocks: [
+          {
+            type: "tree",
+            items: [
+              { area: "Employee", who: "Everyone", screens: ["Home: check in and out", "Attendance: month and daily log", "Leave: request and history", "Profile and theme"] },
+              { area: "Manager", who: "Their reports", screens: ["Team today", "Week sheet (read-only)", "Approvals", "Month dashboard"] },
+              { area: "HR", who: "The whole company", screens: ["Today", "Month dashboard", "Sheet with corrections and export", "Requests", "People", "Holidays"] },
+            ],
+          },
+        ],
+      },
+      {
+        id: "decisions",
+        eyebrow: "Design decisions",
+        title: "Decisions that came from the rules",
+        blocks: [
+          {
+            type: "decisions",
+            items: [
+              {
+                title: "Office check-in checks the location",
+                problem: "An office day recorded from home would make the WFH allowance meaningless.",
+                decision: "Choosing Office at check-in checks the phone's location against the office, within 150 m.",
+                why: "The two free WFH days only work if Office really means the office.",
+              },
+              {
+                title: "Corrections stay visible",
+                problem: "HR needs to fix forgotten check-ins, but silent edits erode trust.",
+                decision: "HR can correct any day on the sheet; corrected days carry a Corrected by HR tag the employee sees.",
+                why: "Everyone can see what changed and who changed it.",
+              },
+              {
+                title: "Export in the old layout",
+                problem: "Month-end reporting was built around the Excel sheet.",
+                decision: "Download Excel produces the month in the old sheet's layout, with each person's totals.",
+                why: "HR's month-end process doesn't have to change on day one.",
+              },
+              {
+                title: "No open days left behind",
+                problem: "People forget to check out, which leaves days with no end time.",
+                decision: "A reminder at ~20:30, then an auto check-out at 19:30 tagged Auto, with a warning email.",
+                why: "Hours stay complete, and the tag shows which days were closed by the app.",
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: "design",
+        eyebrow: "UI design",
+        title: "Liquid Glass, light and dark",
+        blocks: [
+          {
+            type: "p",
+            text: "A Liquid Glass look in SpeedIn's deep purple: translucent cards over soft colour, Rubik for text and Michroma for the wordmark, light and dark themes, motion that switches off with reduced motion, a Reduce transparency option, and skeleton loaders instead of spinners. It installs on phones like an app.",
+          },
+          { type: "image", src: "/work/attendance/components.png", alt: "Components: buttons, status chips, fields, surfaces, navigation and icons", frame: "Components — Light", caption: "The component set: buttons, status chips, fields, glass surfaces and navigation." },
+          {
+            type: "imageRow",
+            images: [
+              { src: "/work/attendance/phone-login.png", alt: "Sign-in on a phone", frame: "Phone 01 · Login — Light", mobile: true, caption: "Sign in with a work email." },
+              { src: "/work/attendance/phone-checked-in.png", alt: "Home after check-in on a phone", frame: "Phone 03 · Home – checked in — Light", mobile: true, caption: "Checked in: times, the week and the month." },
+            ],
+          },
+          {
+            type: "imageRow",
+            images: [
+              { src: "/work/attendance/phone-attendance.png", alt: "Attendance calendar on a phone", frame: "Phone 04 · Attendance — Light", mobile: true, caption: "The month, filtered by status and check-in time." },
+              { src: "/work/attendance/phone-leave.png", alt: "Leave request form on a phone", frame: "Phone 05 · Leave — Light", mobile: true, caption: "Ask for leave or WFH, and follow your requests." },
+            ],
+          },
+          {
+            type: "imageRow",
+            images: [
+              { src: "/work/attendance/desktop-home.png", alt: "Employee home, light theme", frame: "Desktop 02 · Home — Light", caption: "Light theme." },
+              { src: "/work/attendance/desktop-home-dark.png", alt: "Employee home, dark theme", frame: "Desktop 02 · Home — Dark", caption: "Dark theme." },
+            ],
+          },
+          { type: "figma", url: ATTENDANCE_FIGMA, title: "SpeedIn Attendance key screens in Figma" },
+          { type: "note", text: "Shown with permission. Names and figures on the screens are demo data." },
+        ],
+      },
+      {
+        id: "build",
+        eyebrow: "Build",
+        title: "Frontend, with a teammate on the backend",
+        blocks: [
+          {
+            type: "list",
+            items: [
+              "I built the frontend: React 19, Tailwind CSS 4, React Router and React Query.",
+              "A teammate built the backend in FastAPI on PostgreSQL; I wired every screen to its API.",
+              "Emails for new accounts, requests, decisions and password resets, plus three daily reminder jobs.",
+              "Every pull request runs the checks: 159 backend tests and 49 frontend tests, then a build.",
+              "Work goes from a feature branch to dev, and from dev to main for each release.",
+            ],
+          },
+          {
+            type: "stats",
+            items: [
+              { value: "208", label: "Automated tests" },
+              { value: "4", label: "Kinds of email" },
+              { value: "3", label: "Daily jobs" },
+              { value: "2", label: "Themes" },
+            ],
+          },
+        ],
+      },
+      {
+        id: "delivery",
+        eyebrow: "Delivery",
+        title: "Released",
+        blocks: [
+          {
+            type: "list",
+            items: [
+              "Every planned feature is built, merged and released on its own domain.",
+              "Emails and the daily reminder jobs are running.",
+              "Next: the team moves over from the spreadsheet, and leave-balance rules follow once HR settles the policy.",
             ],
           },
         ],

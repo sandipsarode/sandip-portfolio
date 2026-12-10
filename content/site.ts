@@ -57,6 +57,7 @@ export const footer = {
       links: [
         { label: "MEDA Grievance Portal", href: "/work/meda-grievance-portal" },
         { label: "Intelligent FAT", href: "/work/siemens-intelligent-fat" },
+        { label: "SpeedIn Attendance", href: "/work/speedin-attendance" },
         { label: "All case studies", href: "/work" },
       ],
     },
@@ -107,8 +108,8 @@ export const tools: { name: string; icon: ToolIcon; projects: string[]; screens:
   {
     name: "Figma",
     icon: "figma",
-    projects: ["MEDA", "Siemens Energy", "Manufacturing ERP", "Growlink Media"],
-    screens: ["/work/meda/style-guide.png", "/work/siemens/lifecycle-flow.png", "/work/meda/flow.png"],
+    projects: ["MEDA", "Siemens Energy", "SpeedIn Attendance", "Manufacturing ERP", "Growlink Media"],
+    screens: ["/work/meda/style-guide.png", "/work/siemens/lifecycle-flow.png", "/work/attendance/components.png"],
   },
   {
     name: "Next.js",
@@ -160,7 +161,7 @@ export const hero = {
 
 export const stats = [
   { value: "3+ yrs", label: "Across software, UI/UX and analyst roles" },
-  { value: "2", label: "Live enterprise platforms" },
+  { value: "3", label: "Live platforms" },
   { value: "~39", label: "Screens shipped for a state portal" },
   { value: "100+", label: "Jira tickets written and tracked" },
   { value: "162", label: "UAT test cases, by role" },
@@ -404,7 +405,7 @@ export const about = {
     button: "Write to me",
     meta: [
       [site.name, site.role, site.location],
-      ["2 live platforms", "3+ years in software"],
+      ["3 live platforms", "3+ years in software"],
     ],
     photo: { src: aboutHero, alt: "Sandip at his desk, working on a dashboard design on a large monitor" },
   },

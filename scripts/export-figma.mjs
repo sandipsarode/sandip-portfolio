@@ -7,7 +7,8 @@
 //
 // Token: Figma → Settings → Security → Personal access tokens (scope: File content, read-only).
 // Each image's `frame` in work.ts must match a top-level frame name in the Figma file.
-// Files are picked by folder: /work/meda/* → MEDA file, /work/siemens/* → Siemens file.
+// Files are picked by folder: /work/meda/* → MEDA, /work/siemens/* → Siemens,
+// /work/attendance/* → SpeedIn Attendance.
 
 import fs from "node:fs";
 import path from "node:path";
@@ -30,7 +31,11 @@ const fileKey = (constName) => {
   if (!m) throw new Error(`Could not find ${constName} in content/work.ts`);
   return m[1];
 };
-const files = { meda: fileKey("MEDA_FIGMA"), siemens: fileKey("SIEMENS_FIGMA") };
+const files = {
+  meda: fileKey("MEDA_FIGMA"),
+  siemens: fileKey("SIEMENS_FIGMA"),
+  attendance: fileKey("ATTENDANCE_FIGMA"),
+};
 
 // Every { src: "/work/...", ..., frame: "..." } pair, de-duplicated by src.
 const wanted = new Map();
