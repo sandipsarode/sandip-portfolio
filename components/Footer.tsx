@@ -13,9 +13,8 @@ import { footer, site } from "@/content/site";
 
 // Footer on every page: a full-width band with rounded top corners (blurred
 // photo, or the hero's navy) holding the brand and social icons, link columns,
-// and a giant SANDIP cut off by the bottom edge. It is at least one screen tall
-// (100svh), so at the end of the page it fills the view. As it scrolls in, its
-// content lags behind the panel. Each letter's weight follows the cursor (Geist
+// and a giant SANDIP cut off by the bottom edge. As it scrolls in, its content
+// lags behind the panel. Each letter's weight follows the cursor (Geist
 // is a variable font, 100–900): heavy near the pointer, hairline far from it,
 // back to one weight when the pointer leaves.
 
@@ -218,7 +217,7 @@ export default function Footer() {
   return (
     <footer
       ref={ref}
-      className="relative isolate flex min-h-svh w-full flex-col overflow-hidden rounded-t-[1.75rem] text-fg [container-type:inline-size] lg:rounded-t-[2.5rem]"
+      className="relative isolate w-full overflow-hidden rounded-t-[1.75rem] text-fg [container-type:inline-size] lg:rounded-t-[2.5rem]"
     >
       {footer.photo ? (
         <>
@@ -233,7 +232,7 @@ export default function Footer() {
         <NavyBackdrop />
       )}
 
-      <motion.div style={{ y: lag }} className="flex flex-1 flex-col">
+      <motion.div style={{ y: lag }}>
         <div className="grid grid-cols-[0.8fr_1.2fr] gap-x-6 gap-y-12 px-6 pt-10 sm:gap-x-10 sm:px-10 lg:grid-cols-[1fr_auto_auto_auto] lg:gap-x-16 lg:px-16 lg:pt-16 xl:gap-x-24">
           {/* Brand and social icons */}
           <div className="col-span-2 lg:col-span-1">
@@ -291,28 +290,25 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Bottom group: copyright, back to top and the giant name sit on the
-          footer's bottom edge however tall the screen is */}
-        <div className="mt-auto pt-14 lg:pt-20">
-          <div className="mx-6 flex flex-col gap-3 border-t border-fg/15 pt-5 text-sm text-fg/60 sm:mx-10 sm:flex-row sm:items-center sm:justify-between lg:mx-16 lg:mt-20">
-            <p>{footer.bottom}</p>
-            <button
-              type="button"
-              onClick={() =>
-                // Glide with Lenis when it's running, so it eases like the rest of the site.
-                lenis
-                  ? lenis.scrollTo(0, { duration: 1.6 })
-                  : window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" })
-              }
-              className="group/roll inline-flex items-center gap-1.5 self-start text-fg/80 transition-colors hover:text-fg sm:self-auto"
-            >
-              <RollText>Back to top</RollText>
-              <ArrowUp size={14} weight="bold" aria-hidden />
-            </button>
-          </div>
-
-          <GiantName />
+        {/* Copyright and back to top */}
+        <div className="mx-6 mt-14 flex flex-col gap-3 border-t border-fg/15 pt-5 text-sm text-fg/60 sm:mx-10 sm:flex-row sm:items-center sm:justify-between lg:mx-16 lg:mt-20">
+          <p>{footer.bottom}</p>
+          <button
+            type="button"
+            onClick={() =>
+              // Glide with Lenis when it's running, so it eases like the rest of the site.
+              lenis
+                ? lenis.scrollTo(0, { duration: 1.6 })
+                : window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" })
+            }
+            className="group/roll inline-flex items-center gap-1.5 self-start text-fg/80 transition-colors hover:text-fg sm:self-auto"
+          >
+            <RollText>Back to top</RollText>
+            <ArrowUp size={14} weight="bold" aria-hidden />
+          </button>
         </div>
+
+        <GiantName />
       </motion.div>
     </footer>
   );
