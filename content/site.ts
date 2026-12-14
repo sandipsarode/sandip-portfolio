@@ -41,6 +41,11 @@ export const site = {
 // to the footer's shape, with more cards and tool logos around it.
 export const footer = {
   photo: "/me/footer-bg.webp",
+  // What the glass letters of the giant name show through: a blurred, more
+  // colourful copy of the photo, made once from footer-bg.webp with sharp
+  // (2000px wide, blur 30, saturation 1.35). Keep it near the size it's drawn
+  // at: a small image stretched far makes the glass flicker in Chrome.
+  glass: "/me/footer-glass.webp",
   columns: [
     {
       title: "Site",

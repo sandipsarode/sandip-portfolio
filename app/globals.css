@@ -218,11 +218,6 @@ html.vt-sheet::view-transition-new(root) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
   * {
     animation: none !important;
   }
@@ -230,5 +225,87 @@ html.vt-sheet::view-transition-new(root) {
   ::view-transition-old(*),
   ::view-transition-new(*) {
     animation: none !important;
+  }
+}
+
+/* The footer's giant name in clear liquid glass (components/Footer.tsx).
+   Each letter cell stacks three copies of the letter, all inheriting the
+   cell's font-weight (which follows the cursor):
+   - .gn-shadow: a soft shadow just under the letter, so the glass floats;
+   - .gn-body: the glass itself. Its backgrounds are clipped to the letter:
+     a top-lit sheen, a light navy tint (the footer's own), and the footer
+     photo seen through the glass, blurred and magnified (--glass-img placed
+     by --bx/--by/--bw/--bh). The photo is about the size it's drawn at, so
+     Chrome's fast and sharp repaints look the same (no flicker on stop);
+   - .gn-light: the light that follows the cursor (--mx, --my, strength
+     --hl), in its own layer so moving it never repaints the photo;
+   - .gn-rim: a thin bright edge, strongest along the top.
+   With "reduce transparency" on, the name falls back to solid cream. */
+.glass-name .gn-cell {
+  --mx: 30%;
+  --my: 15%;
+  --hl: 0.22;
+  --bx: 0px;
+  --by: 0px;
+  --bw: 100%;
+  --bh: 100%;
+  position: relative;
+  display: inline-block;
+  text-align: center;
+}
+.glass-name .gn-shadow,
+.glass-name .gn-light,
+.glass-name .gn-rim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.glass-name .gn-shadow {
+  color: transparent;
+  text-shadow:
+    0 0.02em 0.04em rgb(2 6 20 / 0.5),
+    0 0.06em 0.16em rgb(2 6 20 / 0.4);
+}
+.glass-name .gn-body {
+  position: relative;
+  display: block;
+  color: transparent;
+  background-image:
+    linear-gradient(180deg, rgb(255 255 255 / 0.34), rgb(255 255 255 / 0.07) 48%, rgb(255 255 255 / 0.16)),
+    linear-gradient(rgb(13 23 48 / 0.42), rgb(13 23 48 / 0.42)),
+    var(--glass-img);
+  background-size:
+    100% 100%,
+    100% 100%,
+    var(--bw) var(--bh);
+  background-position:
+    0 0,
+    0 0,
+    var(--bx) var(--by);
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.glass-name .gn-light {
+  color: transparent;
+  background: radial-gradient(circle 0.5em at var(--mx) var(--my), rgb(255 255 255 / var(--hl)), rgb(255 255 255 / 0) 70%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.glass-name .gn-rim {
+  color: transparent;
+  -webkit-text-stroke: max(1px, 0.006em) rgb(255 255 255 / 0.75);
+  -webkit-mask-image: linear-gradient(180deg, #000 5%, rgb(0 0 0 / 0.3) 70%);
+  mask-image: linear-gradient(180deg, #000 5%, rgb(0 0 0 / 0.3) 70%);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass-name .gn-shadow,
+  .glass-name .gn-light,
+  .glass-name .gn-rim {
+    display: none;
+  }
+  .glass-name .gn-body {
+    color: var(--color-fg);
+    background: none;
   }
 }
