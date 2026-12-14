@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { EASE } from "@/components/hero/intro";
 import ArrowPillButton from "@/components/ui/ArrowPillButton";
@@ -31,13 +32,26 @@ export default function StickyNav({ alwaysOn = false }: { alwaysOn?: boolean }) 
   // the footer's top edge comes on screen (and returns when it scrolls away).
   const [footerIn, setFooterIn] = useState(false);
 
+  const pathname = usePathname();
+
+  // Watch every footer in the document, not just the first: after a client
+  // navigation Next can keep the previous page mounted but hidden, with its
+  // own footer. A hidden footer never intersects, so only the one on screen
+  // counts. Re-run on navigation, when the page's footer may be a new element.
   useEffect(() => {
-    const footer = document.querySelector("footer");
-    if (!footer) return;
-    const io = new IntersectionObserver(([e]) => setFooterIn(e.isIntersecting));
-    io.observe(footer);
+    const footers = document.querySelectorAll("footer");
+    if (!footers.length) return;
+    const onScreen = new Set<Element>();
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) onScreen.add(e.target);
+        else onScreen.delete(e.target);
+      }
+      setFooterIn(onScreen.size > 0);
+    });
+    footers.forEach((f) => io.observe(f));
     return () => io.disconnect();
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     if (alwaysOn) return;

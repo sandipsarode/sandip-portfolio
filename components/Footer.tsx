@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useScroll, useTransform } from "motion/react";
@@ -22,6 +22,11 @@ const NAME = "SANDIP";
 const REST = 700; // resting weight
 const MIN = 120;
 const MAX = 900;
+// Glass letters: how much each letter magnifies what's behind it, and the
+// soft light on the glass (alpha) at rest and right under the cursor.
+const LENS = 1.08;
+const HL_REST = 0.22;
+const HL_HOVER = 0.8;
 
 const socials = [
   { label: "LinkedIn", href: site.linkedin, Icon: LinkedinLogo },
@@ -42,16 +47,53 @@ function FooterLink({ href, label, download }: { href: string; label: string; do
   );
 }
 
+type Cell = HTMLSpanElement | null;
+
+// Line each letter's "view through the glass" up with the footer photo behind
+// it, magnified by LENS around the letter's centre. The photo is drawn like the
+// footer's: object-cover, scaled 110%, centred. Values go to CSS vars the
+// .gn-body layer reads (see .glass-name in globals.css).
+// Last values written per cell, so steady frames write nothing (and so cause
+// no repaint of the glass).
+const lensCache = new WeakMap<HTMLElement, number[]>();
+
+function placeLens(panel: HTMLElement, cells: Cell[], aspect: number) {
+  const P = panel.getBoundingClientRect();
+  if (!P.width || !P.height) return;
+  const scale = Math.max(P.width / aspect, P.height) * 1.1; // displayed photo height
+  const dispW = scale * aspect;
+  const dispH = scale;
+  const imgLeft = (P.width - dispW) / 2;
+  const imgTop = (P.height - dispH) / 2;
+  for (const c of cells) {
+    if (!c) continue;
+    const C = c.getBoundingClientRect();
+    const left = C.left - P.left;
+    const top = C.top - P.top;
+    const cx = left + C.width / 2;
+    const cy = top + C.height / 2;
+    const next = [dispW * LENS, dispH * LENS, cx + (imgLeft - cx) * LENS - left, cy + (imgTop - cy) * LENS - top];
+    const prev = lensCache.get(c);
+    if (prev && next.every((v, k) => Math.abs(v - prev[k]) < 0.25)) continue;
+    lensCache.set(c, next);
+    ["--bw", "--bh", "--bx", "--by"].forEach((name, k) => c.style.setProperty(name, `${next[k].toFixed(1)}px`));
+  }
+}
+
 function GiantName() {
   const row = useRef<HTMLDivElement>(null);
-  const cells = useRef<(HTMLSpanElement | null)[]>([]);
+  const cells = useRef<Cell[]>([]);
+  const aspect = useRef(12 / 7); // the glass photo's width / height, measured below
   const reduce = useReducedMotion();
+  const glass = footer.glass || footer.photo;
 
   // Fit the word to the panel width, then fix each letter's cell to its width
-  // at the resting weight, so weight changes never move the letters.
+  // at the resting weight, so weight changes never move the letters. Then line
+  // the glass up with the photo behind it.
   useEffect(() => {
     const el = row.current;
-    if (!el) return;
+    const panel = el?.closest("footer");
+    if (!el || !panel) return;
     const fit = () => {
       const list = cells.current.filter((c): c is HTMLSpanElement => !!c);
       const saved = list.map((c) => c.style.fontWeight);
@@ -61,35 +103,50 @@ function GiantName() {
       });
       el.style.fontSize = "100px";
       const natural = list.reduce((sum, c) => sum + c.getBoundingClientRect().width, 0);
+      if (!natural) return; // hidden (e.g. a page kept in the background)
       const avail = (el.parentElement?.clientWidth ?? el.clientWidth) * 0.98;
       el.style.fontSize = `${(avail / natural) * 100}px`;
       list.forEach((c, i) => {
         c.style.width = `${c.getBoundingClientRect().width}px`;
         c.style.fontWeight = saved[i];
       });
+      placeLens(panel, cells.current, aspect.current);
     };
     let alive = true;
     document.fonts.ready.then(() => alive && fit());
+    if (glass) {
+      const img = new window.Image();
+      img.onload = () => {
+        if (!alive || !img.naturalHeight) return;
+        aspect.current = img.naturalWidth / img.naturalHeight;
+        placeLens(panel, cells.current, aspect.current);
+      };
+      img.src = glass;
+    }
     const ro = new ResizeObserver(() => fit());
     if (el.parentElement) ro.observe(el.parentElement);
     return () => {
       alive = false;
       ro.disconnect();
     };
-  }, []);
+  }, [glass]);
 
-  // Weight animation: one rAF loop eases every letter toward its target and
-  // writes font-weight straight to the DOM (no React renders). The pointer is
-  // tracked on the window and only counts while it is really over the footer:
-  // scrolling under a still mouse, leaving the window or switching tabs never
-  // leaves the letters frozen in a half-heavy state. With no pointer they ease
-  // back to the resting weight, and the loop stops once they get there.
+  // One rAF loop eases every letter toward its target and writes straight to
+  // the DOM (no React renders): the weight (heavy near the cursor, hairline
+  // far from it) and the light on the glass (it follows the cursor over the
+  // letters near it, and rests softly at each letter's top left otherwise).
+  // The pointer is tracked on the window and only counts while it is really
+  // over the footer: scrolling under a still mouse, leaving the window or
+  // switching tabs never leaves the letters frozen half-way. The loop also
+  // keeps the lens lined up while the footer content lags during scroll-in,
+  // and stops once everything has settled.
   useEffect(() => {
     const el = row.current;
     const panel = el?.closest("footer");
     if (!el || !panel || reduce) return;
     const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     const cur = NAME.split("").map(() => REST);
+    const light = NAME.split("").map(() => ({ x: -1, y: -1, a: HL_REST }));
     let pointer: { x: number; y: number } | null = null;
     let raf = 0;
     let visible = false;
@@ -99,7 +156,26 @@ function GiantName() {
       const c = cells.current[i];
       if (c) c.style.fontWeight = String(Math.round(w));
     };
-    const reset = () => cur.forEach((_, i) => write(i, REST));
+    const shine = (i: number, x: number, y: number, a: number) => {
+      light[i] = { x, y, a };
+      const c = cells.current[i];
+      if (!c) return;
+      c.style.setProperty("--mx", `${x.toFixed(1)}px`);
+      c.style.setProperty("--my", `${y.toFixed(1)}px`);
+      c.style.setProperty("--hl", a.toFixed(3));
+    };
+    const reset = () =>
+      cur.forEach((_, i) => {
+        write(i, REST);
+        const c = cells.current[i];
+        if (c) {
+          // Back to the stylesheet's resting light
+          c.style.removeProperty("--mx");
+          c.style.removeProperty("--my");
+          c.style.removeProperty("--hl");
+        }
+        light[i] = { x: -1, y: -1, a: HL_REST };
+      });
 
     const tick = (time: number) => {
       raf = 0;
@@ -115,16 +191,28 @@ function GiantName() {
       let settled = true;
       cells.current.forEach((c, i) => {
         if (!c) return;
+        const r = c.getBoundingClientRect();
         let target = REST;
+        // Resting light: top left of the letter
+        let lx = r.width * 0.3;
+        let ly = r.height * 0.15;
+        let la = HL_REST;
         if (over && pointer) {
-          const r = c.getBoundingClientRect();
           const d = Math.hypot(r.left + r.width / 2 - pointer.x, (r.top + r.height / 2 - pointer.y) * 0.35);
           const t = Math.max(0, 1 - d / reach);
           target = MIN + Math.pow(t, 1.6) * (MAX - MIN);
+          if (t > 0) {
+            lx = pointer.x - r.left;
+            ly = pointer.y - r.top;
+            la = HL_REST + (HL_HOVER - HL_REST) * t;
+          }
         } else if (!fine) {
-          // Touch: a slow wave of weight across the word
+          // Touch: a slow wave of weight across the word, and the light drifting
           target = 510 + 390 * Math.sin((time / 6000) * Math.PI * 2 - i * 0.8);
+          lx = r.width * (0.5 + 0.3 * Math.sin(time / 2500 + i * 0.9));
+          la = 0.3;
         }
+
         const gap = target - cur[i];
         if (Math.abs(gap) < 1) {
           if (cur[i] !== target) write(i, target);
@@ -132,10 +220,28 @@ function GiantName() {
           settled = false;
           write(i, cur[i] + gap * 0.12);
         }
+
+        const L = light[i];
+        if (L.x < 0) {
+          shine(i, lx, ly, la); // first frame: start where the light rests
+        } else {
+          const dx = lx - L.x;
+          const dy = ly - L.y;
+          const da = la - L.a;
+          if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5 && Math.abs(da) < 0.004) {
+            if (dx || dy || da) shine(i, lx, ly, la);
+          } else {
+            settled = false;
+            shine(i, L.x + dx * 0.2, L.y + dy * 0.2, L.a + da * 0.12);
+          }
+        }
       });
-      // Keep going while something is moving, the pointer is over the panel
-      // (letters slide under it as the page scrolls), or on touch (the wave).
-      if (visible && (!settled || over || !fine)) raf = requestAnimationFrame(tick);
+      placeLens(panel, cells.current, aspect.current);
+      // Keep going while something is still easing, or on touch (the wave).
+      // Once settled the loop stops, even with the pointer resting over the
+      // name, so nothing repaints while it is still; pointer moves and scrolls
+      // (which slide the letters under a resting pointer) wake it again.
+      if (visible && (!settled || !fine)) raf = requestAnimationFrame(tick);
     };
     const wake = () => {
       if (visible && !raf) raf = requestAnimationFrame(tick);
@@ -180,12 +286,21 @@ function GiantName() {
   }, [reduce]);
 
   return (
-    <div className="mt-8 select-none lg:mt-10" aria-hidden>
-      {/* Negative margin pushes the letters' feet below the panel edge */}
+    <div className="mt-6 select-none lg:mt-8" aria-hidden>
+      {/* Glass letters (see .glass-name in globals.css): a soft shadow under
+          each one, the body showing the photo through the glass, the light
+          that follows the cursor (its own layer, so moving it never repaints
+          the photo), and a bright rim. The negative margin runs the bottom third of
+          the letters off the panel edge. */}
       <div
         ref={row}
-        className="-mb-[0.13em] flex justify-center font-sans text-[25cqw] uppercase leading-[0.8] text-fg"
-        style={{ fontWeight: REST }}
+        className="glass-name -mb-[0.3em] flex justify-center font-sans text-[25cqw] uppercase leading-[0.8]"
+        style={
+          {
+            fontWeight: REST,
+            "--glass-img": glass ? `url(${glass})` : "linear-gradient(180deg, #24345c, #0d1730)",
+          } as CSSProperties
+        }
       >
         {NAME.split("").map((ch, i) => (
           <span
@@ -193,9 +308,12 @@ function GiantName() {
             ref={(n) => {
               cells.current[i] = n;
             }}
-            className="inline-block text-center"
+            className="gn-cell"
           >
-            {ch}
+            <span className="gn-shadow">{ch}</span>
+            <span className="gn-body">{ch}</span>
+            <span className="gn-light">{ch}</span>
+            <span className="gn-rim">{ch}</span>
           </span>
         ))}
       </div>
@@ -233,7 +351,7 @@ export default function Footer() {
       )}
 
       <motion.div style={{ y: lag }}>
-        <div className="grid grid-cols-[0.8fr_1.2fr] gap-x-6 gap-y-12 px-6 pt-10 sm:gap-x-10 sm:px-10 lg:grid-cols-[1fr_auto_auto_auto] lg:gap-x-16 lg:px-16 lg:pt-16 xl:gap-x-24">
+        <div className="grid grid-cols-[0.8fr_1.2fr] gap-x-6 gap-y-9 px-6 pt-8 sm:gap-x-10 sm:px-10 lg:grid-cols-[1fr_auto_auto_auto] lg:gap-x-16 lg:px-16 lg:pt-12 xl:gap-x-24">
           {/* Brand and social icons */}
           <div className="col-span-2 lg:col-span-1">
             <Link href="/" className="inline-flex items-center gap-3.5" aria-label={`${site.name}, home`}>
@@ -244,7 +362,7 @@ export default function Footer() {
                 {site.name.split(" ")[0]}
               </span>
             </Link>
-            <ul className="mt-9 flex gap-6">
+            <ul className="mt-7 flex gap-6">
               {socials.map(({ label, href, Icon }) => (
                 <li key={label}>
                   <a
@@ -263,7 +381,7 @@ export default function Footer() {
           {footer.columns.map((col) => (
             <nav key={col.title} aria-label={col.title}>
               <h2 className="text-[15px] font-semibold uppercase tracking-[0.04em]">{col.title}</h2>
-              <ul className="mt-5 space-y-3 text-[15.5px] sm:text-[17px]">
+              <ul className="mt-4 space-y-2.5 text-[15.5px] sm:text-[17px]">
                 {col.links.map((l) => (
                   <li key={l.label}>
                     <FooterLink {...l} />
@@ -275,7 +393,7 @@ export default function Footer() {
 
           <div className="col-span-2 lg:col-span-1">
             <h2 className="text-[15px] font-semibold uppercase tracking-[0.04em]">{footer.contact.title}</h2>
-            <ul className="mt-5 space-y-3 text-[15.5px] sm:text-[17px]">
+            <ul className="mt-4 space-y-2.5 text-[15.5px] sm:text-[17px]">
               <li className="text-fg">{footer.contact.note}</li>
               {site.phone && (
                 <li>
@@ -291,7 +409,7 @@ export default function Footer() {
         </div>
 
         {/* Copyright and back to top */}
-        <div className="mx-6 mt-14 flex flex-col gap-3 border-t border-fg/15 pt-5 text-sm text-fg/60 sm:mx-10 sm:flex-row sm:items-center sm:justify-between lg:mx-16 lg:mt-20">
+        <div className="mx-6 mt-10 flex flex-col gap-3 border-t border-fg/15 pt-5 text-sm text-fg/60 sm:mx-10 sm:flex-row sm:items-center sm:justify-between lg:mx-16 lg:mt-12">
           <p>{footer.bottom}</p>
           <button
             type="button"
