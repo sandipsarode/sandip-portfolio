@@ -1,6 +1,7 @@
 "use client";
 
 import { startTransition, useActionState, useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { CheckCircle, WarningCircle } from "@phosphor-icons/react/ssr";
 import { sendMessage, type Field } from "@/app/(editorial)/contact/actions";
@@ -168,7 +169,16 @@ function Form({ onSent }: { onSent: (s: { name: string; email: string }) => void
       </div>
 
       <div className="mt-8 flex flex-col-reverse gap-4 border-t border-ink/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
-        <p className="font-mono text-[12px] text-ink/50">{form.footnote}</p>
+        <div className="space-y-1.5 font-mono text-[12px] text-ink/50">
+          <p>{form.footnote}</p>
+          <p>
+            By sending, you agree to the{" "}
+            <Link href="/privacy" className="underline underline-offset-2 hover:text-ink">
+              privacy policy
+            </Link>
+            .
+          </p>
+        </div>
         <ArrowPillSubmit label={pending ? "Sending…" : form.button} disabled={pending} className="w-fit self-end sm:self-auto" />
       </div>
     </form>

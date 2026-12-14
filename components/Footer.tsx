@@ -410,7 +410,14 @@ export default function Footer() {
 
         {/* Copyright and back to top */}
         <div className="mx-6 mt-10 flex flex-col gap-3 border-t border-fg/15 pt-5 text-sm text-fg/60 sm:mx-10 sm:flex-row sm:items-center sm:justify-between lg:mx-16 lg:mt-12">
-          <p>{footer.bottom}</p>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <p>{footer.bottom}</p>
+            <nav aria-label="Legal" className="flex gap-4">
+              {footer.legal.map((l) => (
+                <FooterLink key={l.href} {...l} />
+              ))}
+            </nav>
+          </div>
           <button
             type="button"
             onClick={() =>
