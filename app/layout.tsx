@@ -37,7 +37,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable} ${anton.variable} ${bricolage.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-ink text-fg">
-        {/* Menu and footer live in app/(site)/layout.tsx; the home page has its own framed hero. */}
+        {/* Menu and footer live in app/(editorial)/layout.tsx; the home page and the 404 bring their own. */}
         <SmoothScroll />
         <PageTransitions />
         {children}

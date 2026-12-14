@@ -8,6 +8,16 @@ updates:
     groups:
       minor-and-patch:
         update-types: [minor, patch]
+    ignore:
+      # typescript-eslint (via eslint-config-next) supports TypeScript below
+      # 6.1 only; a new major breaks `npm run lint`. Upgrade by hand once the
+      # lint tooling supports it.
+      - dependency-name: typescript
+        update-types: [version-update:semver-major]
+      # Types should match the Node version the site runs on (.nvmrc), so
+      # bump the major by hand together with .nvmrc.
+      - dependency-name: "@types/node"
+        update-types: [version-update:semver-major]
 
   - package-ecosystem: github-actions
     directory: /

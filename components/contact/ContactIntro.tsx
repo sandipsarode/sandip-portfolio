@@ -32,6 +32,18 @@ export default function ContactIntro() {
               <CopyEmail email={site.email} />
             </div>
 
+            {site.phone && (
+              <>
+                <p className={`${mono} mt-8`}>Phone</p>
+                <a
+                  href={`tel:${site.phone.replace(/\s/g, "")}`}
+                  className="mt-2 inline-block font-heading text-[clamp(1.5rem,2.6vw,2.5rem)] font-semibold tracking-[-0.035em] text-ink decoration-2 underline-offset-[6px] hover:underline"
+                >
+                  {site.phone}
+                </a>
+              </>
+            )}
+
             <dl className="mt-10 grid gap-6 sm:grid-cols-2">
               {c.facts.map((f) => (
                 <div key={f.label} className="border-t border-ink/15 pt-4">

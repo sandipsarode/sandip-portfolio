@@ -16,8 +16,8 @@ export const site = {
   company: "Speed IT Innovations",
   location: "Pune, India",
   email: "sandipsarodee@gmail.com",
-  // Shown in the footer's contact column (with a tel: link) once filled in.
-  phone: "",
+  // Shown in the footer's contact column and on the contact page, with a tel: link.
+  phone: "+91 75887 82928",
   linkedin: "https://www.linkedin.com/in/sandipss/",
   github: "https://github.com/sandipsarode",
   cv: "/Sandip_Sarode_CV.pdf",
@@ -479,4 +479,13 @@ export const contactPage = {
       { when: "After that", title: "Clear next steps", text: "Whatever we agreed, written down in plain English, so nothing gets lost." },
     ],
   },
+};
+
+// Work page (/work): the headline, a short intro and a few numbers above the
+// project cards. The cards themselves come from content/work.ts.
+export const workPage = {
+  title: "Work that shipped",
+  intro:
+    "Three live platforms, from the first workshop to go-live. For each one I wrote the requirements and designed the screens; on two I built the whole thing, on the third the frontend.",
+  stats: ["Live platforms", "Across software, UI/UX and analyst roles", "Jira tickets written and tracked", "UAT test cases, by role"],
 };

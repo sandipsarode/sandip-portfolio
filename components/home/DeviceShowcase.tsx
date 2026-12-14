@@ -19,7 +19,13 @@ type Visual = Showcase["visual"];
 export const grain =
   "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")";
 
-export function Laptop({ src, alt, sizes = "(min-width: 1024px) 42vw, 80vw", priority = false }: Visual["main"] & { sizes?: string; priority?: boolean }) {
+// preload: only for the laptop at the top of a page (the case-study hero).
+export function Laptop({
+  src,
+  alt,
+  sizes = "(min-width: 1024px) 42vw, 80vw",
+  preload = false,
+}: Visual["main"] & { sizes?: string; preload?: boolean }) {
   return (
     <div className="drop-shadow-[0_40px_50px_rgba(0,0,0,0.45)]">
       <div className="rounded-t-[4.5%/7%] bg-[#0b0d10] p-[1.6%] pb-[2.4%] ring-1 ring-white/15">
@@ -29,7 +35,7 @@ export function Laptop({ src, alt, sizes = "(min-width: 1024px) 42vw, 80vw", pri
             alt={alt}
             fill
             sizes={sizes}
-            priority={priority}
+            preload={preload}
             className="object-cover object-top transition-[object-position] duration-[4s] ease-in-out group-hover/vis:object-[center_32%]"
           />
         </div>
@@ -42,22 +48,24 @@ export function Laptop({ src, alt, sizes = "(min-width: 1024px) 42vw, 80vw", pri
   );
 }
 
-export function Phone({ src, alt, sizes = "(min-width: 1024px) 10vw, 22vw" }: { src: string; alt: string; sizes?: string }) {
+type Device = { src: string; alt: string; sizes?: string; loading?: "eager" | "lazy" };
+
+export function Phone({ src, alt, sizes = "(min-width: 1024px) 10vw, 22vw", loading }: Device) {
   return (
     <div className="relative aspect-[9/19.5] rounded-[16%/7.4%] bg-[#0b0d10] p-[4%] shadow-[0_30px_50px_-10px_rgba(0,0,0,0.6)] ring-1 ring-white/20">
       <div className="relative h-full overflow-hidden rounded-[12.5%/5.8%] bg-white">
-        <Image src={src} alt={alt} fill sizes={sizes} className="object-cover object-top" />
+        <Image src={src} alt={alt} fill sizes={sizes} loading={loading} className="object-cover object-top" />
         <div className="absolute left-1/2 top-[2.2%] h-[3.2%] w-[32%] -translate-x-1/2 rounded-full bg-black" />
       </div>
     </div>
   );
 }
 
-export function Tablet({ src, alt, sizes = "(min-width: 1024px) 18vw, 36vw" }: { src: string; alt: string; sizes?: string }) {
+export function Tablet({ src, alt, sizes = "(min-width: 1024px) 18vw, 36vw", loading }: Device) {
   return (
     <div className="relative aspect-[4/3] rounded-[5%/6.6%] bg-[#0b0d10] p-[3.2%] shadow-[0_30px_50px_-10px_rgba(0,0,0,0.6)] ring-1 ring-white/20">
       <div className="relative h-full overflow-hidden rounded-[2%/2.6%] bg-black">
-        <Image src={src} alt={alt} fill sizes={sizes} className="object-cover object-top" />
+        <Image src={src} alt={alt} fill sizes={sizes} loading={loading} className="object-cover object-top" />
       </div>
     </div>
   );
@@ -94,10 +102,7 @@ export default function DeviceShowcase({ href, name, visual }: { href: string; n
       style={{ background: visual.bg }}
     >
       {/* Fine grain so the gradient doesn't band */}
-      <div
-        className="absolute inset-0 opacity-[0.08] mix-blend-overlay"
-        style={{ backgroundImage: grain }}
-      />
+      <div className="absolute inset-0 opacity-[0.08] mix-blend-overlay" style={{ backgroundImage: grain }} />
 
       <div className="relative z-10 p-5 sm:p-7 lg:p-8">
         <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-white/65">
@@ -120,7 +125,10 @@ export default function DeviceShowcase({ href, name, visual }: { href: string; n
       </div>
 
       {/* Devices: laptop to the right, the second device over its front corner */}
-      <motion.div style={{ y: drift }} className="absolute -right-[4%] bottom-[9%] w-[80%] sm:bottom-[13%] sm:w-[68%] transition-transform duration-700 ease-out group-hover/vis:-translate-y-2">
+      <motion.div
+        style={{ y: drift }}
+        className="absolute -right-[4%] bottom-[9%] w-[80%] sm:bottom-[13%] sm:w-[68%] transition-transform duration-700 ease-out group-hover/vis:-translate-y-2"
+      >
         <Laptop {...visual.main} />
         <motion.div
           style={{ y: driftBack }}

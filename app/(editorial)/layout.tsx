@@ -1,7 +1,7 @@
 import Footer from "@/components/Footer";
 import StickyNav from "@/components/home/StickyNav";
 
-// Editorial pages (case studies, about): cream pages with the home page's
+// Editorial pages (work, case studies, about, contact): cream pages with the home page's
 // glass menu and the footer.
 export default function EditorialLayout({ children }: LayoutProps<"/">) {
   return (
