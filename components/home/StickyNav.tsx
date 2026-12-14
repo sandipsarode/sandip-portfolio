@@ -122,12 +122,7 @@ export default function StickyNav({ alwaysOn = false }: { alwaysOn?: boolean }) 
                             )}
                           </AnimatePresence>
                           {l.href.startsWith("/") ? (
-                            <Link
-                              href={l.href}
-                              data-sheet={l.href === "/contact" || undefined}
-                              className={cls}
-                              {...events}
-                            >
+                            <Link href={l.href} data-sheet className={cls} {...events}>
                               <RollText>{l.label}</RollText>
                             </Link>
                           ) : (
