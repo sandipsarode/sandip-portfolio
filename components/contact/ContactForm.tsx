@@ -157,7 +157,9 @@ function Form({ onSent }: { onSent: (s: { name: string; email: string }) => void
           <p className="mt-6 flex gap-3 rounded-xl bg-[#fbe9e3] p-4 text-[14.5px] leading-relaxed text-[#7a2b17]">
             <WarningCircle size={20} weight="fill" className="mt-0.5 shrink-0" aria-hidden />
             <span>
-              Something went wrong sending your message. Please email me directly at{" "}
+              {state.reason === "limited"
+                ? "You've sent a few messages already, so the form is paused for a while. Please email me directly at "
+                : "Something went wrong sending your message. Please email me directly at "}
               <a href={`mailto:${site.email}`} className="font-semibold underline underline-offset-2">
                 {site.email}
               </a>
