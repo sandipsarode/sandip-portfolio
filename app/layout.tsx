@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { Anton, Bricolage_Grotesque } from "next/font/google";
@@ -42,9 +43,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SmoothScroll />
         <PageTransitions />
         {children}
-        {/* Vercel Web Analytics: cookieless page-view counts, nothing that identifies a
-            visitor. Mentioned in the privacy policy (content/legal.ts). */}
+        {/* Vercel Web Analytics (cookieless page-view counts) and Speed Insights (how fast
+            pages load for real visitors). Neither identifies a visitor; both are in
+            the privacy policy (content/legal.ts). */}
         <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

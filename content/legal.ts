@@ -17,7 +17,7 @@ export const privacy: LegalDoc = {
   title: "Privacy policy",
   description: `What ${site.name}'s portfolio collects when you visit or write, who handles it, and how to have it deleted.`,
   updated: "14 December 2026",
-  intro: `This is my personal portfolio. I collect as little as possible: only what you choose to send me, the basic logs every website keeps, and anonymous visit counts. No ads, no tracking cookies.`,
+  intro: `This is my personal portfolio. I collect as little as possible: only what you choose to send me, the basic logs every website keeps, and anonymous visit and page-speed statistics. No ads, no tracking cookies.`,
   sections: [
     {
       heading: "Who I am",
@@ -32,6 +32,7 @@ export const privacy: LegalDoc = {
         `When you email ${site.email} directly: your email address and whatever you write.`,
         "When you visit any page: the hosting provider records standard technical logs, such as your IP address, browser type and the pages requested. These are used to run and protect the site.",
         "Anonymous visit statistics: which pages are viewed, the referring site, and the rough country, browser and device type. They use no cookies and can't identify you, and they only tell me how the site is used overall.",
+        "Anonymous page-speed measurements: how quickly each page loads and responds in your browser, with the device type. They use no cookies either.",
       ],
     },
     {
@@ -43,7 +44,7 @@ export const privacy: LegalDoc = {
     {
       heading: "Who handles it for me",
       paragraphs: [
-        "Vercel hosts the site, keeps its request logs and counts visits (Vercel Web Analytics).",
+        "Vercel hosts the site, keeps its request logs, counts visits (Vercel Web Analytics) and measures page speed (Vercel Speed Insights).",
         "Resend delivers contact-form messages to my inbox.",
         `ImprovMX forwards email sent to ${site.email} to my inbox.`,
         "Google (Gmail) is where those messages are stored.",
@@ -60,7 +61,7 @@ export const privacy: LegalDoc = {
     {
       heading: "Cookies",
       paragraphs: [
-        "This site doesn't set any cookies of its own. Its visit statistics (Vercel Web Analytics) work without cookies, and there are no advertising trackers. The only exception is the embedded Figma files described above.",
+        "This site doesn't set any cookies of its own. Its visit and page-speed statistics (Vercel Web Analytics and Speed Insights) work without cookies, and there are no advertising trackers. The only exception is the embedded Figma files described above.",
       ],
     },
     {
