@@ -481,3 +481,11 @@ export const contactPage = {
   },
 };
 
+// Work page (/work): the headline, a short intro and a few numbers above the
+// project cards. The cards themselves come from content/work.ts.
+export const workPage = {
+  title: "Work that shipped",
+  intro:
+    "Three live platforms, from the first workshop to go-live. For each one I wrote the requirements and designed the screens; on two I built the whole thing, on the third the frontend.",
+  stats: ["Live platforms", "Across software, UI/UX and analyst roles", "Jira tickets written and tracked", "UAT test cases, by role"],
+};

@@ -172,19 +172,6 @@ body {
   }
 }
 
-/* Elements revealed on scroll (see components/Reveal.tsx) */
-.reveal {
-  opacity: 0;
-  transform: translateY(16px);
-  transition:
-    opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
-    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.reveal.is-visible {
-  opacity: 1;
-  transform: none;
-}
-
 /* Case-study detail blocks (components/Blocks.tsx) were drawn for the dark
    theme. On the cream case page they sit inside .case-light, which re-maps
    the theme colours so every utility (text-muted, bg-card, border-line…)
