@@ -16,8 +16,8 @@ export const site = {
   company: "Speed IT Innovations",
   location: "Pune, India",
   email: "sandipsarodee@gmail.com",
-  // Shown in the footer's contact column (with a tel: link) once filled in.
-  phone: "",
+  // Shown in the footer's contact column and on the contact page, with a tel: link.
+  phone: "+91 75887 82928",
   linkedin: "https://www.linkedin.com/in/sandipss/",
   github: "https://github.com/sandipsarode",
   cv: "/Sandip_Sarode_CV.pdf",
@@ -480,3 +480,4 @@ export const contactPage = {
     ],
   },
 };
+

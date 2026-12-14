@@ -734,7 +734,7 @@ export const caseStudies: CaseStudy[] = [
     client: "Speed IT Innovations",
     category: "Product case study: BRD, UX and frontend",
     summary:
-      "An installable web app built to replace the company's Excel attendance sheet. I wrote the BRD and business rules, designed 13 screens for phone and desktop in light and dark, and built the React frontend; a teammate built the FastAPI backend.",
+      "An installable web app that replaced the company's Excel attendance sheet. I wrote the BRD and business rules, designed 13 screens for phone and desktop in light and dark, and built the React frontend; a teammate built the FastAPI backend.",
     tags: ["BRD", "Business rules", "UX/UI", "PWA"],
     scope: "3 roles · 13 screens · phone + desktop",
     cover: { src: "/work/attendance/cover.png", alt: "SpeedIn Attendance key screens cover", frame: "Cover — Light" },
@@ -781,7 +781,7 @@ export const caseStudies: CaseStudy[] = [
       result: {
         value: "208",
         label: "automated tests, frontend and backend",
-        text: "Every planned feature is released on the app's own domain, with emails verified and the daily reminder jobs running. Requests route to the right approver on their own, and HR can still download the month as Excel in the old sheet's layout, so month-end doesn't have to change. The team moves over from the spreadsheet next.",
+        text: "Every planned feature is released on the app's own domain, with emails verified and the daily reminder jobs running. Requests route to the right approver on their own, and HR can still download the month as Excel in the old sheet's layout, so month-end doesn't have to change. Registered employees now use it every day to check in, ask for leave or WFH, and get approvals.",
       },
       more: {
         title: "More of the app",
@@ -1029,14 +1029,15 @@ export const caseStudies: CaseStudy[] = [
       {
         id: "delivery",
         eyebrow: "Delivery",
-        title: "Released",
+        title: "Released and in daily use",
         blocks: [
           {
             type: "list",
             items: [
               "Every planned feature is built, merged and released on its own domain.",
               "Emails and the daily reminder jobs are running.",
-              "Next: the team moves over from the spreadsheet, and leave-balance rules follow once HR settles the policy.",
+              "In daily use: registered employees check in, ask for leave or WFH and get approvals in the app, not the spreadsheet.",
+              "Next: leave-balance rules, once HR settles the policy.",
             ],
           },
         ],
