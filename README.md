@@ -57,7 +57,8 @@ Open http://localhost:3000.
 ```
 app/
   page.tsx            Home page
-  (site)/             About and case-study pages (shared navbar and footer)
+  (editorial)/        Work, case-study, About and Contact pages (glass menu and footer)
+  not-found.tsx       404 page
   opengraph-image.tsx Social preview image
   sitemap.ts, robots.ts
 components/

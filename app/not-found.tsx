@@ -1,23 +1,54 @@
 import Link from "next/link";
-import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import StickyNav from "@/components/home/StickyNav";
+import RevealLine from "@/components/home/RevealLine";
+import ArrowPillButton from "@/components/ui/ArrowPillButton";
 import RollText from "@/components/ui/RollText";
+import { mono, wrap } from "@/components/case/layout";
 
-// Sits outside the (site) group, so it brings its own menu and footer.
+// 404. It sits outside the route groups, so it brings the editorial pages'
+// glass menu, cream page and footer itself.
+
+const links = [
+  { href: "/work", label: "Work" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+];
+
 export default function NotFound() {
   return (
     <>
-      <Navbar />
-      <main id="main" className="flex-1">
-        <section className="mx-auto max-w-6xl px-5 py-32 text-center sm:px-8">
-          <p className="font-mono text-sm text-accent">404</p>
-          <h1 className="mt-4 text-4xl font-semibold tracking-tight">This page doesn&apos;t exist.</h1>
-          <Link href="/" className="group/roll btn-glow mt-8 inline-flex rounded-full bg-fg px-5 py-3 text-sm font-medium text-ink">
-            <RollText>Back to home</RollText>
-          </Link>
+      <StickyNav alwaysOn />
+      <main id="main" className="flex-1 bg-fg text-ink">
+        <section className={`${wrap} flex min-h-[78svh] flex-col justify-center pb-24 pt-32 lg:pb-32 lg:pt-40`}>
+          <p className={mono}>Error 404</p>
+          <h1 className="mt-6 font-heading text-[clamp(2.9rem,7vw,8rem)] font-semibold leading-[0.95] tracking-[-0.055em]">
+            <RevealLine text="This page" />
+            <RevealLine text="doesn't exist." className="text-accent" />
+          </h1>
+          <p className="mt-8 max-w-[40ch] text-[clamp(1.05rem,1.25vw,1.25rem)] leading-relaxed text-ink/75">
+            The link may be old or mistyped. Start from the home page, or jump straight to one of these.
+          </p>
+          <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-6">
+            <ArrowPillButton href="/" label="Back to home" arrow="right" tone="teal" className="w-fit" />
+            <ul className="flex gap-6 text-[15px] font-semibold">
+              {links.map((l) => (
+                <li key={l.href}>
+                  <Link
+                    href={l.href}
+                    className="group/roll inline-flex border-b-2 border-ink/80 pb-0.5 transition-colors hover:border-accent hover:text-accent"
+                  >
+                    <RollText>{l.label}</RollText>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
       </main>
-      <Footer />
+      <div className="bg-fg">
+        <Footer />
+      </div>
     </>
   );
 }
