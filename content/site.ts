@@ -72,6 +72,11 @@ export const footer = {
   ] as { title: string; links: { label: string; href: string; download?: boolean }[] }[],
   contact: { title: "Contact", note: "Mon–Sat · 10am – 7pm IST" },
   bottom: "© 2026 Sandip Sarode. Requirements, design and build.",
+  // Small links next to the copyright line.
+  legal: [
+    { label: "Privacy", href: "/privacy" },
+    { label: "Terms", href: "/terms" },
+  ],
 };
 
 // Home, section 2: the statement under the hero. The headline's last line is
