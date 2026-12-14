@@ -15,7 +15,10 @@ export const site = {
   role: "Analyst – UI/UX Developer",
   company: "Speed IT Innovations",
   location: "Pune, India",
-  email: "sandipsarodee@gmail.com",
+  // The public address shown across the site (footer, contact page, CTAs).
+  email: "contact@sandipsarode.in",
+  // Where contact-form messages are delivered. Not shown on the site.
+  inbox: "sandipsarodee@gmail.com",
   // Shown in the footer's contact column and on the contact page, with a tel: link.
   phone: "+91 75887 82928",
   linkedin: "https://www.linkedin.com/in/sandipss/",
@@ -459,7 +462,7 @@ export const about = {
 };
 
 // Contact page (/contact): the intro beside the form, the form's words, and
-// what happens after someone writes. Messages are emailed to site.email (see
+// what happens after someone writes. Messages are emailed to site.inbox (see
 // app/(editorial)/contact/actions.ts).
 export const contactPage = {
   lines: ["Tell me what's", "on your mind"],
