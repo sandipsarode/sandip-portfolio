@@ -35,7 +35,8 @@ function NavLink({
       {children}
     </a>
   ) : (
-    <Link href={link.href} className={className} {...events}>
+    // data-sheet: open with the sheet page transition (components/PageTransitions)
+    <Link href={link.href} data-sheet className={className} {...events}>
       {children}
     </Link>
   );
