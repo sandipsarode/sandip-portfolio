@@ -37,15 +37,15 @@ export default function HeroVisual({ visual }: { visual: Showcase["visual"] }) {
           style={{ y: rise }}
           className="absolute bottom-[22%] left-1/2 w-[76%] -translate-x-[54%] sm:bottom-[10%] sm:w-[62%] lg:w-[54%]"
         >
-          <Laptop {...visual.main} sizes="(min-width: 1024px) 55vw, 90vw" priority />
+          <Laptop {...visual.main} sizes="(min-width: 1024px) 55vw, 90vw" preload />
           <motion.div
             style={{ y: riseBack }}
             className={`absolute ${isPhone ? "-bottom-[10%] -right-[16%] w-[22%]" : "-bottom-[12%] -right-[14%] w-[34%] sm:-right-[26%] sm:w-[42%]"}`}
           >
             {isPhone ? (
-              <Phone {...visual.second} sizes="(min-width: 1024px) 13vw, 22vw" />
+              <Phone {...visual.second} sizes="(min-width: 1024px) 13vw, 22vw" loading="eager" />
             ) : (
-              <Tablet {...visual.second} sizes="(min-width: 1024px) 24vw, 40vw" />
+              <Tablet {...visual.second} sizes="(min-width: 1024px) 24vw, 40vw" loading="eager" />
             )}
           </motion.div>
         </motion.div>

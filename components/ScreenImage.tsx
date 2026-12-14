@@ -11,7 +11,7 @@ export default async function ScreenImage({
   tall = false,
   mobile = false,
   link = true,
-  priority = false,
+  preload = false,
   className = "",
 }: {
   src: string;
@@ -23,7 +23,8 @@ export default async function ScreenImage({
   mobile?: boolean;
   /** Link the image to its full-size file. Turn off when it already sits inside a link. */
   link?: boolean;
-  priority?: boolean;
+  /** Preload: only for an image at the top of the page. */
+  preload?: boolean;
   className?: string;
 }) {
   const dims = await getImageSize(src);
@@ -55,7 +56,7 @@ export default async function ScreenImage({
               alt={alt}
               width={dims.width}
               height={dims.height}
-              priority={priority}
+              preload={preload}
               sizes={mobile ? "300px" : "(min-width: 1024px) 960px, 100vw"}
               className={`${imageClass} transition duration-500 group-hover:scale-[1.015]`}
             />
