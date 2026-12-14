@@ -100,16 +100,16 @@ Create the token in Figma → Settings → Security → Personal access tokens, 
 
 ## Contact form
 
-The form on `/contact` emails each message to `site.email` through [Resend](https://resend.com), with the sender as the reply-to address (`app/(editorial)/contact/actions.ts`). It needs one environment variable:
+The form on `/contact` emails each message to `site.inbox` through [Resend](https://resend.com), with the sender as the reply-to address (`app/(editorial)/contact/actions.ts`). It needs one environment variable:
 
-1. Create a free Resend account with the same address as `site.email`. Until you verify a domain, Resend's test sender only delivers to the account's own address.
+1. Messages are sent from `contact@sandipsarode.in`, so `sandipsarode.in` must stay verified in Resend (its DKIM and `send` records live in the domain's DNS).
 2. Create an API key and set `RESEND_API_KEY` in Vercel → Project → Settings → Environment Variables (Production and Preview), and in `.env.local` for local testing. See `.env.example`.
 
 Without the key, the form shows visitors your email address to write to instead. A hidden field and a minimum fill time filter out simple bots.
 
 ## Deployment
 
-The site deploys on Vercel. Pull requests get preview deployments, and merging to `main` deploys to production. If you add a custom domain, set `NEXT_PUBLIC_SITE_URL` in the Vercel project's environment variables.
+The site deploys on Vercel. Pull requests get preview deployments, and merging to `main` deploys to production. Production is served at https://www.sandipsarode.in (`sandipsarode.in` redirects there); `lib/url.ts` uses that address for SEO tags and the sitemap, and `NEXT_PUBLIC_SITE_URL` overrides it.
 
 Every push and pull request runs lint, typecheck and a production build in [GitHub Actions](.github/workflows/ci.yml).
 

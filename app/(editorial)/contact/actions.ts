@@ -3,8 +3,9 @@
 import { contactPage, site } from "@/content/site";
 
 // The contact form's Server Action: checks the fields, then emails the message
-// to site.email through Resend (https://resend.com), with the sender as the
-// reply-to address. Needs RESEND_API_KEY in the environment (see .env.example).
+// to site.inbox through Resend (https://resend.com), with the sender as the
+// reply-to address. It sends from contact@sandipsarode.in, a domain verified in
+// Resend. Needs RESEND_API_KEY in the environment (see .env.example).
 
 export type Field = "name" | "email" | "topic" | "message";
 export type Values = Record<Field, string>;
@@ -64,8 +65,8 @@ ${rows.map(([k, v]) => `<p style="margin:0 0 4px"><strong>${k}:</strong> ${escap
       method: "POST",
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
       body: JSON.stringify({
-        from: "Portfolio contact <onboarding@resend.dev>",
-        to: [site.email],
+        from: "Portfolio contact <contact@sandipsarode.in>",
+        to: [site.inbox],
         reply_to: values.email,
         subject: `New message from ${values.name} · ${topic}`,
         text,
