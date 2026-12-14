@@ -2,7 +2,7 @@
 
 Personal portfolio of **Sandip Sarode**, analyst and UI/UX developer in Pune. It covers shipped work from requirements workshops to go-live, with case studies, a résumé and contact details.
 
-**Live site:** https://sandip-portfolio-ashen.vercel.app
+**Live site:** https://www.sandipsarode.in
 
 [![CI](https://github.com/sandipsarode/sandip-portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/sandipsarode/sandip-portfolio/actions/workflows/ci.yml)
 
