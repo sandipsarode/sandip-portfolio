@@ -37,7 +37,7 @@ export default function WorkStack() {
           </p>
           <Link
             href="/work"
-            className="group/roll mt-3 inline-flex items-center gap-1.5 border-b-2 border-ink/80 pb-0.5 font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
+            className="tap group/roll mt-3 inline-flex items-center gap-1.5 border-b-2 border-ink/80 pb-0.5 font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
           >
             <RollText>All work</RollText>
             <ArrowRight size={15} weight="bold" aria-hidden />

@@ -15,7 +15,7 @@ export default function CaseHero({ study, index, total }: { study: CaseStudy; in
       <div className="flex items-center justify-between">
         <Link
           href="/work"
-          className="group/roll border-b border-ink pb-0.5 text-[14px] font-semibold text-ink"
+          className="tap group/roll border-b border-ink pb-0.5 text-[14px] font-semibold text-ink"
         >
           <RollText>All work</RollText>
         </Link>

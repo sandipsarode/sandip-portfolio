@@ -75,23 +75,37 @@ export function PanelContent() {
   );
 }
 
+// Kept compact so the portrait above it has room: the headline shrinks on
+// short screens, the two CV links share a row, and availability is one line.
 export function MobileIntroCard() {
   return (
-    <div className="glass rounded-3xl bg-ink/65 p-5">
-      <Intro className="text-[1.45rem]" />
-      <DownloadCvButton className="mt-5" />
-      <div className="mt-5 flex items-end justify-between gap-4">
-        <Availability />
+    <div className="glass rounded-3xl bg-ink/65 p-4 sm:p-5">
+      <Intro className="text-[clamp(1.1rem,min(3.6svh,6.6vw),1.45rem)] short:text-[clamp(1rem,2.2vw,1.3rem)]" />
+      <div className="mt-4 flex items-center gap-3 min-[360px]:gap-4">
+        <DownloadCvButton className="flex-1 sm:flex-none" />
         <a
           href={site.cv}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex shrink-0 items-center gap-1 font-mono text-[11px] uppercase tracking-[0.18em] text-fg/75"
+          aria-label="View the CV as a PDF"
+          className="tap inline-flex shrink-0 items-center gap-1 font-mono text-[11px] uppercase tracking-[0.18em] text-fg/75"
         >
-          View PDF
+          {/* Under 360px there's only room for "PDF" beside the button */}
+          <span className="max-[359px]:hidden">View&nbsp;</span>PDF
           <ArrowUpRight size={13} weight="bold" aria-hidden />
         </a>
       </div>
+      <p className="mt-3.5 flex items-center gap-2 truncate text-[13px] text-fg/70">
+        <span className="relative flex size-2 shrink-0" aria-hidden>
+          <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-60" />
+          <span className="relative inline-flex size-2 rounded-full bg-accent" />
+        </span>
+        <span className="truncate">
+          <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-highlight">Available</span>
+          <span aria-hidden> · </span>
+          {site.availability}
+        </span>
+      </p>
     </div>
   );
 }

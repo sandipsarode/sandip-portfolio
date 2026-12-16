@@ -62,6 +62,22 @@ body {
   border-radius: 4px;
 }
 
+/* Phones held sideways: wide but very short. The hero switches to a side by
+   side layout there (components/hero/PortraitHero.tsx). Desktop windows that
+   happen to be short are left alone by the width limit. */
+@custom-variant short (@media (orientation: landscape) and (max-height: 500px) and (max-width: 1023px));
+
+/* A bigger touch area for small text links, without changing how they look:
+   an invisible box reaching a little past the link on every side. */
+@utility tap {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -10px -8px;
+  }
+}
+
 /* iOS-style "liquid glass". .glass for panels, .glass-strong for cards,
    buttons and menus sitting on top of them. The ::before rim is a gradient
    border (brighter at the top-left) drawn with a mask, like light catching

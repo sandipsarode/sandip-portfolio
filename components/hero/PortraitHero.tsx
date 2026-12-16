@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { MotionConfig, animate, motion, useMotionValue, useSpring, useTransform, type MotionValue } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
@@ -16,6 +16,13 @@ import { site } from "@/content/site";
 // Background glow, name and portrait follow the pointer at different strengths,
 // so the scene reads as having depth. Sizes inside the frame use container
 // units (cqh/cqw), so the composition keeps its proportions on any screen.
+//
+// Phones and tablets: the intro card sits at the bottom of the frame and the
+// portrait stands on top of it, so the face is never behind the card. The
+// card's height is measured into --hero-card; --hero-gap is how far up the
+// portrait's base sits (most of the card, so only the shoulders tuck under
+// the glass). Phones held sideways ("short") put the card on the right half
+// and the portrait and name on the left instead.
 
 function useLayer(v: MotionValue<number>, amount: number) {
   return useTransform(v, (n) => n * amount);
@@ -64,12 +71,27 @@ export default function PortraitHero({ portrait }: { portrait: { width: number; 
   const nameX = useLayer(mx, -28);
   const nameY = useLayer(my, -12);
   const portraitX = useLayer(mx, 12);
+
+  const sectionRef = useRef<HTMLElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const section = sectionRef.current;
+    const card = cardRef.current;
+    if (!section || !card) return;
+    const ro = new ResizeObserver(() => section.style.setProperty("--hero-card", `${card.offsetHeight}px`));
+    ro.observe(card);
+    return () => ro.disconnect();
+  }, []);
   const rotateY = useLayer(mx, 7);
   const rotateX = useLayer(my, -4);
 
   return (
     <MotionConfig reducedMotion="user">
-    <section id="hero" className="relative isolate h-[calc(100svh-1.5rem)] min-h-[560px] overflow-hidden rounded-[1.75rem] [container-type:size] sm:h-[calc(100svh-2rem)] lg:h-[calc(100svh-2.5rem)] lg:rounded-[2.5rem]">
+    <section
+      ref={sectionRef}
+      id="hero"
+      className="relative isolate h-[calc(100svh-1.5rem)] min-h-[560px] overflow-hidden rounded-[1.75rem] [--hero-gap:calc(var(--hero-card,200px)*0.86_+_0.75rem)] [container-type:size] short:min-h-0 short:[--hero-gap:0px] sm:h-[calc(100svh-2rem)] sm:[--hero-gap:calc(var(--hero-card,200px)*0.86_+_1.25rem)] lg:h-[calc(100svh-2.5rem)] lg:rounded-[2.5rem] lg:[--hero-gap:0px]"
+    >
       {/* Background: navy with a lighter centre, fine grain, and a teal glow
           that follows the pointer */}
       <NavyBackdrop />
@@ -135,7 +157,8 @@ export default function PortraitHero({ portrait }: { portrait: { width: number; 
         <MobileMenu />
       </motion.div>
       <motion.div
-        className="absolute inset-x-3 bottom-3 z-30 sm:inset-x-5 sm:bottom-5 lg:hidden"
+        ref={cardRef}
+        className="absolute inset-x-3 bottom-3 z-30 short:left-auto short:w-[46%] sm:inset-x-5 sm:bottom-5 lg:hidden"
         initial={{ opacity: 0, y: 40 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ ...intro.actions, ease: EASE }}
@@ -148,10 +171,10 @@ export default function PortraitHero({ portrait }: { portrait: { width: number; 
           width). Mobile fills the width instead. On load each letter rises
           from below the frame edge (cqh = frame height), left to right; the
           outer span keeps the pointer parallax separate from that. */}
-      <h1 className="absolute inset-x-0 top-[12%] text-center lg:left-[3.5%] lg:right-auto lg:top-[19%] lg:text-left">
+      <h1 className="absolute inset-x-0 top-[12%] text-center short:right-[48%] short:top-[24%] lg:left-[3.5%] lg:right-auto lg:top-[19%] lg:text-left">
         <motion.span
           style={{ x: nameX, y: nameY }}
-          className="block select-none font-display text-[min(46cqh,33cqw)] uppercase leading-[0.8] text-highlight lg:text-[min(46cqh,23cqw)]"
+          className="block select-none font-display text-[min(46cqh,33cqw)] uppercase leading-[0.8] text-highlight short:text-[min(46cqh,16cqw)] lg:text-[min(46cqh,23cqw)]"
         >
           <span aria-hidden>
             {"Sandip".split("").map((ch, i) => (
@@ -174,9 +197,10 @@ export default function PortraitHero({ portrait }: { portrait: { width: number; 
       {/* The portrait, centred and in front of everything (clicks pass through).
           Taller than the frame on desktop, so the hair meets the top edge and
           the shoulders run off the bottom; it extends below the frame so the
-          3D tilt never reveals its bottom edge. */}
+          3D tilt never reveals its bottom edge. Phones and tablets: its base
+          stands on the intro card (--hero-gap), so it shrinks to fit above it. */}
       {portrait && (
-        <div className="pointer-events-none absolute -bottom-[5%] left-1/2 z-20 h-[100%] -translate-x-1/2 [perspective:1400px] lg:h-[min(120cqh,56cqw)]">
+        <div className="pointer-events-none absolute bottom-[calc(var(--hero-gap)-5cqh)] left-1/2 z-20 h-[calc(100cqh-var(--hero-gap))] -translate-x-1/2 [perspective:1400px] short:left-[26%] lg:-bottom-[5%] lg:h-[min(120cqh,56cqw)]">
           <motion.div
             className="h-full"
             initial={{ y: "105%" }}

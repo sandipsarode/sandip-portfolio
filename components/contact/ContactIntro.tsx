@@ -61,10 +61,10 @@ export default function ContactIntro() {
               <div className="border-t border-ink/15 pt-4">
                 <dt className={mono}>Elsewhere</dt>
                 <dd className="mt-2 flex gap-5 text-[15px] font-semibold text-ink">
-                  <a href={site.linkedin} target="_blank" rel="noreferrer" className="group/roll border-b border-ink pb-0.5">
+                  <a href={site.linkedin} target="_blank" rel="noreferrer" className="tap group/roll border-b border-ink pb-0.5">
                     <RollText>LinkedIn ↗</RollText>
                   </a>
-                  <a href={site.github} target="_blank" rel="noreferrer" className="group/roll border-b border-ink pb-0.5">
+                  <a href={site.github} target="_blank" rel="noreferrer" className="tap group/roll border-b border-ink pb-0.5">
                     <RollText>GitHub ↗</RollText>
                   </a>
                 </dd>

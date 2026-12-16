@@ -63,7 +63,7 @@ export default function Resume() {
               href={site.cv}
               target="_blank"
               rel="noreferrer"
-              className="group/roll inline-flex border-b border-fg/70 pb-0.5 text-[15px] font-medium transition-colors hover:border-highlight hover:text-highlight"
+              className="tap group/roll inline-flex border-b border-fg/70 pb-0.5 text-[15px] font-medium transition-colors hover:border-highlight hover:text-highlight"
             >
               <RollText>View in browser</RollText>
             </a>
@@ -82,9 +82,13 @@ export default function Resume() {
               transition={{ duration: 0.7, delay: i * 0.06, ease: EASE }}
               className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-6 gap-y-1 border-b border-ink/12 py-6 sm:grid-cols-[7rem_minmax(0,1fr)_auto]"
             >
-              <span className="col-span-2 font-mono text-[12px] text-ink/50 sm:col-span-1 sm:pt-1.5">{r.label}</span>
-              <h3 className="text-[19px] font-semibold tracking-[-0.01em] text-ink">{r.title}</h3>
-              <span className="row-start-2 whitespace-nowrap pt-1 text-right font-mono text-[12px] text-ink/55 sm:col-start-3 sm:row-start-1 sm:pt-1.5">
+              {/* Phones: label and years share the first line, the title runs
+                  full width below. From sm: label | title | years. */}
+              <span className="col-start-1 row-start-1 font-mono text-[12px] text-ink/50 sm:pt-1.5">{r.label}</span>
+              <h3 className="col-span-2 row-start-2 text-[19px] font-semibold tracking-[-0.01em] text-ink sm:col-span-1 sm:col-start-2 sm:row-start-1">
+                {r.title}
+              </h3>
+              <span className="col-start-2 row-start-1 whitespace-nowrap text-right font-mono text-[12px] text-ink/55 sm:col-start-3 sm:pt-1.5">
                 {r.years}
               </span>
               <p className="col-span-2 max-w-[58ch] leading-relaxed text-ink/65 sm:col-span-1 sm:col-start-2">{r.line}</p>

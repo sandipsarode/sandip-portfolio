@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -15,12 +15,89 @@ import { site } from "@/content/site";
 // own panel menu covers the top of the page). Brand and links sit in iOS-style
 // Liquid Glass capsules (see components/ui/LiquidGlass.tsx); hovering a link
 // slides a brighter glass bubble under it. Teal "Get in touch" on the right.
+// Phones (below sm) have no room for both, so they get one "Menu" pill that
+// opens the links and "Get in touch" in a glass panel.
 
 const links = [
   { href: "/work", label: "Work" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
+
+function PhoneMenu() {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  // Close on Escape or a tap anywhere outside the menu.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    const onDown = (e: PointerEvent) => {
+      if (!ref.current?.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onDown);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onDown);
+    };
+  }, [open]);
+
+  return (
+    <div ref={ref} className="relative sm:hidden">
+      <LiquidGlass className="rounded-full">
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls="phone-menu"
+          onClick={() => setOpen((o) => !o)}
+          className="group/roll flex h-11 items-center gap-2 rounded-full px-4 text-ink"
+        >
+          <RollText className="text-[13px] font-semibold uppercase tracking-[0.08em]">Menu</RollText>
+          <span className="relative block h-2.5 w-3.5" aria-hidden>
+            <span className={`absolute left-0 h-0.5 w-3.5 bg-current transition ${open ? "top-1 rotate-45" : "top-0"}`} />
+            <span className={`absolute left-0 h-0.5 w-3.5 bg-current transition ${open ? "top-1 -rotate-45" : "top-2"}`} />
+          </span>
+        </button>
+      </LiquidGlass>
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            id="phone-menu"
+            className="absolute right-0 top-full mt-2 w-60 origin-top-right"
+            initial={{ opacity: 0, y: -8, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -8, scale: 0.96 }}
+            transition={{ duration: 0.25, ease: EASE }}
+          >
+            {/* Mostly opaque cream, so the links stay readable over photos */}
+            <LiquidGlass className="rounded-3xl bg-fg/90 p-2">
+              <ul>
+                {links.map((l) => (
+                  <li key={l.label}>
+                    <Link
+                      href={l.href}
+                      data-sheet
+                      onClick={() => setOpen(false)}
+                      className="block rounded-2xl px-4 py-3 text-[13px] font-semibold uppercase tracking-[0.08em] text-ink transition-colors active:bg-white/70"
+                    >
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-1 p-1" onClick={() => setOpen(false)}>
+                <ArrowPillButton href="/contact" label="Get in touch" arrow="right" tone="teal" size="md" sheet />
+              </div>
+            </LiquidGlass>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
 
 // alwaysOn: pages without the framed hero (case studies) show the bar from the
 // start instead of waiting for #hero to scroll away.
@@ -137,7 +214,11 @@ export default function StickyNav({ alwaysOn = false }: { alwaysOn?: boolean }) 
                 </nav>
               </MotionConfig>
             </LiquidGlass>
-            <ArrowPillButton href="/contact" label="Get in touch" arrow="right" tone="teal" size="md" sheet />
+            <div className="hidden sm:block">
+              <ArrowPillButton href="/contact" label="Get in touch" arrow="right" tone="teal" size="md" sheet />
+            </div>
+            {/* Remounts on every page change, so the menu starts closed */}
+            <PhoneMenu key={pathname} />
           </div>
         </motion.header>
       )}
