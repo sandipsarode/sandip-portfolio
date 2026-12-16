@@ -1,8 +1,10 @@
 "use client";
 
-import { Fragment, type ReactNode } from "react";
-import { motion, type Variants } from "motion/react";
+import { Fragment, useRef, type ReactNode } from "react";
+import { motion, useInView, type Variants } from "motion/react";
 import { EASE } from "@/components/hero/intro";
+import { revealViewport } from "@/lib/motion";
+import { useSiteReady } from "@/lib/site-ready";
 
 // A line of a big headline that reveals word by word as it scrolls in: each
 // word rises out of its own mask. Used by the statement and Work headings.
@@ -10,7 +12,7 @@ import { EASE } from "@/components/hero/intro";
 const line: Variants = { hidden: {}, show: { transition: { staggerChildren: 0.035 } } };
 const word: Variants = {
   hidden: { y: "115%" },
-  show: { y: "0%", transition: { duration: 0.9, ease: EASE } },
+  show: { y: "0%", transition: { duration: 0.75, ease: EASE } },
 };
 
 export default function RevealLine({
@@ -23,13 +25,18 @@ export default function RevealLine({
   after?: ReactNode; // rendered after the last word, e.g. a superscript count
 }) {
   const words = text.split(" ");
+  // Reveals once in view, but not before the first-load skeleton has gone,
+  // so a heading at the top of a page animates in front of the visitor.
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, revealViewport);
+  const ready = useSiteReady();
   return (
     <motion.span
       className={`block ${className}`}
+      ref={ref}
       variants={line}
       initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, margin: "0px 0px -8% 0px" }}
+      animate={inView && ready ? "show" : "hidden"}
     >
       {words.map((w, i) => (
         // Padding keeps descenders unclipped; spaces sit outside the masks.

@@ -3,9 +3,9 @@
 import { useRef } from "react";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "motion/react";
+import { fadeUp, reveal } from "@/lib/motion";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 import RevealLine from "@/components/home/RevealLine";
-import { EASE } from "@/components/hero/intro";
 import { process, type ProcessStep } from "@/content/site";
 
 // Home, section 5: how a project runs, as a 2×2 grid. Row one is wide-narrow,
@@ -32,10 +32,8 @@ function Card({ s, index, span }: { s: ProcessStep; index: number; span: string 
     <motion.li
       ref={ref}
       className={`relative isolate flex min-h-[clamp(320px,46svh,460px)] flex-col justify-between overflow-hidden rounded-[1.5rem] p-6 sm:p-7 lg:p-8 ${span} ${looks[s.look]}`}
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-      transition={{ duration: 0.8, delay: (index % 2) * 0.08, ease: EASE }}
+      {...fadeUp}
+      transition={reveal((index % 2) * 0.08)}
     >
       {s.look === "screen" && s.image && (
         <>

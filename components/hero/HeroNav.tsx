@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import RollText from "@/components/ui/RollText";
+import { useDismiss } from "@/lib/use-dismiss";
 
 // Home menu. Desktop: a row of links at the top of the glass side panel.
 // Mobile: a glass "Menu" button that opens the same links in a dropdown.
@@ -87,39 +88,50 @@ export function PanelNav() {
 
 export function MobileMenu() {
   const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLElement>(null);
+  const close = useCallback(() => setOpen(false), []);
+  useDismiss(open, close, ref);
   return (
-    <nav aria-label="Main" className="relative">
+    <nav ref={ref} aria-label="Main" className="relative">
       <button
         type="button"
         aria-expanded={open}
         aria-controls="hero-menu"
+        aria-label="Menu"
         onClick={() => setOpen((o) => !o)}
-        className="glass-strong group/roll btn-glow flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium text-fg [--glow-alpha:0.3]"
+        className="glass-strong group/roll btn-glow flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium text-fg [--glow-alpha:0.3] max-sm:size-11 max-sm:justify-center max-sm:p-0"
       >
-        <RollText className="text-[13px] font-semibold uppercase tracking-[0.08em]">Menu</RollText>
+        {/* Phones show just the icon; the button keeps "Menu" as its name */}
+        <RollText className="text-[13px] font-semibold uppercase tracking-[0.08em] max-sm:hidden">Menu</RollText>
         <span className="relative block h-2.5 w-3.5" aria-hidden>
           <span className={`absolute left-0 h-0.5 w-3.5 bg-current transition ${open ? "top-1 rotate-45" : "top-0"}`} />
           <span className={`absolute left-0 h-0.5 w-3.5 bg-current transition ${open ? "top-1 -rotate-45" : "top-2"}`} />
         </span>
       </button>
+      <AnimatePresence>
       {open && (
-        <ul
+        <motion.ul
           id="hero-menu"
-          className="glass-strong absolute right-0 top-full mt-2 w-44 rounded-2xl p-2 text-fg"
+          className="glass-strong absolute right-0 top-full mt-2 w-48 origin-top-right rounded-2xl p-2 text-fg"
+          initial={{ opacity: 0, y: -8, scale: 0.96 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: -8, scale: 0.96 }}
+          transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
         >
           {links.map((l) => (
             <li key={l.label}>
               <NavLink
                 link={l}
-                onClick={() => setOpen(false)}
-                className="block rounded-xl px-3 py-2.5 text-[13px] font-semibold uppercase tracking-[0.08em] transition-colors hover:bg-white/10 active:bg-white/15"
+                onClick={close}
+                className="block rounded-xl px-3 py-3 text-[13px] font-semibold uppercase tracking-[0.08em] transition-colors hover:bg-white/10 active:bg-white/15"
               >
                 {l.label}
               </NavLink>
             </li>
           ))}
-        </ul>
+        </motion.ul>
       )}
+      </AnimatePresence>
     </nav>
   );
 }

@@ -6,6 +6,7 @@ import { GeistMono } from "geist/font/mono";
 import { Anton, Bricolage_Grotesque } from "next/font/google";
 import { site } from "@/content/site";
 import { siteUrl } from "@/lib/url";
+import FirstLoad from "@/components/FirstLoad";
 import PageTransitions from "@/components/PageTransitions";
 import SmoothScroll from "@/components/SmoothScroll";
 import "./globals.css";
@@ -37,9 +38,10 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable} ${anton.variable} ${bricolage.variable} h-full antialiased`}>
+    <html lang="en" suppressHydrationWarning className={`${GeistSans.variable} ${GeistMono.variable} ${anton.variable} ${bricolage.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-ink text-fg">
         {/* Menu and footer live in app/(editorial)/layout.tsx; the home page and the 404 bring their own. */}
+        <FirstLoad />
         <SmoothScroll />
         <PageTransitions />
         {children}

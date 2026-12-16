@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import StickyNav from "@/components/home/StickyNav";
@@ -8,6 +9,8 @@ import { mono, wrap } from "@/components/case/layout";
 
 // 404. It sits outside the route groups, so it brings the editorial pages'
 // glass menu, cream page and footer itself.
+
+export const metadata: Metadata = { title: "Page not found" };
 
 const links = [
   { href: "/work", label: "Work" },

@@ -72,7 +72,15 @@ export default function ArrowPillButton({
       {inner}
     </a>
   ) : (
-    <Link href={href} data-sheet={sheet || undefined} className={cls}>
+    // Case-study links prefetch in full: with partial prefetching a plain Link
+    // only loads the route's shared shell, which has none of a case study's
+    // (slug-specific) content, so the sheet transition would wait on the click.
+    <Link
+      href={href}
+      data-sheet={sheet || undefined}
+      prefetch={href.startsWith("/work/") || undefined}
+      className={cls}
+    >
       {inner}
     </Link>
   );

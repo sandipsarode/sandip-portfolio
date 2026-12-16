@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -10,12 +10,13 @@ import ArrowPillButton from "@/components/ui/ArrowPillButton";
 import LiquidGlass from "@/components/ui/LiquidGlass";
 import RollText from "@/components/ui/RollText";
 import { site } from "@/content/site";
+import { useDismiss } from "@/lib/use-dismiss";
 
 // Home menu bar that slides down once the hero has scrolled away (the hero's
 // own panel menu covers the top of the page). Brand and links sit in iOS-style
 // Liquid Glass capsules (see components/ui/LiquidGlass.tsx); hovering a link
 // slides a brighter glass bubble under it. Teal "Get in touch" on the right.
-// Phones (below sm) have no room for both, so they get one "Menu" pill that
+// Phones (below sm) have no room for both, so they get one round menu button that
 // opens the links and "Get in touch" in a glass panel.
 
 const links = [
@@ -24,46 +25,42 @@ const links = [
   { href: "/contact", label: "Contact" },
 ];
 
-function PhoneMenu() {
+// hidden: the footer is on screen (it has its own links), so the button
+// steps aside like the logo does.
+function PhoneMenu({ hidden }: { hidden: boolean }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
-
-  // Close on Escape or a tap anywhere outside the menu.
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
-    };
-    const onDown = (e: PointerEvent) => {
-      if (!ref.current?.contains(e.target as Node)) setOpen(false);
-    };
-    document.addEventListener("keydown", onKey);
-    document.addEventListener("pointerdown", onDown);
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.removeEventListener("pointerdown", onDown);
-    };
-  }, [open]);
+  const close = useCallback(() => setOpen(false), []);
+  useDismiss(open, close, ref);
+  // Closing as the footer arrives is part of hiding, not a state to sync.
+  const shown = open && !hidden;
 
   return (
-    <div ref={ref} className="relative sm:hidden">
+    <motion.div
+      ref={ref}
+      className={`relative sm:hidden ${hidden ? "pointer-events-none" : ""}`}
+      animate={hidden ? { opacity: 0, y: -24, scale: 0.92 } : { opacity: 1, y: 0, scale: 1 }}
+      transition={{ duration: 0.4, ease: EASE }}
+      aria-hidden={hidden || undefined}
+      inert={hidden || undefined}
+    >
       <LiquidGlass className="rounded-full">
         <button
           type="button"
-          aria-expanded={open}
+          aria-expanded={shown}
           aria-controls="phone-menu"
+          aria-label="Menu"
           onClick={() => setOpen((o) => !o)}
-          className="group/roll flex h-11 items-center gap-2 rounded-full px-4 text-ink"
+          className="flex size-11 items-center justify-center rounded-full text-ink"
         >
-          <RollText className="text-[13px] font-semibold uppercase tracking-[0.08em]">Menu</RollText>
           <span className="relative block h-2.5 w-3.5" aria-hidden>
-            <span className={`absolute left-0 h-0.5 w-3.5 bg-current transition ${open ? "top-1 rotate-45" : "top-0"}`} />
-            <span className={`absolute left-0 h-0.5 w-3.5 bg-current transition ${open ? "top-1 -rotate-45" : "top-2"}`} />
+            <span className={`absolute left-0 h-0.5 w-3.5 bg-current transition ${shown ? "top-1 rotate-45" : "top-0"}`} />
+            <span className={`absolute left-0 h-0.5 w-3.5 bg-current transition ${shown ? "top-1 -rotate-45" : "top-2"}`} />
           </span>
         </button>
       </LiquidGlass>
       <AnimatePresence>
-        {open && (
+        {shown && (
           <motion.div
             id="phone-menu"
             className="absolute right-0 top-full mt-2 w-60 origin-top-right"
@@ -80,7 +77,7 @@ function PhoneMenu() {
                     <Link
                       href={l.href}
                       data-sheet
-                      onClick={() => setOpen(false)}
+                      onClick={close}
                       className="block rounded-2xl px-4 py-3 text-[13px] font-semibold uppercase tracking-[0.08em] text-ink transition-colors active:bg-white/70"
                     >
                       {l.label}
@@ -88,14 +85,14 @@ function PhoneMenu() {
                   </li>
                 ))}
               </ul>
-              <div className="mt-1 p-1" onClick={() => setOpen(false)}>
+              <div className="mt-1 p-1" onClick={close}>
                 <ArrowPillButton href="/contact" label="Get in touch" arrow="right" tone="teal" size="md" sheet />
               </div>
             </LiquidGlass>
           </motion.div>
         )}
       </AnimatePresence>
-    </div>
+    </motion.div>
   );
 }
 
@@ -143,7 +140,7 @@ export default function StickyNav({ alwaysOn = false }: { alwaysOn?: boolean }) 
     <AnimatePresence>
       {show && (
         <motion.header
-          className="pointer-events-none fixed inset-x-0 top-0 z-50 flex items-center justify-between px-4 pt-3 sm:px-6 lg:px-9 lg:pt-4 [&>*]:pointer-events-auto"
+          className="site-nav pointer-events-none fixed inset-x-0 top-0 z-50 flex items-center justify-between px-4 pt-3 sm:px-6 lg:px-9 lg:pt-4 [&>*]:pointer-events-auto"
           initial={alwaysOn ? false : { y: -90, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: -90, opacity: 0 }}
@@ -218,7 +215,7 @@ export default function StickyNav({ alwaysOn = false }: { alwaysOn?: boolean }) 
               <ArrowPillButton href="/contact" label="Get in touch" arrow="right" tone="teal" size="md" sheet />
             </div>
             {/* Remounts on every page change, so the menu starts closed */}
-            <PhoneMenu key={pathname} />
+            <PhoneMenu key={pathname} hidden={footerIn} />
           </div>
         </motion.header>
       )}

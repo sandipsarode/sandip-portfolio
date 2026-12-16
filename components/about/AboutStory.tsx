@@ -1,11 +1,11 @@
 import Image from "next/image";
 import RevealLine from "@/components/home/RevealLine";
-import ToolIcon from "@/components/home/ToolIcon";
-import { about, tools } from "@/content/site";
+import ToolChips from "@/components/home/ToolChips";
+import { about } from "@/content/site";
 import { mono, split, wrap } from "@/components/case/layout";
 
 // "Workshop to go-live": the heading and a portrait pinned on the left, the
-// story on the right, then the tools I use with how many projects each was on.
+// story on the right, then the tech stack as grouped chips.
 export default function AboutStory() {
   const { story } = about;
   return (
@@ -43,15 +43,9 @@ export default function AboutStory() {
           </div>
 
           <p className={`${mono} mt-14`}>{story.toolsLabel}</p>
-          <ul className="mt-4 grid grid-cols-2 border-t border-ink sm:grid-cols-3">
-            {tools.map((t) => (
-              <li key={t.name} className="flex items-center gap-3 border-b border-ink/12 py-4 pr-4 text-ink">
-                <ToolIcon name={t.icon} size={16} />
-                <span className="font-medium">{t.name}</span>
-                <span className="ml-auto font-mono text-[12px] text-ink/50">{t.projects.length}</span>
-              </li>
-            ))}
-          </ul>
+          <div className="mt-5 border-t border-ink pt-6">
+            <ToolChips compact />
+          </div>
         </div>
       </div>
     </section>

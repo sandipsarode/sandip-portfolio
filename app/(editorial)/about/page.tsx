@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import AboutHero from "@/components/about/AboutHero";
 import AboutStory from "@/components/about/AboutStory";
 import BehindTheWork from "@/components/about/BehindTheWork";
@@ -8,10 +9,11 @@ import Principles from "@/components/about/Principles";
 import ContactCta from "@/components/home/ContactCta";
 import { about, site } from "@/content/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "About",
-  description: `About ${site.name}, ${site.role} in Pune.`,
-};
+  description: `About ${site.name}, ${site.role} in Pune: business analysis, UI/UX design and frontend, from the first workshop to go-live.`,
+  path: "/about",
+});
 
 // About: headline and desk photo, the story and tools, principles, the path
 // so far, photos from behind the work, then the contact card. Text and photos

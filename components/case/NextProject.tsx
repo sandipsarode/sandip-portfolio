@@ -29,6 +29,7 @@ export default function NextProject({ study, index, total }: { study: CaseStudy;
       <Link
         href={`/work/${study.slug}`}
         data-sheet
+        prefetch
         {...handlers}
         className="group relative block aspect-[4/5] overflow-hidden rounded-[1.25rem] sm:aspect-[16/10] sm:rounded-[1.75rem] lg:aspect-[16/8] [@media(hover:hover)]:cursor-none"
         style={{ background: s.visual.bg }}

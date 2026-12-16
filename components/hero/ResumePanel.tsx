@@ -6,6 +6,7 @@ import Accent from "@/components/Accent";
 import DownloadCvButton from "@/components/ui/DownloadCvButton";
 import { EASE, intro } from "@/components/hero/intro";
 import { hero, site } from "@/content/site";
+import { useSiteReady } from "@/lib/site-ready";
 
 // Content of the glass side panel on the home hero: intro headline, résumé
 // card, PDF link and availability. MobileIntroCard is the compact version
@@ -35,6 +36,7 @@ function Availability() {
 }
 
 export function PanelContent() {
+  const ready = useSiteReady();
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <Intro className="mt-[14%] text-[clamp(1.5rem,1.1rem+0.9vw,2.1rem)]" />
@@ -45,7 +47,7 @@ export function PanelContent() {
       <motion.div
         className="flex flex-col"
         initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
+        animate={ready ? { opacity: 1, y: 0 } : undefined}
         transition={{ ...intro.resume, ease: EASE }}
       >
       <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-fg/75">Résumé</p>

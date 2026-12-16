@@ -210,11 +210,29 @@ body {
 /* Opening a case study (components/PageTransitions.tsx): the new page rises
    from the bottom as a sheet with a rounded top while the page you came from
    sinks back and dims behind it. */
+/* Sheet-style easing: moving from the first frame, then a long soft settle.
+   (An ease-in-out here spent its first 300ms barely moving, which read as a
+   pause after the click.) */
 html.vt-sheet::view-transition-old(root) {
-  animation: sheet-under 0.95s cubic-bezier(0.7, 0, 0.15, 1) both;
+  animation: sheet-under 0.8s cubic-bezier(0.32, 0.72, 0, 1) both;
 }
 html.vt-sheet::view-transition-new(root) {
-  animation: sheet-up 0.95s cubic-bezier(0.7, 0, 0.15, 1) both;
+  animation: sheet-up 0.8s cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+/* The top bar is the same on both pages, so during the sheet it is lifted out
+   as its own layer and simply stays put above both pages, instead of one
+   copy sinking with the old page while another rises with the new one. */
+html.vt-sheet .site-nav {
+  view-transition-name: site-nav;
+}
+html.vt-sheet::view-transition-old(site-nav) {
+  display: none;
+}
+html.vt-sheet::view-transition-new(site-nav) {
+  animation: none;
+}
+html.vt-sheet::view-transition-group(site-nav) {
+  animation-duration: 0s;
 }
 @keyframes sheet-up {
   from {
@@ -231,6 +249,87 @@ html.vt-sheet::view-transition-new(root) {
     transform: scale(0.94) translateY(-2%);
     filter: brightness(0.55);
   }
+}
+
+/* Home hero entrance (components/hero/PortraitHero.tsx). Plain CSS, so it
+   plays from the first paint rather than after JavaScript loads: the name
+   rises letter by letter (each letter sets its own delay), then the portrait
+   rises from below the frame. Timings match components/hero/intro.ts. */
+.hero-letter {
+  animation: hero-letter 0.85s cubic-bezier(0.33, 1, 0.68, 1) both;
+}
+@keyframes hero-letter {
+  from {
+    transform: translateY(95cqh);
+  }
+}
+.hero-rise {
+  animation: hero-rise 0.8s 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes hero-rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+/* Skeleton loading (components/ui/Skeleton.tsx, ShimmerImage, the
+   loading.tsx files and the first-load overlay). A soft light band sweeps
+   across a tinted block. With reduced motion the sweep stops and the tint
+   stays. */
+.sk {
+  background-color: rgb(16 35 43 / 0.07);
+  background-image: linear-gradient(100deg, transparent 20%, rgb(255 255 255 / 0.55) 50%, transparent 80%);
+  background-size: 200% 100%;
+  background-repeat: no-repeat;
+  animation: sk-sweep 1.4s ease-in-out infinite;
+}
+.sk-dark {
+  background-color: rgb(255 255 255 / 0.07);
+  background-image: linear-gradient(100deg, transparent 20%, rgb(255 255 255 / 0.09) 50%, transparent 80%);
+}
+@keyframes sk-sweep {
+  from {
+    background-position: 150% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}
+
+/* First-load skeleton overlay (components/FirstLoad.tsx). Hidden unless the
+   inline script marked the page .is-loading; only the skeleton for this URL
+   (data-sk on <html>) shows. .is-loaded fades it out. The hero's CSS entrance
+   waits underneath until then. */
+#first-load {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  background: var(--color-fg);
+  transition: opacity 0.35s ease;
+}
+.is-loading #first-load {
+  display: block;
+}
+.is-loaded #first-load {
+  opacity: 0;
+  pointer-events: none;
+}
+#first-load [data-v] {
+  display: none;
+}
+[data-sk="home"] #first-load [data-v="home"],
+[data-sk="work"] #first-load [data-v="work"],
+[data-sk="case"] #first-load [data-v="case"],
+[data-sk="about"] #first-load [data-v="about"],
+[data-sk="contact"] #first-load [data-v="contact"],
+[data-sk="text"] #first-load [data-v="text"] {
+  display: block;
+}
+.is-loading:not(.is-loaded) .hero-letter,
+.is-loading:not(.is-loaded) .hero-rise {
+  animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {

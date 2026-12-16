@@ -28,8 +28,9 @@ const nextConfig: NextConfig = {
   },
   partialPrefetching: true,
   images: {
-    // 75 is the default; 95 keeps the hero portrait's fine hair and beard crisp.
-    qualities: [75, 95],
+    // 75 is the default; 85 is the hero portrait (fine hair and beard stay crisp at
+    // about half the bytes of 95); 95 is the small avatar.
+    qualities: [75, 85, 95],
   },
   turbopack: {
     rules: {

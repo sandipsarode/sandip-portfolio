@@ -6,10 +6,11 @@ import Image from "next/image";
 import Link from "next/link";
 import DepthPortrait from "@/components/hero/DepthPortrait";
 import HeroActions from "@/components/hero/HeroActions";
-import { EASE, EASE_NAME, intro } from "@/components/hero/intro";
+import { EASE, intro } from "@/components/hero/intro";
 import { MobileMenu, PanelNav } from "@/components/hero/HeroNav";
 import { MobileIntroCard, PanelContent } from "@/components/hero/ResumePanel";
 import NavyBackdrop from "@/components/ui/NavyBackdrop";
+import { useSiteReady } from "@/lib/site-ready";
 import { site } from "@/content/site";
 
 // Framed hero: a rounded navy frame holding the giant name and the 3D portrait.
@@ -56,14 +57,26 @@ export default function PortraitHero({ portrait }: { portrait: { width: number; 
       };
     }
 
-    // Touch screens have no hover: a slow sway shows the depth instead.
+    // Touch screens have no hover: a slow sway shows the depth instead. It
+    // redraws the WebGL portrait every frame, so it only runs while the hero
+    // is on screen and the tab is visible.
     const sway = animate(rawX, [-0.45, 0.45], {
       duration: 7,
       repeat: Infinity,
       repeatType: "mirror",
       ease: "easeInOut",
     });
-    return () => sway.stop();
+    let onScreen = true;
+    const update = () => (onScreen && !document.hidden ? sway.play() : sway.pause());
+    const hero = document.getElementById("hero");
+    const io = hero ? new IntersectionObserver(([e]) => ((onScreen = e.isIntersecting), update())) : null;
+    if (hero) io?.observe(hero);
+    document.addEventListener("visibilitychange", update);
+    return () => {
+      sway.stop();
+      io?.disconnect();
+      document.removeEventListener("visibilitychange", update);
+    };
   }, [rawX, rawY]);
 
   const glowX = useLayer(mx, 60);
@@ -71,6 +84,9 @@ export default function PortraitHero({ portrait }: { portrait: { width: number; 
   const nameX = useLayer(mx, -28);
   const nameY = useLayer(my, -12);
   const portraitX = useLayer(mx, 12);
+
+  // Entrance waits for the first-load skeleton to fade (lib/site-ready.ts).
+  const ready = useSiteReady();
 
   const sectionRef = useRef<HTMLElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
@@ -105,7 +121,7 @@ export default function PortraitHero({ portrait }: { portrait: { width: number; 
       <motion.div
         className="absolute left-4 top-4 z-30 sm:left-6 sm:top-6 lg:left-8 lg:top-8"
         initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
+        animate={ready ? { opacity: 1 } : undefined}
         transition={{ ...intro.nav, ease: "easeOut" }}
       >
       <Link href="/" className="flex items-center gap-3">
@@ -128,10 +144,10 @@ export default function PortraitHero({ portrait }: { portrait: { width: number; 
       <motion.div
         className="glass absolute bottom-3.5 right-3.5 top-3.5 z-30 hidden w-[min(27%,400px)] flex-col rounded-[1.75rem] px-7 pb-7 pt-7 lg:flex xl:px-8"
         initial={{ x: "115%" }}
-        animate={{ x: 0 }}
+        animate={ready ? { x: 0 } : undefined}
         transition={{ ...intro.panel, ease: EASE }}
       >
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ ...intro.nav, ease: "easeOut" }}>
+        <motion.div initial={{ opacity: 0 }} animate={ready ? { opacity: 1 } : undefined} transition={{ ...intro.nav, ease: "easeOut" }}>
           <PanelNav />
         </motion.div>
         <PanelContent />
@@ -141,7 +157,7 @@ export default function PortraitHero({ portrait }: { portrait: { width: number; 
       <motion.div
         className="absolute bottom-8 left-8 z-30 hidden lg:block"
         initial={{ opacity: 0, x: 40 }}
-        animate={{ opacity: 1, x: 0 }}
+        animate={ready ? { opacity: 1, x: 0 } : undefined}
         transition={{ ...intro.actions, ease: EASE }}
       >
         <HeroActions />
@@ -151,7 +167,7 @@ export default function PortraitHero({ portrait }: { portrait: { width: number; 
       <motion.div
         className="absolute right-4 top-4 z-30 sm:right-6 sm:top-6 lg:hidden"
         initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
+        animate={ready ? { opacity: 1 } : undefined}
         transition={{ ...intro.nav, ease: "easeOut" }}
       >
         <MobileMenu />
@@ -160,7 +176,7 @@ export default function PortraitHero({ portrait }: { portrait: { width: number; 
         ref={cardRef}
         className="absolute inset-x-3 bottom-3 z-30 short:left-auto short:w-[46%] sm:inset-x-5 sm:bottom-5 lg:hidden"
         initial={{ opacity: 0, y: 40 }}
-        animate={{ opacity: 1, y: 0 }}
+        animate={ready ? { opacity: 1, y: 0 } : undefined}
         transition={{ ...intro.actions, ease: EASE }}
       >
         <MobileIntroCard />
@@ -178,15 +194,11 @@ export default function PortraitHero({ portrait }: { portrait: { width: number; 
         >
           <span aria-hidden>
             {"Sandip".split("").map((ch, i) => (
-              <motion.span
-                key={i}
-                className="inline-block"
-                initial={{ y: "95cqh" }}
-                animate={{ y: "0cqh" }}
-                transition={{ delay: intro.name.delay + i * intro.name.stagger, duration: intro.name.duration, ease: EASE_NAME }}
-              >
+              // CSS animation (.hero-letter in globals.css), so the letters
+              // rise from the first paint instead of waiting for JavaScript.
+              <span key={i} className="hero-letter inline-block" style={{ animationDelay: `${intro.name.delay + i * intro.name.stagger}s` }}>
                 {ch}
-              </motion.span>
+              </span>
             ))}
           </span>
           <span className="sr-only">Sandip</span>
@@ -201,12 +213,9 @@ export default function PortraitHero({ portrait }: { portrait: { width: number; 
           stands on the intro card (--hero-gap), so it shrinks to fit above it. */}
       {portrait && (
         <div className="pointer-events-none absolute bottom-[calc(var(--hero-gap)-5cqh)] left-1/2 z-20 h-[calc(100cqh-var(--hero-gap))] -translate-x-1/2 [perspective:1400px] short:left-[26%] lg:-bottom-[5%] lg:h-[min(120cqh,56cqw)]">
-          <motion.div
-            className="h-full"
-            initial={{ y: "105%" }}
-            animate={{ y: 0 }}
-            transition={{ ...intro.portrait, ease: EASE }}
-          >
+          {/* Rises from below on first paint (.hero-rise, CSS): it's the page's
+              largest image, so it shouldn't wait for JavaScript to appear. */}
+          <div className="hero-rise h-full">
           <motion.div
             style={{ x: portraitX, rotateX, rotateY }}
             className="h-full drop-shadow-[0_40px_60px_rgba(5,15,20,0.5)] [mask-image:linear-gradient(to_right,transparent,black_9%,black_91%,transparent)]"
@@ -219,11 +228,11 @@ export default function PortraitHero({ portrait }: { portrait: { width: number; 
               height={portrait.height}
               mx={mx}
               my={my}
-              sizes="(min-width: 1024px) 62vw, 140vw"
+              sizes="(min-width: 1024px) 62vw, 125vw"
               className="h-full"
             />
           </motion.div>
-          </motion.div>
+          </div>
         </div>
       )}
     </section>
