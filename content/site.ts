@@ -60,15 +60,6 @@ export const footer = {
         { label: "Download CV", href: site.cv, download: true },
       ],
     },
-    {
-      title: "Work",
-      links: [
-        { label: "MEDA Grievance Portal", href: "/work/meda-grievance-portal" },
-        { label: "Intelligent FAT", href: "/work/siemens-intelligent-fat" },
-        { label: "SpeedIn Attendance", href: "/work/speedin-attendance" },
-        { label: "All case studies", href: "/work" },
-      ],
-    },
   ] as { title: string; links: { label: string; href: string; download?: boolean }[] }[],
   contact: { title: "Contact", note: "Mon–Sat · 10am – 7pm IST" },
   bottom: "© 2026 Sandip Sarode. Requirements, design and build.",
@@ -115,50 +106,80 @@ export const intro = {
   ],
 };
 
-export type ToolIcon = "figma" | "nextjs" | "mendix" | "jira" | "excel" | "postgresql" | "aws";
+export type ToolIcon =
+  | "html"
+  | "css"
+  | "javascript"
+  | "typescript"
+  | "react"
+  | "nextjs"
+  | "tailwind"
+  | "nodejs"
+  | "express"
+  | "python"
+  | "fastapi"
+  | "mongodb"
+  | "postgresql"
+  | "mysql"
+  | "sql"
+  | "figma"
+  | "git"
+  | "github"
+  | "docker"
+  | "jira"
+  | "aws"
+  | "mendix"
+  | "excel";
 
-export const tools: { name: string; icon: ToolIcon; projects: string[]; screens: string[] }[] = [
+// A tool in the stack. `screens` (from the projects it was used on) fan out
+// of the chip on hover; tools without screens show the chip only.
+export type StackItem = { name: string; icon: ToolIcon; screens?: string[] };
+
+// The tech stack, grouped. Shown as chips under the home statement, in the
+// home résumé and on About.
+export const stack: { group: string; items: StackItem[] }[] = [
   {
-    name: "Figma",
-    icon: "figma",
-    projects: ["MEDA", "Siemens Energy", "SpeedIn Attendance", "Manufacturing ERP", "Growlink Media"],
-    screens: ["/work/meda/style-guide.png", "/work/siemens/lifecycle-flow.png", "/work/attendance/components.png"],
+    group: "Frontend",
+    items: [
+      { name: "HTML", icon: "html" },
+      { name: "CSS", icon: "css" },
+      { name: "JavaScript", icon: "javascript" },
+      { name: "TypeScript", icon: "typescript" },
+      { name: "React", icon: "react" },
+      { name: "Next.js", icon: "nextjs", screens: ["/work/meda/home-desktop.png", "/work/meda/track.png", "/work/meda/case-queue.png"] },
+      { name: "Tailwind CSS", icon: "tailwind" },
+    ],
   },
   {
-    name: "Next.js",
-    icon: "nextjs",
-    projects: ["MEDA", "Manufacturing ERP"],
-    screens: ["/work/meda/home-desktop.png", "/work/meda/track.png", "/work/meda/case-queue.png"],
+    group: "Backend",
+    items: [
+      { name: "Node.js", icon: "nodejs" },
+      { name: "Express", icon: "express" },
+      { name: "Python", icon: "python" },
+      { name: "FastAPI", icon: "fastapi" },
+    ],
   },
   {
-    name: "Mendix",
-    icon: "mendix",
-    projects: ["Siemens Energy"],
-    screens: ["/work/siemens/panel-testing.png", "/work/siemens/factory-dashboard.png", "/work/siemens/scan-qr.png"],
+    group: "Databases",
+    items: [
+      { name: "MongoDB", icon: "mongodb" },
+      { name: "PostgreSQL", icon: "postgresql", screens: ["/work/meda/reports.png", "/work/meda/track.png", "/work/meda/home-desktop.png"] },
+      { name: "MySQL", icon: "mysql" },
+      { name: "SQL", icon: "sql" },
+    ],
   },
   {
-    name: "Jira",
-    icon: "jira",
-    projects: ["MEDA"],
-    screens: ["/work/meda/case-detail.png", "/work/meda/case-queue.png", "/work/meda/lodge.png"],
-  },
-  {
-    name: "Excel",
-    icon: "excel",
-    projects: ["Siemens Energy"],
-    screens: ["/work/siemens/dashboard-light.png", "/work/siemens/defects.png", "/work/siemens/login.png"],
-  },
-  {
-    name: "PostgreSQL",
-    icon: "postgresql",
-    projects: ["MEDA"],
-    screens: ["/work/meda/reports.png", "/work/meda/track.png", "/work/meda/home-desktop.png"],
-  },
-  {
-    name: "AWS",
-    icon: "aws",
-    projects: ["MEDA"],
-    screens: ["/work/meda/mobile-home.png", "/work/meda/mobile-track.png", "/work/meda/cover.png"],
+    group: "Design & tools",
+    items: [
+      { name: "Figma", icon: "figma", screens: ["/work/meda/style-guide.png", "/work/siemens/lifecycle-flow.png", "/work/attendance/components.png"] },
+      { name: "Git", icon: "git" },
+      { name: "GitHub", icon: "github" },
+      { name: "Docker", icon: "docker" },
+      { name: "Jira", icon: "jira", screens: ["/work/meda/case-detail.png", "/work/meda/case-queue.png", "/work/meda/lodge.png"] },
+      { name: "AWS", icon: "aws", screens: ["/work/meda/mobile-home.png", "/work/meda/mobile-track.png", "/work/meda/cover.png"] },
+      { name: "Mendix", icon: "mendix", screens: ["/work/siemens/panel-testing.png", "/work/siemens/factory-dashboard.png", "/work/siemens/scan-qr.png"] },
+      { name: "Excel", icon: "excel", screens: ["/work/siemens/dashboard-light.png", "/work/siemens/defects.png", "/work/siemens/login.png"] },
+    ],
   },
 ];
 
@@ -336,7 +357,7 @@ export const skills = [
   },
   {
     group: "Technical",
-    items: ["React", "Next.js", "TypeScript", "Mendix", "PostgreSQL", "AWS", "Git"],
+    items: ["HTML, CSS, JavaScript, TypeScript", "React, Next.js, Tailwind CSS", "Node.js, Express, Python, FastAPI", "MongoDB, PostgreSQL, MySQL", "Git, GitHub, Docker, AWS", "Mendix"],
   },
 ];
 
@@ -431,7 +452,7 @@ export const about = {
       "On the MEDA grievance portal I ran on-site workshops with government officers, wrote the BRD with 37 tracked change requests, designed the flows and screens, and saw it through 162 UAT cases to a statewide launch. On Siemens Energy's panel testing platform I mapped a nine-stage lifecycle into 20 screens on the Siemens design guidelines, then built the frontend myself.",
       "Because I can build what I design, my designs are grounded in what is feasible, and my handoffs are ones developers can work from.",
     ],
-    toolsLabel: "Tools, by projects used on",
+    toolsLabel: "Tech stack",
   },
   principles: {
     heading: "What I hold to",

@@ -2,15 +2,15 @@
 
 import { motion } from "motion/react";
 import RevealLine from "@/components/home/RevealLine";
-import ToolIcon from "@/components/home/ToolIcon";
+import ToolChips from "@/components/home/ToolChips";
 import DownloadCvButton from "@/components/ui/DownloadCvButton";
 import RollText from "@/components/ui/RollText";
-import { EASE } from "@/components/hero/intro";
-import { education, experience, resume, site, tools } from "@/content/site";
+import { fadeUp, reveal } from "@/lib/motion";
+import { education, experience, resume, site } from "@/content/site";
 
 // Home: the résumé in short. Left, a dark card with the one-line pitch and the
 // CV buttons (it stays put while the list scrolls); right, a ruled list of
-// roles, education and tools, built from the same data as the About page.
+// roles, education and the tech stack, built from the same data as About.
 
 const rows = [
   ...experience.map((e, i) => ({
@@ -26,12 +26,6 @@ const rows = [
     years: education.period,
   },
 ];
-
-const rise = {
-  initial: { opacity: 0, y: 20 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: "0px 0px -8% 0px" },
-};
 
 export default function Resume() {
   return (
@@ -49,8 +43,8 @@ export default function Resume() {
       <div className="grid gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:gap-12">
         {/* The pitch card */}
         <motion.div
-          {...rise}
-          transition={{ duration: 0.8, ease: EASE }}
+          {...fadeUp}
+          transition={reveal()}
           className="flex flex-col rounded-[1.75rem] bg-ink p-7 text-fg sm:p-9 lg:sticky lg:top-[100px] lg:min-h-[440px] lg:self-start lg:p-10"
         >
           <p className="font-mono text-[12.5px] text-fg/55">{site.name}</p>
@@ -78,8 +72,8 @@ export default function Resume() {
           {rows.map((r, i) => (
             <motion.li
               key={r.title}
-              {...rise}
-              transition={{ duration: 0.7, delay: i * 0.06, ease: EASE }}
+              {...fadeUp}
+              transition={reveal(i * 0.05)}
               className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-6 gap-y-1 border-b border-ink/12 py-6 sm:grid-cols-[7rem_minmax(0,1fr)_auto]"
             >
               {/* Phones: label and years share the first line, the title runs
@@ -95,22 +89,12 @@ export default function Resume() {
             </motion.li>
           ))}
           <motion.li
-            {...rise}
-            transition={{ duration: 0.7, delay: rows.length * 0.06, ease: EASE }}
+            {...fadeUp}
+            transition={reveal(rows.length * 0.05)}
             className="grid gap-x-6 gap-y-3 border-b border-ink/12 py-6 sm:grid-cols-[7rem_minmax(0,1fr)]"
           >
-            <span className="font-mono text-[12px] text-ink/50 sm:pt-2">Tools</span>
-            <ul className="flex flex-wrap gap-2" aria-label="Tools">
-              {tools.map((t) => (
-                <li
-                  key={t.name}
-                  className="flex items-center gap-2 rounded-full border border-ink/12 bg-white/70 py-1.5 pl-3 pr-3.5 text-[14px] font-medium text-ink"
-                >
-                  <ToolIcon name={t.icon} size={15} />
-                  {t.name}
-                </li>
-              ))}
-            </ul>
+            <span className="font-mono text-[12px] text-ink/50 sm:pt-2">Stack</span>
+            <ToolChips compact />
           </motion.li>
         </ul>
       </div>

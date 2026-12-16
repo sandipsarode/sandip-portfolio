@@ -189,7 +189,8 @@ export default function DepthPortrait({
         width={width}
         height={height}
         preload
-        quality={95}
+        fetchPriority="high"
+        quality={85}
         sizes={sizes}
         className={`absolute inset-0 h-full w-full transition-opacity duration-300 ${ready ? "opacity-0" : "opacity-100"}`}
       />

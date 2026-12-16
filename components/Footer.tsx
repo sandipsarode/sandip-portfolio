@@ -286,7 +286,10 @@ function GiantName() {
   }, [reduce]);
 
   return (
-    <div className="mt-6 select-none lg:mt-8" aria-hidden>
+    // pointer-events-none: the letters overlap the copyright row above them and
+    // would swallow clicks on Privacy and Terms. The light that follows the
+    // cursor listens on window, so it doesn't need pointer events here.
+    <div className="pointer-events-none mt-6 select-none lg:mt-8" aria-hidden>
       {/* Glass letters (see .glass-name in globals.css): a soft shadow under
           each one, the body showing the photo through the glass, the light
           that follows the cursor (its own layer, so moving it never repaints
@@ -351,7 +354,7 @@ export default function Footer() {
       )}
 
       <motion.div style={{ y: lag }}>
-        <div className="grid grid-cols-[0.8fr_1.2fr] gap-x-6 gap-y-9 px-6 pt-8 sm:gap-x-10 sm:px-10 lg:grid-cols-[1fr_auto_auto_auto] lg:gap-x-16 lg:px-16 lg:pt-12 xl:gap-x-24">
+        <div className="grid grid-cols-[0.8fr_1.2fr] gap-x-6 gap-y-9 px-6 pt-8 sm:gap-x-10 sm:px-10 lg:grid-cols-[1fr_auto_auto] lg:gap-x-16 lg:px-16 lg:pt-12 xl:gap-x-24">
           {/* Brand and social icons */}
           <div className="col-span-2 lg:col-span-1">
             <Link href="/" className="inline-flex items-center gap-3.5" aria-label={`${site.name}, home`}>
@@ -392,7 +395,8 @@ export default function Footer() {
             </nav>
           ))}
 
-          <div className="col-span-2 lg:col-span-1">
+          {/* Full width on phones, where the email address needs the room */}
+          <div className="col-span-2 sm:col-span-1">
             <h2 className="text-[15px] font-semibold uppercase tracking-[0.04em]">{footer.contact.title}</h2>
             <ul className="mt-4 space-y-2.5 text-[15.5px] sm:text-[17px]">
               <li className="text-fg">{footer.contact.note}</li>
@@ -410,7 +414,7 @@ export default function Footer() {
         </div>
 
         {/* Copyright and back to top */}
-        <div className="mx-6 mt-10 flex flex-col gap-3 border-t border-fg/15 pt-5 text-sm text-fg/60 sm:mx-10 sm:flex-row sm:items-center sm:justify-between lg:mx-16 lg:mt-12">
+        <div className="relative z-10 mx-6 mt-10 flex flex-col gap-3 border-t border-fg/15 pt-5 text-sm text-fg/60 sm:mx-10 sm:flex-row sm:items-center sm:justify-between lg:mx-16 lg:mt-12">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <p>{footer.bottom}</p>
             <nav aria-label="Legal" className="flex gap-4">

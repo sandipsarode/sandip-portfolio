@@ -1,4 +1,4 @@
-import Image from "next/image";
+import ShimmerImage from "@/components/ui/ShimmerImage";
 import { getImageSize } from "@/lib/image-size";
 
 // Shows a Figma export from /public. If the file isn't there yet, shows a
@@ -51,7 +51,7 @@ export default async function ScreenImage({
       <div className={`group relative overflow-hidden rounded-2xl border border-line bg-ink-2 ${aspect}`}>
         {exists && dims ? (
           <Wrapper {...wrapperProps}>
-            <Image
+            <ShimmerImage dark
               src={src}
               alt={alt}
               width={dims.width}

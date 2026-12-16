@@ -12,6 +12,8 @@ import ShotPanel from "@/components/case/ShotPanel";
 import Statement from "@/components/case/Statement";
 import { wrap } from "@/components/case/layout";
 import { caseStudies, getCaseStudy } from "@/content/work";
+import JsonLd from "@/components/JsonLd";
+import { caseStudyLd, pageMeta } from "@/lib/seo";
 
 // The whole page (and the 404 decision) depends on the slug, so there is no
 // slug-independent shell to prefetch; let this route render per navigation.
@@ -25,7 +27,12 @@ export async function generateMetadata(props: PageProps<"/work/[slug]">): Promis
   const { slug } = await props.params;
   const study = getCaseStudy(slug);
   if (!study) return {};
-  return { title: study.showcase?.name ?? study.title, description: study.summary };
+  return pageMeta({
+    title: study.showcase?.name ?? study.title,
+    description: study.summary,
+    path: `/work/${slug}`,
+    ownImage: true,
+  });
 }
 
 export default async function CaseStudyPage(props: PageProps<"/work/[slug]">) {
@@ -41,6 +48,12 @@ export default async function CaseStudyPage(props: PageProps<"/work/[slug]">) {
 
   return (
     <article>
+        <JsonLd data={caseStudyLd({
+            name: showcase.name,
+            description: study.summary,
+            slug: study.slug,
+            image: showcase.visual.main.src,
+          })} />
         <CaseHero study={study} index={index} total={caseStudies.length} />
         <HeroVisual visual={showcase.visual} />
         <FactsRow meta={page.meta} />

@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import ContactCta from "@/components/home/ContactCta";
 import ProjectStack from "@/components/home/ProjectStack";
 import WorkIntro from "@/components/work/WorkIntro";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Work",
-  description:
-    "Case studies in business analysis, UX design and frontend: the MEDA grievance portal, Siemens Energy's Intelligent FAT and SpeedIn Attendance.",
-};
+  description: "Case studies in business analysis, UX design and frontend: the MEDA grievance portal, Siemens Energy's Intelligent FAT and SpeedIn Attendance.",
+  path: "/work",
+});
 
 // Work: the headline and a few numbers, every project as a stacking card (the
 // same cards as on home), then the contact card.

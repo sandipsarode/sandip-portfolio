@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
+import ShimmerImage from "@/components/ui/ShimmerImage";
 import Link from "next/link";
 import { BrowserBar } from "@/components/ui/BrowserFrame";
 import { AnimatePresence, motion } from "motion/react";
-import { useReducedMotion } from "@/lib/use-reduced-motion";
+import { useMediaQuery, useReducedMotion } from "@/lib/use-reduced-motion";
 import { Phone } from "@/components/home/DeviceShowcase";
 import RevealLine from "@/components/home/RevealLine";
 import { EASE } from "@/components/hero/intro";
@@ -42,7 +42,7 @@ function BrowserPage({ main, active }: { main: Service["main"]; active: boolean 
           animate={tall ? (pan ? { top: ["0%", "100%"], y: ["0%", "-100%"] } : { top: "0%", y: "0%" }) : undefined}
           transition={pan ? { duration: 18, ease: "easeInOut", repeat: Infinity, repeatType: "mirror", repeatDelay: 1 } : { duration: 0.6, ease: EASE }}
         >
-          <Image
+          <ShimmerImage
             src={main.src}
             alt={main.alt}
             width={1440}
@@ -62,6 +62,9 @@ function BrowserPage({ main, active }: { main: Service["main"]; active: boolean 
 
 function Preview({ active }: { active: number }) {
   const s = items[active];
+  // Desktop only (the column is hidden below lg). The screens mount only on
+  // wide screens, so phones never hold hidden copies of them.
+  const wide = useMediaQuery("(min-width: 1024px)");
   return (
     <motion.div
       className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem]"
@@ -71,23 +74,24 @@ function Preview({ active }: { active: number }) {
     >
       {/* Every service's layer stays mounted (so images are loaded before a
           swap); only the active one is shown. */}
-      {items.map((it, i) => (
-        <motion.div
-          key={it.name}
-          aria-hidden={i !== active}
-          className="absolute inset-0"
-          initial={false}
-          animate={i === active ? { opacity: 1, y: 0 } : { opacity: 0, y: i > active ? 40 : -40 }}
-          transition={{ duration: 0.6, ease: EASE }}
-        >
-          <BrowserPage main={it.main} active={i === active} />
-          {it.phone && (
-            <div className="absolute bottom-[12%] left-[5%] w-[29%]">
-              <Phone {...it.phone} sizes="(min-width: 1024px) 9vw, 1px" />
-            </div>
-          )}
-        </motion.div>
-      ))}
+      {wide &&
+        items.map((it, i) => (
+          <motion.div
+            key={it.name}
+            aria-hidden={i !== active}
+            className="absolute inset-0"
+            initial={false}
+            animate={i === active ? { opacity: 1, y: 0 } : { opacity: 0, y: i > active ? 40 : -40 }}
+            transition={{ duration: 0.6, ease: EASE }}
+          >
+            <BrowserPage main={it.main} active={i === active} />
+            {it.phone && (
+              <div className="absolute bottom-[12%] left-[5%] w-[29%]">
+                <Phone {...it.phone} sizes="(min-width: 1024px) 9vw, 1px" />
+              </div>
+            )}
+          </motion.div>
+        ))}
       <p className="absolute bottom-4 left-4 z-10 rounded-full bg-white/85 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-ink/75 shadow-sm backdrop-blur">
         {pad(active + 1)} / {pad(items.length)} · {s.project}
       </p>
@@ -137,6 +141,7 @@ export default function Services() {
                 <Link
                   href={it.href}
                   data-sheet={it.href.startsWith("/work/") || undefined}
+                  prefetch={it.href.startsWith("/work/") || undefined}
                   onMouseEnter={() => enter(i)}
                   onFocus={() => enter(i)}
                   onBlur={() => setHovered(null)}
@@ -179,7 +184,7 @@ export default function Services() {
                     style={{ background: it.tint }}
                   >
                     <span className="relative block h-full overflow-hidden rounded-md bg-white shadow-sm">
-                      <Image src={it.main.src} alt="" fill sizes="80vw" className="object-cover object-top" />
+                      <ShimmerImage src={it.main.src} alt="" fill sizes="80vw" className="object-cover object-top" />
                     </span>
                   </span>
                 </Link>

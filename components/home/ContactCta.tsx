@@ -28,7 +28,7 @@ export default function ContactCta({
   return (
     <section aria-labelledby="contact-heading" className="relative bg-fg px-2 pb-14 pt-6 sm:px-4 lg:px-[2.5%] lg:pb-20">
       <div className="grid gap-3 lg:h-[min(calc(100svh-122px),660px)] lg:grid-cols-[1.15fr_1fr]">
-        <div className="flex min-h-[460px] flex-col justify-between rounded-[1.75rem] bg-ink p-7 text-fg sm:p-10 lg:min-h-0 lg:p-12">
+        <div className="flex flex-col justify-between rounded-[1.75rem] bg-ink p-7 text-fg sm:p-10 lg:p-12">
           <h2
             id="contact-heading"
             className="font-heading text-[clamp(2.6rem,5vw,5.25rem)] font-semibold leading-[0.98] tracking-[-0.045em]"
@@ -58,8 +58,10 @@ export default function ContactCta({
           </div>
         </div>
 
+        {/* Desktop only: below lg it would stack under the card as a second
+            full-screen photo, so phones and tablets get the card alone. */}
         <div
-          className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] sm:aspect-[4/3] lg:aspect-auto"
+          className="relative hidden overflow-hidden rounded-[1.75rem] lg:block"
           style={{ background: imageBg }}
         >
           <Image
@@ -67,7 +69,7 @@ export default function ContactCta({
             alt={imageAlt}
             placeholder={typeof image === "string" ? "empty" : "blur"}
             fill
-            sizes="(min-width: 1024px) 45vw, 100vw"
+            sizes="45vw"
             className="object-cover object-top"
           />
         </div>

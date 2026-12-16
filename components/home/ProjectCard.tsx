@@ -59,7 +59,7 @@ export default function ProjectCard({
         </div>
 
         <h3 className="mt-8 font-heading text-[clamp(2.25rem,3.9vw,4.1rem)] font-semibold leading-[0.95] tracking-[-0.04em] text-ink lg:mt-8 xl:mt-12">
-          <Link href={href} data-sheet className="transition-colors hover:text-accent">
+          <Link href={href} data-sheet prefetch className="transition-colors hover:text-accent">
             {s.name}
           </Link>
         </h3>

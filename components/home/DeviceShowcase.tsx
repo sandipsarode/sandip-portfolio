@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import Image from "next/image";
+import ShimmerImage from "@/components/ui/ShimmerImage";
 import Link from "next/link";
 import { motion, useScroll, useTransform } from "motion/react";
 import { useCursorBubble } from "@/components/ui/CursorBubble";
@@ -30,7 +30,7 @@ export function Laptop({
     <div className="drop-shadow-[0_40px_50px_rgba(0,0,0,0.45)]">
       <div className="rounded-t-[4.5%/7%] bg-[#0b0d10] p-[1.6%] pb-[2.4%] ring-1 ring-white/15">
         <div className="relative aspect-[16/10] overflow-hidden rounded-[0.6%] bg-black">
-          <Image
+          <ShimmerImage dark
             src={src}
             alt={alt}
             fill
@@ -54,7 +54,7 @@ export function Phone({ src, alt, sizes = "(min-width: 1024px) 10vw, 22vw", load
   return (
     <div className="relative aspect-[9/19.5] rounded-[16%/7.4%] bg-[#0b0d10] p-[4%] shadow-[0_30px_50px_-10px_rgba(0,0,0,0.6)] ring-1 ring-white/20">
       <div className="relative h-full overflow-hidden rounded-[12.5%/5.8%] bg-white">
-        <Image src={src} alt={alt} fill sizes={sizes} loading={loading} className="object-cover object-top" />
+        <ShimmerImage dark src={src} alt={alt} fill sizes={sizes} loading={loading} className="object-cover object-top" />
         <div className="absolute left-1/2 top-[2.2%] h-[3.2%] w-[32%] -translate-x-1/2 rounded-full bg-black" />
       </div>
     </div>
@@ -65,7 +65,7 @@ export function Tablet({ src, alt, sizes = "(min-width: 1024px) 18vw, 36vw", loa
   return (
     <div className="relative aspect-[4/3] rounded-[5%/6.6%] bg-[#0b0d10] p-[3.2%] shadow-[0_30px_50px_-10px_rgba(0,0,0,0.6)] ring-1 ring-white/20">
       <div className="relative h-full overflow-hidden rounded-[2%/2.6%] bg-black">
-        <Image src={src} alt={alt} fill sizes={sizes} loading={loading} className="object-cover object-top" />
+        <ShimmerImage dark src={src} alt={alt} fill sizes={sizes} loading={loading} className="object-cover object-top" />
       </div>
     </div>
   );
@@ -97,6 +97,7 @@ export default function DeviceShowcase({ href, name, visual }: { href: string; n
       tabIndex={-1}
       aria-hidden
       data-sheet
+      prefetch
       {...handlers}
       className="group/vis relative block aspect-[4/4.4] overflow-hidden rounded-[1.1rem] sm:aspect-[16/10] sm:rounded-[1.4rem] lg:aspect-auto lg:h-full [@media(hover:hover)]:cursor-none"
       style={{ background: visual.bg }}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import Image from "next/image";
+import ShimmerImage from "@/components/ui/ShimmerImage";
 import { motion, useScroll, useTransform } from "motion/react";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 
@@ -65,7 +65,7 @@ export default function BrowserFrame({
       <BrowserBar url={url} />
       <div className={`relative overflow-hidden bg-white ${aspect}`}>
         <motion.div className="absolute inset-x-0 top-0" style={{ top, y }}>
-          <Image
+          <ShimmerImage
             src={src}
             alt={alt}
             width={1440}

@@ -32,7 +32,10 @@ export default function SmoothScroll() {
     <ReactLenis
       root
       options={{
-        lerp: 0.1,
+        // A fixed-length glide with an expo-out curve: starts with the wheel
+        // and settles quickly, rather than drifting on after it stops.
+        duration: 1,
+        easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
         smoothWheel: true,
         anchors: { offset: -96 },
         respectReducedMotion: true,
