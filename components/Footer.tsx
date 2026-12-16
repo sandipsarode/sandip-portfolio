@@ -35,7 +35,7 @@ const socials = [
 ];
 
 function FooterLink({ href, label, download }: { href: string; label: string; download?: boolean }) {
-  const cls = "group/roll inline-flex text-fg/60 transition-colors hover:text-fg focus-visible:text-fg";
+  const cls = "tap group/roll inline-flex text-fg/60 transition-colors hover:text-fg focus-visible:text-fg";
   return href.startsWith("/") && !download ? (
     <Link href={href} className={cls}>
       <RollText>{label}</RollText>
@@ -363,13 +363,14 @@ export default function Footer() {
               </span>
             </Link>
             <ul className="mt-7 flex gap-6">
+              {/* p-2/-m-2: a 46px touch box around each 30px icon */}
               {socials.map(({ label, href, Icon }) => (
                 <li key={label}>
                   <a
                     href={href}
                     aria-label={label}
                     {...(href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
-                    className="block text-fg transition-[color,translate,filter] duration-300 hover:-translate-y-0.5 hover:text-highlight hover:drop-shadow-[0_6px_14px_rgba(233,196,106,0.45)] focus-visible:text-highlight"
+                    className="-m-2 block p-2 text-fg transition-[color,translate,filter] duration-300 hover:-translate-y-0.5 hover:text-highlight hover:drop-shadow-[0_6px_14px_rgba(233,196,106,0.45)] focus-visible:text-highlight"
                   >
                     <Icon size={30} weight="fill" aria-hidden />
                   </a>
@@ -426,7 +427,7 @@ export default function Footer() {
                 ? lenis.scrollTo(0, { duration: 1.6 })
                 : window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" })
             }
-            className="group/roll inline-flex items-center gap-1.5 self-start text-fg/80 transition-colors hover:text-fg sm:self-auto"
+            className="tap group/roll inline-flex items-center gap-1.5 self-start text-fg/80 transition-colors hover:text-fg sm:self-auto"
           >
             <RollText>Back to top</RollText>
             <ArrowUp size={14} weight="bold" aria-hidden />

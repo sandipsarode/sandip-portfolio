@@ -46,7 +46,7 @@ export default function BehindTheWork() {
           <p className="max-w-[30ch] text-ink/60">{behind.note}</p>
           <Link
             href={behind.link.href}
-            className="group/roll self-start border-b border-ink pb-0.5 text-[14px] font-semibold text-ink lg:self-end"
+            className="tap group/roll self-start border-b border-ink pb-0.5 text-[14px] font-semibold text-ink lg:self-end"
           >
             <RollText>{behind.link.label}</RollText>
           </Link>
