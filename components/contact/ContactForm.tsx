@@ -111,7 +111,7 @@ function Form({ onSent }: { onSent: (s: { name: string; email: string }) => void
         </legend>
         <div className="flex flex-wrap gap-2">
           {form.topics.map((t) => (
-            <label key={t} className="cursor-pointer">
+            <label key={t}>
               <input type="radio" name="topic" value={t} defaultChecked={values?.topic === t} className="peer sr-only" />
               <span className="inline-flex rounded-full border border-ink/15 px-4 py-2 text-[14px] font-medium text-ink/75 transition-colors hover:border-ink/40 hover:text-ink peer-checked:border-ink peer-checked:bg-ink peer-checked:text-fg peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent">
                 {t}

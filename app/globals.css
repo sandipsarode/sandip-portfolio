@@ -51,6 +51,52 @@ body {
   font-family: var(--font-sans);
 }
 
+/* Custom cursor (public/cursors): a two-tone arrowhead, ink and teal with a
+   cream rim so it reads on both the dark and the cream sections. Over things
+   you can click it turns all teal. Native cursors, so there's no lag and no
+   JavaScript. The SVG line is the fallback for browsers without image-set;
+   the PNGs keep it sharp on Retina. In the base layer so Tailwind's
+   cursor-none (the teal dot and "View case" bubbles) and disabled:cursor-wait
+   still win. Mouse and trackpad only. */
+@layer base {
+  @media (pointer: fine) {
+    html {
+      cursor:
+        url(/cursors/arrow.svg) 3 3,
+        auto;
+      cursor:
+        image-set(url(/cursors/arrow.png) 1x, url(/cursors/arrow@2x.png) 2x) 3 3,
+        auto;
+    }
+    a[href],
+    button:not(:disabled),
+    [role="button"],
+    summary,
+    select,
+    label[for],
+    label:has(> input[type="radio"], > input[type="checkbox"]),
+    input[type="checkbox"],
+    input[type="radio"],
+    input[type="submit"] {
+      cursor:
+        url(/cursors/pointer.svg) 3 3,
+        pointer;
+      cursor:
+        image-set(url(/cursors/pointer.png) 1x, url(/cursors/pointer@2x.png) 2x)
+          3 3,
+        pointer;
+    }
+    input:not([type="checkbox"], [type="radio"], [type="submit"], [type="button"]),
+    textarea,
+    [contenteditable="true"] {
+      cursor: text;
+    }
+    :disabled {
+      cursor: not-allowed;
+    }
+  }
+}
+
 ::selection {
   background: var(--color-accent);
   color: var(--color-accent-ink);

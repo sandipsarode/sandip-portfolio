@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Sandip Sarode · Analyst – UI/UX Developer";
+export const alt = "Sandip Sarode · Analyst – UX Engineer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -41,7 +41,7 @@ export default function OpengraphImage() {
           <span>Requirements, user stories</span>
           <span style={{ color: "#e9c46a" }}>and usable screens.</span>
         </div>
-        <div style={{ fontSize: 26, color: "#a7bbbf" }}>Analyst – UI/UX Developer · Pune, India</div>
+        <div style={{ fontSize: 26, color: "#a7bbbf" }}>Analyst – UX Engineer · Pune, India</div>
       </div>
     ),
     size,
