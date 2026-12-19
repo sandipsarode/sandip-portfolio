@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <defs>
+    <path id="s" d="M4.2 6.2Q5.96 17.2 10.6 27.4Q12.5 30.5 14.3 27.4L17.2 18.6Q17.6 17.6 18.6 17.2L27.4 14.3Q30.5 12.5 27.4 10.6Q17.2 5.96 6.2 4.2Q3.6 3.6 4.2 6.2Z" transform="translate(-0.6 -0.6) scale(0.82)"/>
+    <clipPath id="l"><path d="M0 0L32 32H0Z"/></clipPath>
+    <clipPath id="r"><path d="M0 0H32V32Z"/></clipPath>
+    <filter id="d" x="-20%" y="-20%" width="150%" height="150%"><feDropShadow dx="0" dy="1" stdDeviation="1" flood-color="#000" flood-opacity="0.35"/></filter>
+  </defs>
+  <use href="#s" fill="#f5efe3" stroke="#f5efe3" stroke-width="3" stroke-linejoin="round" filter="url(#d)"/>
+  <use href="#s" fill="#10232b" clip-path="url(#l)"/>
+  <use href="#s" fill="#2A9D8F" clip-path="url(#r)"/>
+</svg>

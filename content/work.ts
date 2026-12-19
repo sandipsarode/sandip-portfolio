@@ -122,7 +122,7 @@ export const caseStudies: CaseStudy[] = [
     page: {
       meta: [
         { label: "Project", value: "MEDA Grievance Portal", sub: "Govt. of Maharashtra" },
-        { label: "Role", value: "Analyst – UI/UX Developer", sub: "Requirements, UX, frontend, UAT" },
+        { label: "Role", value: "Analyst – UX Engineer", sub: "Requirements, UX, frontend, UAT" },
         { label: "Platform", value: "Next.js", sub: "PostgreSQL · AWS Lightsail" },
         { label: "Scale", value: "9 roles", sub: "~39 screens · मराठी + English" },
         { label: "Live site", value: "grievance.mahaurja.com", href: "https://grievance.mahaurja.com" },
@@ -161,7 +161,7 @@ export const caseStudies: CaseStudy[] = [
     facts: [
       { label: "Client", value: "Maharashtra Energy Development Agency (MEDA)" },
       { label: "Delivered by", value: "Speed IT Innovations" },
-      { label: "My role", value: "Analyst – UI/UX Developer: requirements, UX design, frontend, UAT" },
+      { label: "My role", value: "Analyst – UX Engineer: requirements, UX design, frontend, UAT" },
       { label: "Stack", value: "Next.js · PostgreSQL · AWS Lightsail (Mumbai)" },
       { label: "Languages", value: "मराठी · English" },
       { label: "Live at", value: "grievance.mahaurja.com", href: "https://grievance.mahaurja.com" },

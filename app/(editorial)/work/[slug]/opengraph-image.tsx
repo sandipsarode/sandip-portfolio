@@ -61,7 +61,7 @@ export default async function OpengraphImage({ params }: { params: Promise<{ slu
           {showcase && <div style={{ display: "flex", fontSize: 32, color: "#e9c46a" }}>{showcase.subtitle}</div>}
         </div>
         <div style={{ display: "flex", fontSize: 26, color: "#a7bbbf" }}>
-          Analyst – UI/UX Developer · Pune, India
+          Analyst – UX Engineer · Pune, India
         </div>
       </div>
     ),
