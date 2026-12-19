@@ -12,7 +12,7 @@ import aboutWorkshop from "@/public/me/about/workshop.webp";
 export const site = {
   name: "Sandip Sarode",
   fullName: "Sandip S. Sarode",
-  role: "Analyst – UI/UX Developer",
+  role: "Analyst – UX Engineer",
   company: "Speed IT Innovations",
   location: "Pune, India",
   // The public address shown across the site (footer, contact page, CTAs).
@@ -31,7 +31,7 @@ export const site = {
   // white = nearest. See the hero section in app/page.tsx.
   portrait: "/me/portrait.png",
   portraitDepth: "/me/portrait-depth.png",
-  current: "Analyst – UI/UX Developer at Speed IT Innovations, Pune",
+  current: "Analyst – UX Engineer at Speed IT Innovations, Pune",
   // Shown under the résumé card in the home panel.
   availability: "Full-time · Pune or remote",
   cvPages: 2,
@@ -363,7 +363,7 @@ export const skills = [
 
 export const experience = [
   {
-    role: "Analyst – UI/UX Developer",
+    role: "Analyst – UX Engineer",
     company: "Speed IT Innovations, Pune",
     period: "Aug 2025 – Present",
     short: "Requirements, BRDs and Figma for government and enterprise clients, then the frontend, through UAT to go-live.",
@@ -412,7 +412,7 @@ export const education = {
 export const resume = {
   heading: "My résumé",
   note: "The short version: experience, education and tools, on two pages.",
-  statement: "Analyst and UI/UX developer, turning requirements into screens people use, end to end.",
+  statement: "Analyst and UX engineer, turning requirements into screens people use, end to end.",
   labels: ["Now", "Before", "Earlier"],
 };
 
@@ -435,7 +435,7 @@ export const about = {
   hero: {
     lines: ["I map the process,", "then I design the screens."],
     intro:
-      "I'm Sandip, an analyst and UI/UX developer in Pune. I take a product from the first workshop to go-live, so the person who writes your requirements is the one who designs your screens, and often builds them.",
+      "I'm Sandip, an analyst and UX engineer in Pune. I take a product from the first workshop to go-live, so the person who writes your requirements is the one who designs your screens, and often builds them.",
     button: "Write to me",
     meta: [
       [site.name, site.role, site.location],
